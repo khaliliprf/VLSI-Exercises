@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+% Build from the project root with build.ps1 -Document exercises/7/main.tex.
+\documentclass[12pt,a4paper]{article}
+\RequirePackage{array}[=2024-06-01]
+\input{tex/preamble}
+\input{notes/common/references}
+\XeTeXgenerateactualtext=1
+\newcommand{\secnum}[1]{\texorpdfstring{\mbox{\beginL#1\endL}}{#1}}
+% The headings display the original textbook exercise numbers.
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={تمرین شماره ۵، فصل ۷},pdfauthor={محمد خلیلی اصل}}
+\AssignmentNumber{۵، فصل ۷}
+\AssignmentDate{}
+
+\begin{document}
+\MakeAssignmentCover
+\section{حل تمرین‌های \lr{Robustness}}
+\label{sec:robustness-assignment}
+
+اسلاید ۲۷ از مجموعه اسلایدهای \lr{Process Variations and Reliability} تمرین‌های
+\secnum{۷.۲}، \secnum{۷.۳} و \secnum{۷.۶} را تعیین کرده است.
+صورت تمرین‌ها از فصل \lr{Robustness} کتاب بازنویسی شده‌اند
+\cite[اسلاید ۲۷]{variationsslides}
+\cite[صفحات چاپی ۲۸۴ و ۲۸۵]{weste}.
+
+\input{exercises/7/solutions/7-2}
+\input{exercises/7/solutions/7-3}
+\input{exercises/7/solutions/7-6}
+
+\begin{thebibliography}{9}
+\bibitem{weste}
+\WesteReference
+فصل \lr{Robustness}، بخش‌های \secnum{۷.۳.۱} و \secnum{۷.۵.۱}
+و جدول‌های \secnum{۷.۸} و \secnum{۷.۹}.
+صورت تمرین‌ها در صفحات چاپی ۲۸۴ و ۲۸۵،
+برابر با صفحات ۳۱۱ و ۳۱۲ فایل \lr{PDF}، آمده است.
+\bibitem{variationsslides}
+\lr{Process Variations and Reliability}، از مجموعه اسلایدهای
+\lr{CMOS VLSI Design, Fourth Edition}، اسلایدهای ۲۵ و ۲۷.
+یادداشت‌های اصلی از \lr{David Money Harris} (۲۰۱۱) است.
+توضیح اقتباس در اسلاید ۲ از مجموعه اسلایدهای \lr{Introduction} آمده است.
+\end{thebibliography}
+\end{document}
