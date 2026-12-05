@@ -29,6 +29,7 @@
 - Use Persian digits (`۰۱۲۳۴۵۶۷۸۹`) in Persian prose, headings, exercise and section numbers, dates, page numbers, captions, table entries written in Persian, equation numbers, and references generated in a Persian context. Thus an exercise heading must render as `تمرین ۲.۲`, not `تمرین 2.2`.
 - Use Latin digits only inside explicitly left-to-right Latin material when required by the source or convention, such as an English bibliographic title, a code fragment, a filename, a device model, or an identifier whose spelling must be preserved. Do not wrap an exercise number or an ordinary numeric value in `\lr{...}` merely to control direction.
 - Use the Persian decimal separator in Persian running text where appropriate. Preserve conventional mathematical and engineering notation inside formulas and source-specific identifiers. Keep digit style consistent within each semantic unit; never mix Persian, Arabic-Indic, and Latin digit code points in one number.
+- Typeset unitless decimals in Persian running text with `siunitx`'s `\num{...}` so the project font settings render the decimal separator correctly.
 - Use Persian punctuation in Persian prose: Persian comma `،`, semicolon `؛`, and question mark `؟`. Place punctuation according to Persian sentence direction and avoid a space before punctuation; add one space after it when text continues.
 
 ## Persian scientific writing
