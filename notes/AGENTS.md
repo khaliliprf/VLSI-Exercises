@@ -23,4 +23,5 @@ Apply the project-root `AGENTS.md` together with these rules for the course note
 - Give numbered equations semantic labels and use `\eqref` for internal equation references. Identify textbook or slide numbers explicitly as external references and preserve the original numbering. After reorganizing material, check prose, tables, captions, and exercises for typed internal numbers and verify each changed reference against the intended equation.
 
 ## Review
+- Scope whole-notes checks to `notes/complete.tex` and the files it loads, including nested inputs. For formula checks, include inline mathematics and unnumbered display equations alongside numbered equations.
 - For changes to the notes, build `notes/complete.tex` until cross-references stabilize. Check for undefined references and duplicate destinations. Inspect the rendered cover, opening guide, chapter openings, section transitions, and final review. Match the table of contents and PDF bookmarks to their destinations. Check page breaks, Persian/Latin direction, and the order of Persian digits and separators in both equation tags and in-text references.
