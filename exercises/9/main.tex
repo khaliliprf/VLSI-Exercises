@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% Build from the project root with build.ps1 -Document exercises/9/main.tex.
+\documentclass[12pt,a4paper]{article}
+\RequirePackage{array}[=2024-06-01]
+\input{tex/preamble}
+\input{notes/common/references}
+\XeTeXgenerateactualtext=1
+\newcommand{\secnum}[1]{\texorpdfstring{\mbox{\beginL#1\endL}}{#1}}
+% The headings display the original textbook exercise numbers.
+\setcounter{secnumdepth}{0}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={تمرین شماره ۶، فصل ۹},pdfauthor={محمد خلیلی اصل}}
+\AssignmentNumber{۶، فصل ۹}
+\AssignmentDate{}
+
+\begin{document}
+\MakeAssignmentCover
+\section{حل تمرین‌های \lr{Combinational Circuit Design}}
+\label{sec:combinational-assignment}
+
+اسلاید ۲۰ از مجموعه اسلایدهای \lr{Combinational Circuit Design} تمرین‌های
+\secnum{۹.۱۱}، \secnum{۹.۱۳} و \secnum{۹.۱۴} را تعیین کرده است
+\cite[اسلاید ۲۰]{combinationslides}. صورت این تمرین‌ها در بخش تمرین‌های
+فصل ۹ کتاب آمده است \cite[ص. ۳۷۱]{weste}.
+
+\input{exercises/9/solutions/9-11}
+\input{exercises/9/solutions/9-13}
+\input{exercises/9/solutions/9-14}
+
+\begin{thebibliography}{9}
+\bibitem{weste}
+\WesteReference
+فصل \lr{Combinational Circuit Design}، بخش‌های \secnum{۹.۲.۱.۵} و
+\secnum{۹.۲.۱.۶} و شکل‌های \secnum{۹.۱۰} و \secnum{۹.۱۱}.
+صورت تمرین‌ها در ص. ۳۷۱ کتاب، معادل ص. ۳۹۸ فایل \lr{PDF}، آمده است.
+فصل \lr{Delay}، بخش‌های \secnum{۴.۳.۷} و \secnum{۴.۵.۲}،
+ص. ۱۵۵ و ۱۶۶ تا ۱۶۷.
+\bibitem{combinationslides}
+\lr{Combinational Circuit Design}، از مجموعه اسلایدهای
+\lr{CMOS VLSI Design, Fourth Edition}، اسلایدهای ۱۵ تا ۱۷، ۱۹ و ۲۰.
+یادداشت‌های اصلی از \lr{David Money Harris} (۲۰۱۱) است.
+توضیح اقتباس در اسلاید ۲ از مجموعه اسلایدهای \lr{Introduction} آمده است.
+\bibitem{effortslides}
+\lr{Review: Logical Effort}، از مجموعه اسلایدهای
+\lr{CMOS VLSI Design, Fourth Edition}، اسلایدهای ۲۴ و ۲۵.
+یادداشت‌های اصلی از \lr{David Money Harris} (۲۰۱۱) است.
+توضیح اقتباس در اسلاید ۲ از مجموعه اسلایدهای \lr{Introduction} آمده است.
+\end{thebibliography}
+\end{document}
