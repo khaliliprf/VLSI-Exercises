@@ -1,0 +1,135 @@
+% !TeX root = ../complete.tex
+\section{مدارهای \texorpdfstring{\lr{Pass-Transistor Logic}}{Pass-Transistor Logic}}
+\label{sec:combinational-pass-logic}
+
+در \NotesTopic{sec:combinational-mux-logic}{\lr{MUX} با
+\lr{Static CMOS}}، داده به گیت ترانزیستورها اعمال می‌شود.
+در مدار \lr{Pass Transistor}، داده به یکی از پایانه‌های
+\lr{Source/Drain} و سیگنال انتخاب به گیت می‌رود. وقتی
+کلید روشن باشد، مدارِ فرستنده از طریق همان کلید، ظرفیت گره
+خروجی را شارژ یا تخلیه می‌کند. پس برای تحلیل تأخیر، مسیر
+از درایور داده شروع می‌شود و مقاومت روشن کلید و ظرفیت
+خروجی را نیز در بر می‌گیرد
+\cite[بخش \secnum{۹.۲.۵.۱} و شکل \secnum{۹.۵۲}]{weste}
+\cite[اسلاید ۲۶]{extendedcmos}.
+
+\subsection{\texorpdfstring{\lr{Transmission Gate}}{Transmission Gate} و بازسازی سطح منطقی}
+\label{sec:combinational-tg-mux}
+
+در \NotesTopic{sec:pass-transmission-gate}{مدل \lr{Transmission Gate}}،
+یک \lr{nMOS} و یک \lr{pMOS} موازی‌اند و با دو کنترل مکمل
+روشن و خاموش می‌شوند. \lr{nMOS} صفر را تا نزدیکی زمین
+می‌رساند و \lr{pMOS} انتقال سطح بالا را تا نزدیکی
+\(V_{\mathrm{DD}}\) کامل می‌کند. در \lr{MUX} دو‌به‌یک،
+دو کلید به یک گره‌ی مشترک وصل‌اند. جدول
+\ref{tab:combinational-tg-mux} کنترل هر کلید را نشان می‌دهد.
+
+\begin{table}[htbp]
+  \centering
+  \caption{انتخاب ورودی در \lr{MUX} دو‌به‌یک با دو \lr{Transmission Gate}}
+  \label{tab:combinational-tg-mux}
+  \begin{tabular}{lccc}
+    \toprule
+    مسیر داده & کنترل \lr{nMOS} & کنترل \lr{pMOS} & شرط هدایت \\
+    \midrule
+    \(D_0\) تا \(X\) & \(\overline S\) & \(S\) & \(S=0\) \\
+    \(D_1\) تا \(X\) & \(S\) & \(\overline S\) & \(S=1\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+با فرض در دسترس بودن \(S\) و \(\overline S\)، شبکه‌ی انتخاب
+چهار ترانزیستور دارد. برای مثال، با \(S=0\)، کلید \(D_0\)
+روشن و کلید \(D_1\) قطع است. اگر \(D_0\) صفر باشد،
+\lr{nMOS} کلید سطح پایین را تأمین می‌کند. اگر \(D_0\) یک
+باشد، \lr{pMOS} سطح بالای کامل را فراهم می‌کند.
+\lr{Transmission Gate} بهره‌ی ولتاژ ندارد. در زنجیره‌ی
+کلیدهای سری، مقاومت‌های روشن و ظرفیت گره‌های میانی جمع
+می‌شوند. یک \lr{Inverter} خروجی را به ریل‌های تغذیه
+بازمی‌گرداند و قطبیت را معکوس می‌کند. اگر قطبیت باید حفظ
+شود، می‌توان یک زوج \lr{Inverter} برای بازسازی و بافرکردن
+در نظر گرفت \cite[بخش \secnum{۹.۲.۵.۱}]{weste}.
+
+\textbf{تمرین آموزشی.}
+در مدل تأخیر این \lr{MUX}، یک ورودی داده با یک \lr{Inverter}
+کوچک رانده می‌شود و ورودی دیگر از درایوری قوی‌تر می‌آید.
+آیا دو مسیر داده حتماً تأخیر برابر دارند؟
+
+\textbf{پاسخ.}
+هر مسیر از درایور داده و یک \lr{Transmission Gate} می‌گذرد.
+در مدل \lr{RC}، مقاومت درایور به مقاومت روشن کلید اضافه
+می‌شود و هر دو در شارژ یا تخلیه‌ی بار نقش دارند. در نتیجه
+تقارن شبکه‌ی کلیدها برای برابری تأخیر کافی نیست. در
+مقایسه‌ی مدار، هر دو درایور باید با ظرفیت بار و نحوه‌ی
+تحریک مشخص مدل شوند \cite[بخش \secnum{۹.۲.۵.۱}، صفحه‌ی چاپی ۳۵۲]{weste}.
+
+\subsection{\texorpdfstring{\lr{LEAP}}{LEAP} و \texorpdfstring{\lr{CPL}}{CPL}}
+\label{sec:combinational-leap-cpl}
+
+در \lr{LEAn Integration with Pass Transistors (LEAP)}،
+شبکه‌ی انتخاب فقط از \lr{nMOS} ساخته می‌شود. در مدل
+\NotesTopic{sec:pass-threshold-drop}{افت آستانه‌ی \lr{Pass Transistor}}،
+وقتی ولتاژ گیت کلید \(V_{\mathrm{DD}}\) است، سطح بالای گره
+میانی \(X\) تا حدود \(V_{\mathrm{DD}}-V_{\mathrm{Tn}}\)
+می‌رسد. برای بازسازی ولتاژ، \(X\) ورودی یک \lr{Inverter}
+است و خروجی آن گیت یک \lr{pMOS} ضعیف را کنترل می‌کند.
+این \lr{pMOS} بین تغذیه و \(X\) قرار دارد. اگر \(X\) از
+حد تغییر \lr{Inverter} عبور کند، خروجی \lr{Inverter}
+پایین می‌رود و \lr{pMOS}، \(X\) را تا تغذیه بالا می‌کشد.
+هنگام انتقال صفر، شبکه‌ی \lr{nMOS} باید بتواند بر جریان
+این بازخورد غلبه کند تا \lr{Inverter} تغییر وضعیت دهد
+و بازخورد خاموش شود \cite[بخش \secnum{۹.۲.۵.۳}]{weste}
+\cite[اسلاید ۲۷]{extendedcmos}.
+
+پیش از فعال‌شدن بازخورد، سطح تضعیف‌شده باید برای گیرنده
+کافی باشد. با معیار محافظه‌کارانه‌ی \(V_{\mathrm{IH}}\)
+برای تشخیص یک، شرط \(V_{\mathrm{DD}}-V_{\mathrm{Tn}}
+\geq V_{\mathrm{IH}}\) است. اگر مطابق تقریب اسلاید،
+\(V_{\mathrm{IH}}\approx V_{\mathrm{Tn}}\) باشد، از این
+رابطه \(V_{\mathrm{DD}}\gtrsim 2V_{\mathrm{Tn}}\) به دست
+می‌آید. این برآورد به آستانه‌ی مؤثر و مشخصه‌ی گیرنده
+وابسته است. \lr{Body Effect} می‌تواند سطح بالای منتقل‌شده
+را بیشتر کاهش دهد.
+
+در \lr{Complementary Pass-Transistor Logic (CPL)}،
+یک شبکه‌ی \lr{nMOS} مقدار \(X\) و شبکه‌ی دیگر
+مکمل آن را به دو \lr{Inverter} خروجی می‌رسانند. برای
+\lr{MUX}، اگر \(D_1\) انتخاب شود، یک شبکه \(D_1\)
+و دیگری \(\overline{D_1}\) را عبور می‌دهد. خط پایین
+به‌خوبی به زمین می‌رسد و خط بالا می‌تواند یک افت آستانه
+داشته باشد. در صورت استفاده از \lr{pMOS}های ضعیف متقاطع،
+خط پایین ترانزیستور بالاکشِ خط مقابل را روشن می‌کند
+تا آن خط را به تغذیه برساند. در ساختار دو‌ریل، هزینه‌ی
+تولید و انتقال داده‌های مکمل و دو گیت خروجی هم باید
+در مقایسه منظور شود \cite[بخش \secnum{۹.۲.۵.۲} و شکل
+\secnum{۹.۵۳}]{weste}\cite[اسلایدهای ۲۸ و ۲۹]{extendedcmos}.
+
+\subsection{مقایسه‌ی خانواده‌ها برای انتخاب ساختار}
+\label{sec:combinational-family-comparison}
+
+جدول \ref{tab:combinational-family-comparison} جمع‌بندی این
+بخش برای انتخاب ساختار اولیه است. اگر شبکه گره شناور یا
+پایانه‌ی داده‌ی \lr{Source/Drain} دارد، علاوه بر تابع،
+مسیر جابه‌جایی بار تا زمان نمونه‌برداری را دنبال کنید
+\cite[بخش‌های \secnum{۹.۲} و \secnum{۹.۳}]{weste}
+\cite[اسلایدهای ۲۵ و ۲۹]{extendedcmos}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{مقایسه‌ی خانواده‌ها از دید مسیر کنترل و قید طراحی}
+  \label{tab:combinational-family-comparison}
+  \begin{tabularx}{\linewidth}{l>{\raggedleft\arraybackslash}X>{\raggedleft\arraybackslash}X}
+    \toprule
+    خانواده & عامل مؤثر بر انتخاب & قید اصلی در مقایسه \\
+    \midrule
+    \lr{Static CMOS} & خروجی پایدار به یکی از ریل‌ها وصل می‌شود
+    & ظرفیت دو شبکه‌ی مکمل و مقاومت مسیرهای سری \\
+    \lr{Pseudo-nMOS} & یک \lr{Pull-up} برای \lr{NOR} چندورودی
+    & جریان ساکن و اعتبار \(V_{\mathrm{OL}}\) \\
+    \lr{Domino} & ارزیابی با شبکه‌ی \lr{nMOS} و خروجی صعودی
+    & زمان‌بندی ساعت، \lr{Monotonicity} و نگه‌داری بار \\
+    \lr{Pass-Transistor Logic} & انتخاب مسیر داده با کلید
+    & توان درایور، افت آستانه و بازسازی سطح \\
+    \bottomrule
+  \end{tabularx}
+\end{table}

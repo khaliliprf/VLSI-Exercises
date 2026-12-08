@@ -1,0 +1,242 @@
+% !TeX root = ../complete.tex
+\section{مدارهای \texorpdfstring{\lr{Dynamic Logic}}{Dynamic Logic} و \texorpdfstring{\lr{Domino}}{Domino}}
+\label{sec:combinational-dynamic}
+
+\subsection{خواندن مدار در \texorpdfstring{\lr{Precharge}}{Precharge} و \texorpdfstring{\lr{Evaluation}}{Evaluation}}
+\label{sec:combinational-dynamic-phases}
+
+در \NotesTopic{sec:combinational-ratioed}{\lr{Pseudo-nMOS}}، ترانزیستور
+بالا هم هنگام شارژ و هم هنگام تخلیه هدایت می‌کند. در
+\lr{Dynamic Logic}، سیگنال ساعت \(\phi\) ترانزیستور
+\lr{pMOS} بالا را کنترل می‌کند. گره \(X\) را \lr{Dynamic Node}
+می‌نامیم. ظرفیت این گره بار را برای بخشی از یک دوره‌ی ساعت
+نگه می‌دارد. جدول \ref{tab:combinational-dynamic-phase} دو فاز
+مدار شکل \ref{fig:combinational-dynamic-nand} را نشان می‌دهد
+\cite[بخش \secnum{۹.۲.۴} و شکل‌های \secnum{۹.۲۲} تا \secnum{۹.۲۵}]{weste}
+\cite[اسلایدهای ۱۰ تا ۱۲]{extendedcmos}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{وضعیت گره \(X\) در \lr{Dynamic NAND} دارای \lr{Foot}}
+  \label{tab:combinational-dynamic-phase}
+  \begin{tabularx}{\linewidth}{crX}
+    \toprule
+    ساعت & فاز & مسیرهای مدار \\
+    \midrule
+    \(0\) & \lr{Precharge} & \lr{pMOS} روشن است و \(X\) را بالا
+      می‌برد. \lr{Foot} مسیر زمین را قطع می‌کند. \\
+    \(1\) & \lr{Evaluation} & \lr{pMOS} خاموش است و \lr{Foot}
+      روشن است. اگر \(A=B=1\)، \(X\) تخلیه می‌شود. در مدل
+      ایدئال، در حالت دیگر بار اولیه باقی می‌ماند. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=1.1cm,y=0.78cm,
+    device/.style={draw,fill=white,minimum width=1.8cm,font=\small,inner sep=2pt}]
+    \draw (0,5.3) node[above] {$V_{\mathrm{DD}}$} -- (0,4)
+      node[midway,device] {pMOS $\phi$};
+    \draw (0,4) -- (1.45,4) node[right] {$X$};
+    \draw (0,4) -- (0,2.95) node[midway,device] {nMOS $A$};
+    \draw (0,2.95) -- (1.45,2.95) node[right] {$x$};
+    \draw (0,2.95) -- (0,1.9) node[midway,device] {nMOS $B$};
+    \draw (0,1.9) -- (0,0.65) node[midway,device] {nMOS $\phi$ (Foot)};
+    \node[below] at (0,0.65) {GND};
+    \fill (0,4) circle (1.4pt);
+    \fill (0,2.95) circle (1.4pt);
+  \end{tikzpicture}
+  \end{latin}
+  \caption{\lr{Dynamic NAND} دوورودی با \lr{Foot}. هر بلوک مسیر
+    هدایت و سیگنال کنترل یک ترانزیستور را نشان می‌دهد. \(x\) گره بین دو
+    ترانزیستور داده است \cite[شکل \secnum{۹.۲۵}]{weste}.}
+  \label{fig:combinational-dynamic-nand}
+\end{figure}
+
+ترانزیستور سریِ ساعت‌دار در پایین شبکه، \lr{Foot} نام دارد.
+اگر حذف شود، مدار \lr{Unfooted} است. در این صورت باید هنگام
+\lr{Precharge} شبکه‌ی ورودی راه بسته‌ای به زمین نسازد. برای
+مثال، در \lr{NAND2} بدون \lr{Foot}، با \(A=B=1\) هر دو
+مسیر تغذیه و زمین برقرار می‌شوند و مقدار \(X\) می‌تواند از
+سطح لازم برای پیش‌شارژ کمتر بماند.
+
+در مدل مقاومت سری، هر مسیر تخلیه‌ی \lr{NAND2} بدون \lr{Foot}
+دو ترانزیستور دارد. عرض ۲ برای هرکدام مقاومت کل را \(R_0\)
+می‌کند. \(R_0\) مقاومت روشن \lr{nMOS} واحد است و \(C_0\)
+ظرفیت گیت به‌ازای عرض واحد است. با افزودن \lr{Foot} تعداد به سه می‌رسد و عرض ۳ برای
+هر ترانزیستور همان مقاومت کل را می‌دهد. ظرفیت پایه‌ی داده فقط
+از گیت \lr{nMOS} می‌آید. با مرجع \(3C_0\)،
+\lr{Logical Effort} نزول در دو حالت به‌ترتیب \(2/3\) و \(1\)
+است. در آرایش دوم، اگر \lr{Foot} بزرگ‌تر شود، می‌توان با همان
+مقاومت کل، ترانزیستورهای داده را کوچک‌تر کرد. در این حالت بار
+ورودی داده کم و بار ساعت زیاد می‌شود
+\cite[شکل \secnum{۹.۲۵}]{weste}\cite[اسلاید ۱۲]{extendedcmos}.
+
+\subsection{شرط \texorpdfstring{\lr{Monotonicity}}{Monotonicity} و اتصال مراحل}
+\label{sec:combinational-dynamic-monotonicity}
+
+برای خواندن شکل موج، ابتدا بازه‌ی \(\phi=1\) را پیدا کنید.
+در این بازه مسیر شارژ \(X\) خاموش است. هرگاه ورودی‌ها مسیر
+تخلیه را کامل کنند، \(X\) نزول می‌کند. اگر ورودی‌ها بعداً مسیر را
+قطع کنند، مدار راهی برای شارژ دوباره‌ی \(X\) تا \lr{Precharge}
+بعدی ندارد. یک شرط کافی برای شبکه‌ی \lr{nMOS} این است که
+ورودی‌ها در \lr{Evaluation} ثابت بمانند یا فقط از صفر به یک
+بروند. در این حالت، مسیر فعال‌شده با نزول یک ورودی از دست
+نمی‌رود \cite[شکل‌های \secnum{۹.۲۶} و \secnum{۹.۲۷}]{weste}
+\cite[اسلایدهای ۱۳ و ۱۴]{extendedcmos}.
+
+\textbf{تمرین آموزشی.}
+در شکل \ref{fig:combinational-monotonic-wave}، \(B=1\) و \(A\)
+درون \lr{Evaluation} یک پالس دارد. فرض کنید پالس برای تخلیه‌ی
+کامل \(X\) کافی است. پس از برگشت \(A\) به صفر، جدول درستی
+برای خروجی \lr{NAND} چه می‌گوید و مدار چه وضعیتی دارد؟
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=1.12cm,y=0.66cm]
+    \draw[gray,dashed] (1.7,-0.25)--(1.7,5.3)
+      (7.4,-0.25)--(7.4,5.3) (5.55,-0.25)--(5.55,3.8);
+    \draw[thick] (0,4)--(1.7,4)--(1.7,4.7)--(7.4,4.7)--(7.4,4)--(9,4);
+    \draw[thick] (0,2)--(3,2)--(3,2.7)--(5.55,2.7)--(5.55,2)--(9,2);
+    \draw[thick] (0,0.7)--(3.12,0.7)--(3.45,0)--(7.4,0)--(7.74,0.7)--(9,0.7);
+    \draw[densely dotted,thick] (5.55,0)--(5.55,0.7)--(7.4,0.7);
+    \node[left] at (0,4.35) {$\phi$};
+    \node[left] at (0,2.35) {$A$};
+    \node[left] at (0,0.35) {$X$};
+    \node[font=\small] at (0.85,5.6) {Precharge};
+    \node[font=\small] at (4.55,5.6) {Evaluation};
+    \node[font=\small] at (8.2,5.6) {Precharge};
+    \node[font=\small] at (6.6,1.12) {Expected high};
+    \draw[->] (0,-0.65)--(9.1,-0.65) node[right] {$t$};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{نمونه‌ی آموزشی نقض \lr{Monotonicity} با \(B=1\).
+    خط نقطه‌چین سطح منطقی مورد انتظار پس از افت \(A\) است.
+    خط پیوسته نشان می‌دهد \(X\) تا پیش‌شارژ بعدی پایین می‌ماند
+    \cite[اسلاید ۱۳]{extendedcmos}.}
+  \label{fig:combinational-monotonic-wave}
+\end{figure}
+
+\textbf{پاسخ.}
+پس از بازگشت \(A\) به صفر، \(\overline{AB}=1\) است. در
+مدار، \(X\) قبلاً تخلیه شده و با \(\phi=1\) هنوز مسیر شارژ
+قطع است. پس خروجی تا فاز بعدی پایین می‌ماند. به همین دلیل
+اتصال مستقیم \(X\) به ورودی گیت پویای بعدی خطر دارد. \(X\) در
+شروع \lr{Evaluation} بالاست و می‌تواند گره مرحله‌ی بعدی را
+زودتر از موعد تخلیه کند. اگر \(X\) بعداً نزول کند، مرحله‌ی
+دوم ولتاژ از دست رفته را در همان فاز بازیابی نمی‌کند.
+
+\subsection{\texorpdfstring{\lr{Domino}}{Domino} تک‌ریل و اندازه‌گذاری مسیر}
+\label{sec:combinational-domino}
+
+در \lr{Domino} یک گیت معکوس‌کننده‌ی \lr{Static CMOS} پس از
+گره پویا می‌آید. ساده‌ترین حالت \(Y=\overline{X}\) است. اگر
+شبکه‌ی پایین شکل \ref{fig:combinational-dynamic-nand} تابع
+\(AB\) را تشخیص دهد، \(Y\) پس از \lr{Precharge} صفر است و
+در \lr{Evaluation} فقط با برقراری شرط \(AB=1\) بالا می‌رود.
+شکل \ref{fig:combinational-domino-wave} توالی گره پویا و خروجی
+استاتیک را نشان می‌دهد.
+\cite[بخش \secnum{۹.۲.۴.۱}]{weste}
+\cite[اسلایدهای ۱۵ و ۱۶]{extendedcmos}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=1.1cm,y=0.59cm]
+    \draw[gray,dashed] (1.7,-0.26)--(1.7,7.7) (7.4,-0.26)--(7.4,7.7);
+    \draw[thick] (0,6)--(1.7,6)--(1.7,6.7)--(7.4,6.7)--(7.4,6)--(9,6);
+    \draw[thick] (0,4)--(3.1,4)--(3.1,4.7)--(7.65,4.7)--(7.65,4)--(9,4);
+    \draw[thick] (0,2.7)--(3.26,2.7)--(3.63,2)--(7.45,2)--(7.85,2.7)--(9,2.7);
+    \draw[thick] (0,0)--(3.7,0)--(4.05,0.7)--(7.9,0.7)--(8.27,0)--(9,0);
+    \node[left] at (0,6.35) {$\phi$};
+    \node[left] at (0,4.35) {$AB$};
+    \node[left] at (0,2.35) {$X$};
+    \node[left] at (0,0.35) {$Y$};
+    \node[font=\small] at (0.85,7.9) {Precharge};
+    \node[font=\small] at (4.55,7.9) {Evaluation};
+    \node[font=\small] at (8.2,7.9) {Precharge};
+    \draw[->] (0,-0.65)--(9.1,-0.65) node[right] {$t$};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{شکل موج آموزشی یک مرحله‌ی \lr{Domino AND}. در
+    \lr{Evaluation}، برقرارشدن شرط \(AB=1\) ابتدا \(X\) را تخلیه
+    می‌کند و سپس \lr{Inverter} خروجی \(Y\) را بالا می‌برد.}
+  \label{fig:combinational-domino-wave}
+\end{figure}
+
+با ساعت مشترک، پیش‌شارژ مرحله‌ها می‌تواند هم‌زمان رخ دهد. هنگام
+ارزیابی، مرحله‌ی بعد منتظر گذار مرحله‌ی قبلی می‌ماند. برای
+\lr{Inverter} خروجی، گذار مهم در این فاز صعود است، پس
+\NotesTopic{sec:combinational-skew}{\lr{HI-skew}} گزینه‌ای برای
+کاهش ظرفیت ورودی آن است. در مرحله‌ی استاتیک می‌توان منطق
+هم وارد کرد. برای مثال، در یک \lr{MUX} هشت‌ورودی، گروه‌های
+مختلف شرط‌های انتخاب و داده را به‌صورت گره‌های پویای معکوس‌شده
+می‌سازند. یک \lr{NAND} استاتیک روی آن گره‌ها، مانند قانون
+\lr{De Morgan} در \NotesTopic{sec:combinational-mux-logic}{طراحی \lr{MUX}},
+خروجی غیرمعکوس و صعودی در فاز ارزیابی می‌دهد
+\cite[شکل \secnum{۹.۲۹}]{weste}\cite[اسلاید ۱۶]{extendedcmos}.
+
+برای یک \lr{Domino Buffer}، گیت پویای اول وارون می‌کند و
+\lr{Inverter} دوم قطبیت را برمی‌گرداند. در مدل کتاب، \(g_d\)
+گیت پویای \lr{Inverter} برای حالت \lr{Footed} برابر \(2/3\)
+و برای حالت \lr{Unfooted} برابر \(1/3\) است. ضرب این مقادیر
+در \(g_u=5/6\) گیت \lr{HI-skew} خروجی، برای زوج به‌ترتیب
+\(G=5/9\) و \(G=5/18\) می‌دهد. افزودن چنین زوجی می‌تواند
+تلاش مسیر را کاهش دهد، زیرا \(G<1\) است، ولی تأخیر پارازیتی
+و بار ساعت اضافه می‌کند. برای محاسبه‌ی هزینه‌ی افزودن مرحله
+به \NotesTopic{sec:combinational-exercise-buffer}{تمرین \secnum{۹.۱۴}}
+رجوع کنید. مدل اندازه‌گذاری باید روشن کند کدام مرحله‌ها در
+زوج پویای استاتیک منظور شده‌اند \cite[بخش \secnum{۹.۲.۴.۵} و شکل
+\secnum{۹.۴۱}]{weste}.
+
+\subsection{\texorpdfstring{\lr{Dual-Rail Domino}}{Dual-Rail Domino}}
+\label{sec:combinational-dual-rail}
+
+خروجی \lr{Domino} تک‌ریل برای ورودی‌هایی که فقط صعود می‌کنند،
+در فاز ارزیابی فقط می‌تواند صعود کند. تابعی مانند
+\lr{XOR} روی دو ورودی تک‌ریل این ویژگی را ندارد. برای نمونه،
+با تغییر \((A,B)\) از \((1,0)\) به \((1,1)\)، مقدار
+\lr{XOR} از یک به صفر می‌رسد. در \lr{Dual-Rail Domino}
+هر مقدار با جفت \((A_{\mathrm h},A_{\mathrm l})\) نمایش
+داده می‌شود. \((1,0)\) نمایش یک و \((0,1)\) نمایش صفر است.
+پس از پیش‌شارژ، \((0,0)\) وضعیت آماده‌نبودن داده است. در
+\lr{Evaluation} فقط خط مناسب بالا می‌رود
+\cite[بخش \secnum{۹.۲.۴.۲} و شکل \secnum{۹.۳۰}]{weste}
+\cite[اسلایدهای ۱۷ تا ۱۹]{extendedcmos}.
+
+برای خروجی‌های مکمل \lr{AND/NAND}، دو شبکه‌ی تخلیه‌ی مجزا
+طراحی می‌کنیم. چون هر شبکه یک \lr{Inverter} خروجی دارد،
+شرط هدایت آن مستقیماً تابع خروجی مربوط است.
+\[
+  Y_{\mathrm h}=A_{\mathrm h}B_{\mathrm h},
+  \qquad
+  Y_{\mathrm l}=A_{\mathrm l}+B_{\mathrm l}.
+\]
+شبکه‌ی اول دو \lr{nMOS} سری و شبکه‌ی دوم دو \lr{nMOS}
+موازی دارد. برای مثال، اگر \(A=1\) و \(B=0\)،
+\(A_{\mathrm h}=B_{\mathrm l}=1\) و دو خط دیگر صفرند. فقط
+شبکه‌ی دوم هدایت می‌کند. گره پویای آن پایین می‌رود و
+\(Y_{\mathrm l}\) بالا می‌آید. برای \lr{XOR/XNOR}،
+دو خروجی از ترکیب‌های نابرابر و برابر به دست می‌آیند.
+\begin{align*}
+  Y_{\mathrm h}&=A_{\mathrm h}B_{\mathrm l}
+                 +A_{\mathrm l}B_{\mathrm h},\\
+  Y_{\mathrm l}&=A_{\mathrm h}B_{\mathrm h}
+                 +A_{\mathrm l}B_{\mathrm l}.
+\end{align*}
+در آرایش اسلاید ۱۹، شاخه‌های \(B_{\mathrm h}\) و \(B_{\mathrm l}\)
+بین دو شبکه مشترک شده‌اند. با چهار ترانزیستور کنترل‌شده از
+\(A\)، دو ترانزیستور مشترک، یک \lr{Foot}، دو ترانزیستور
+پیش‌شارژ و دو \lr{Inverter} خروجی، شمار کل ۱۳ ترانزیستور
+می‌شود. مولد خط‌های ورودی در این شمارش منظور نشده است
+\cite[اسلاید ۱۹]{extendedcmos}.
+
+ایده‌ی دو شبکه‌ی مکمل در \lr{Cascode Voltage Switch Logic (CVSL)}
+نیز به کار می‌رود. در \lr{CVSL} استاتیک، پایین‌رفتن یک خروجی،
+\lr{pMOS} متقاطعِ سمت دیگر را روشن می‌کند و خروجی دیگر بالا
+می‌رود. در \lr{Dual-Rail Domino}، هر گره پویا با ساعت
+پیش‌شارژ می‌شود و هر خط خروجی از \lr{Inverter} متناظر
+می‌آید \cite[بخش‌های \secnum{۹.۲.۳} و \secnum{۹.۲.۴.۲}]{weste}.

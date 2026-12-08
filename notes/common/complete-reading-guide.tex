@@ -4,8 +4,8 @@
 \addcontentsline{toc}{chapter}{راهنمای مطالعه}
 
 این جزوه از مبانی ریاضی، مدار و منطق دیجیتال آغاز می‌شود و به تحلیل
-ترانزیستور \lr{MOS}، رفتار مدارهای \lr{CMOS}، تأخیر، مصرف انرژی
-و سپس تغییرپذیری، قابلیت اطمینان و مقیاس‌گذاری می‌رسد. آشنایی قبلی با
+ترانزیستور \lr{MOS}، رفتار مدارهای \lr{CMOS}، تأخیر، مصرف انرژی،
+تغییرپذیری، قابلیت اطمینان، مقیاس‌گذاری و طراحی مدار ترکیبی می‌رسد. آشنایی قبلی با
 \lr{Digital Electronics} پیش‌نیاز مطالعه نیست. برای شروع، محاسبه با اعداد
 و خواندن یک تساوی ساده کافی است. فصل صفر ابزارهای لازم را با مثال آموزش می‌دهد.
 
@@ -32,6 +32,13 @@
 در مقیاس‌گذاری، ابتدا نسبت‌های هندسی و ولتاژ را بنویسید.
 سپس تأخیر گیت، طول سیم و سهم هزینه‌ی طراحی در هر واحد
 فروش‌پذیر را محاسبه کنید.
+در \hyperref[chap:combinational]{فصل ۶}، جدول درستی را به شبکه‌های
+ترانزیستوری تبدیل کنید و با قید یکسان بر ظرفیت ورودی و بار خروجی،
+تأخیر دو پیاده‌سازی را مقایسه کنید.
+سپس در همان فصل ببینید تغییر عرض‌ها چگونه ظرفیت یک پایه یا
+مقاومت مسیر یک جهت را تغییر می‌دهد. در مدارهای پویا، ترتیب
+شارژ و تخلیه را با فاز ساعت تطبیق دهید و بررسی کنید بار گره
+تا پایان ارزیابی چگونه حفظ می‌شود.
 
 پیش از خواندن پاسخ هر مثال، شکل مدار را رسم کنید، مرجع ولتاژ و جهت
 جریان را مشخص کنید و شرط‌های مدل را بنویسید. پس از حل، واحدها، علامت‌ها
@@ -84,6 +91,18 @@
     در \hyperref[sec:robustness-exercises]{تمرین‌های پایان فصل}،
     برازش خط، تابع تجمعی نرمال و احتمال اشتراک برای پیش‌بینی
     عمر و فرکانس در سطح قبولی مشخص به کار می‌روند.
+  \item \hyperref[sec:combinational-mux-logic]{طراحی \lr{MUX} با
+    \lr{Static CMOS}} جدول درستی و قانون \lr{De Morgan} را برای
+    ساخت مدار به کار می‌گیرد. در \hyperref[sec:combinational-mux-delay]{مقایسه‌ی
+    تأخیر دو پیاده‌سازی}، حاصل‌ضرب نسبت‌ها و ریشه‌ی دوم، رابطه‌ی ظرفیت‌ها
+    و تأخیر مسیر دومرحله‌ای را نشان می‌دهند.
+    در \hyperref[sec:combinational-exercise-pn]{تمرین نسبت \lr{P/N}}،
+    از مربع نامنفی برای یافتن کمینه استفاده می‌کنیم. در
+    \hyperref[sec:combinational-exercise-buffer]{تمرین افزودن مرحله}،
+    لگاریتم و قاعده‌ی مشتق حاصل‌ضربِ بحث
+    \hyperref[sec:delay-path-stage-count]{انتخاب تعداد مراحل} به کار می‌روند.
+    در \hyperref[sec:combinational-charge-sharing]{تمرین \lr{Charge Sharing}}،
+    از بقای بار و حل یک نامساوی برای بررسی سطح منطقی گیرنده استفاده می‌کنیم.
 \end{itemize}
 
 \subsection*{تطبیق موضوع‌ها با کتاب و اسلایدها}
@@ -104,6 +123,11 @@
 \lr{Variation-Tolerant Design}، بخش \secnum{۷.۷} خطاهای
 رایج تحلیل و بخش \secnum{۷.۸} نمونه‌های تاریخی را دنبال
 می‌کند \cite[صفحات چاپی ۲۷۴ تا ۲۸۳]{weste}.
+در فصل ۹، \lr{CVSL} در پیوند با \lr{Dual-Rail Domino} معرفی
+می‌شود. برای مطالعه‌ی تکمیلی، بخش \secnum{۹.۵} کتاب به
+\lr{Silicon-On-Insulator (SOI)} و بخش \secnum{۹.۶} به
+\lr{Subthreshold Circuit Design} اختصاص دارد
+\cite[صفحات چاپی ۳۳۹ و ۳۶۰ تا ۳۶۶]{weste}.
 
 \begin{center}
 \small
@@ -141,6 +165,15 @@
 \secnum{۷.۵.۱.۶} (ص. ۲۶۶) & \hyperref[sec:robustness-monte-carlo]{نمونه‌گیری \lr{Monte Carlo}} & \cite[اسلاید ۶]{variationsslides}\\
 \secnum{۷.۵.۲} و \secnum{۷.۵.۳} & \hyperref[sec:robustness-spatial]{منشأ تغییر طول کانال}، \hyperref[sec:robustness-statistics]{اثر تغییرپذیری بر تأخیر مسیر} و \hyperref[sec:robustness-exercise-oscillator]{قبولی در آزمون فرکانس} & تکمیل از کتاب\\
 تمرین‌های فصل ۷ & \hyperref[sec:robustness-exercises]{حل تمرین‌های \secnum{۷.۲}، \secnum{۷.۳} و \secnum{۷.۶}} & \cite[اسلاید ۲۷]{variationsslides}\\
+\secnum{۹.۱} و \secnum{۹.۲.۱.۱} تا \secnum{۹.۲.۱.۳} & \hyperref[sec:combinational-mux-logic]{ساخت \lr{MUX}}، \hyperref[sec:combinational-mux-delay]{مقایسه‌ی تأخیر} و \hyperref[sec:combinational-input-order]{ترتیب ورودی‌ها} & \cite[اسلایدهای ۲ تا ۱۱]{combinationslides}\\
+\secnum{۹.۲.۱.۴} تا \secnum{۹.۲.۱.۶} & \hyperref[sec:combinational-asymmetric]{گیت نامتقارن}، \hyperref[sec:combinational-skew]{گذار بحرانی} و \hyperref[sec:combinational-pn]{نسبت \lr{P/N}} & \cite[اسلایدهای ۱۲ تا ۱۹]{combinationslides}\\
+\secnum{۹.۲.۲.۱} & \hyperref[sec:combinational-ratioed]{تعادل جریان و توان در \lr{Pseudo-nMOS}} & \cite[اسلایدهای ۲ تا ۹]{extendedcmos}\\
+\secnum{۹.۲.۴} & \hyperref[sec:combinational-dynamic-phases]{فازهای ساعت}، \hyperref[sec:combinational-dynamic-monotonicity]{\lr{Monotonicity}} و \hyperref[sec:combinational-dual-rail]{\lr{Domino} دو‌ریل} & \cite[اسلایدهای ۱۰ تا ۱۹]{extendedcmos}\\
+\secnum{۹.۲.۴} و \secnum{۹.۳} & \hyperref[sec:combinational-dynamic-keeper]{\lr{Keeper}}، \hyperref[sec:combinational-charge-sharing]{اشتراک بار}، نویز و توان & \cite[اسلایدهای ۲۰ تا ۲۵]{extendedcmos}\\
+\secnum{۹.۲.۵} & \hyperref[sec:combinational-pass-logic]{\lr{Transmission Gate}، \lr{LEAP} و \lr{CPL}} & \cite[اسلایدهای ۲۶ تا ۲۹]{extendedcmos}\\
+تمرین‌های فصل ۹ & \hyperref[sec:combinational-exercises]{تمرین‌های \secnum{۹.۱۱}، \secnum{۹.۱۳} و \secnum{۹.۱۴}}\newline
+\hyperref[sec:combinational-exercise-domino]{تمرین‌های \secnum{۹.۳۵}، \secnum{۹.۳۸} و \secnum{۹.۴۲}} &
+\cite[اسلاید ۲۰]{combinationslides}\cite[اسلاید ۳۰]{extendedcmos}\\
 \bottomrule
 \end{tabularx}
 \end{center}

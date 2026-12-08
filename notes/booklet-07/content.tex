@@ -1,0 +1,46 @@
+% !TeX root = ../complete.tex
+\chapter{طراحی مدارهای ترکیبی در \texorpdfstring{\lr{CMOS}}{CMOS}}
+\label{chap:combinational}
+
+برای یک تابع منطقی، چگونه از جدول درستی به مدار ترانزیستوری می‌رسیم؟
+اگر دو مدار همان تابع را بسازند، بار ورودی و خروجی چه اثری بر انتخاب
+میان آن‌ها دارد؟ در مدار ترکیبی، خروجی پس از پایان گذرا با ورودی‌های
+کنونی تعیین می‌شود. در مدار ترتیبی، حالت ذخیره‌شده نیز در تعیین خروجی
+نقش دارد \cite[بخش \secnum{۹.۱}، صفحه‌ی چاپی ۳۲۷]{weste}.
+
+برای خواندن نخست، از
+\NotesTopic{sec:ch1-mux}{عملکرد \lr{Multiplexer}} و
+\NotesTopic{sec:ch1-static}{ساخت گیت با دو شبکه‌ی \lr{CMOS}}
+شروع کنید. در \NotesTopic{sec:combinational-static}{طراحی با \lr{Static CMOS}}،
+ابتدا خروجی هر پیاده‌سازی را از روی جدول درستی و مسیرهای هدایت کنترل کنید.
+سپس \NotesTopic{sec:delay-path-equal-effort}{مدل اندازه‌گذاری مسیر چندمرحله‌ای}
+را برای مقایسه‌ی تأخیر دو پیاده‌سازی زیر بار یکسان به کار ببرید.
+در تمرین ترتیب ورودی‌ها، با کمک
+\NotesTopic{sec:delay-elmore}{مدل تأخیر \lr{Elmore}} دنبال کنید که
+وضعیت یک گره داخلی پیش از تغییر ورودی چگونه بر گذار خروجی اثر می‌گذارد.
+در \NotesTopic{sec:combinational-critical-sizing}{اندازه‌گذاری برای ورودی و گذار بحرانی}،
+ابتدا پایه‌ای را پیدا کنید که بار ورودی کمتری می‌خواهد و سپس جهت
+گذار حساس را در هر مرحله دنبال کنید.
+
+در
+\NotesTopic{sec:combinational-ratioed}{\lr{Pseudo-nMOS}}، تعادل جریان
+در خروجی را بررسی کنید. سپس در
+\NotesTopic{sec:combinational-dynamic-phases}{\lr{Dynamic Logic}}،
+ابتدا فاز ساعت و سپس مسیر شارژ یا تخلیه را از روی شکل موج مشخص کنید.
+برای \NotesTopic{sec:combinational-charge-sharing}{\lr{Charge Sharing}}،
+بقای بار و برای \NotesTopic{sec:combinational-pass-logic}{\lr{Pass-Transistor Logic}}،
+رفتار \NotesTopic{sec:pass-transistor}{ترانزیستور در نقش کلید}
+را مرور کنید. در
+\NotesTopic{sec:combinational-exercises}{شش تمرین پایان فصل}،
+این روش‌ها را برای انتخاب اندازه‌ی گیت، مقایسه‌ی مسیرها و
+تحلیل یک مدار تفاضلی به کار می‌بریم. برای مسئله‌ی افزودن مرحله،
+\NotesTopic{sec:delay-path-stage-count}{رابطه‌ی لگاریتم با تعداد مراحل}
+را مرور کنید.
+
+\input{notes/booklet-07/static-cmos}
+\input{notes/booklet-07/sizing}
+\input{notes/booklet-07/ratioed}
+\input{notes/booklet-07/dynamic}
+\input{notes/booklet-07/dynamic-robustness}
+\input{notes/booklet-07/pass-logic}
+\input{notes/booklet-07/exercises}
