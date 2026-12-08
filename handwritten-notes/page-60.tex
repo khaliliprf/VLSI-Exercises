@@ -1,0 +1,35 @@
+% !TeX program = xelatex
+% Physical page 60 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Gate Sizes}
+
+اگر \(\hat f\) را به صورت زیر تعریف کنیم:
+\[
+  \hat f=gh=g\frac{C_{\mathrm{out}}}{C_{\mathrm{in}}}
+\]
+در این صورت:
+\[
+  \Rightarrow\quad C_{\mathrm{in}i}=\frac{g_i C_{\mathrm{out}i}}{\hat f}
+\]
+
+\(\ast\) \lr{Example: 3-stage path.} می‌خواهیم ببینیم که:
+
+۱) کمترین \lr{delay} چقدر است؟
+
+۲) نسبت‌های گیت‌ها چه باید باشند؟ در این سؤال \(N\) هم معلوم است. \(x\) (سایز \lr{NAND}) و \(y\) (سایز \lr{NOR}) که \lr{min} می‌کند \lr{delay} را، چیست؟
+
+برای محاسبه‌ی \(x\) و \(y\): \(g\) هر طبقه را به دست می‌آوریم. در \(h\) هر طبقه ضرب شده و \(f\) را می‌دهد. از آخر به اول می‌رویم. (از رابطه‌ی \(C_{\mathrm{in}i}\) بالای صفحه می‌توان استفاده کرد.)
+
+پیدا کردن نسبت گیت‌ها با داشتن \(x\) و \(y\): برای هرکدام باید جمع مسیر \lr{pullup} نسبت به مسیر \lr{pulldown} نسبت‌هایشان برقرار باشد و در عین حال جمعشان برابر \(x\) یا \(y\) باشد.
+
+\end{document}

@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\thispagestyle{empty}
+
+{\Large\textbf{\lr{A VLSI}}\hfill\textbf{جلسه دوم}}\\
+\mbox{}\hfill{\small تاریخ: \mbox{\beginL ۷/۱۸\endL}}
+\par\smallskip\hrule\medskip
+
+\large
+\setlength{\parskip}{0.8em}
+
+\textbf{خازن اضافی (\lr{parasitice})}\footnote{املای \lr{parasitice} از دست‌نوشته حفظ شده است. صورت رایج این واژه \lr{parasitic} است.}:
+اولین مشکلش، در صورت \(\Delta V\) لحظه‌ای
+
+\begin{enumerate}
+  \renewcommand{\labelenumi}{(\theenumi)}
+  \item \textbf{جریان بی‌نهایت می‌شود. (که ما منبع جریان بی‌نهایت نداریم.)}\\
+        \(\hookleftarrow\) \textbf{تأخیر \lr{Rise Time} و \lr{Fall Time}}
+  \item \textbf{بحث بعدی، تأثیر خازن روی گیت: خود \lr{Inverter} با چه سرعتی\\
+        می‌خواهد تغییر کند (از \(1\leftarrow 0\) و از \(0\leftarrow 1\))، شارژ و دشارژ خازن.}
+\end{enumerate}
+
+\textbf{\lr{Slide 6}:} بهتر است که \lr{body} را زمین کنیم. یعنی آن را به‌عنوان رفرنس\\
+ولتاژ قرار دهیم \(\leftarrow\) چون می‌خواهیم دیودها خاموش باشند.\\
+وقتی این کار را می‌کنیم، وقتی گیت ولتاژش خیلی پایین باشد، دو دیود\\
+داریم در جهت مخالف هم. اگر ولتاژ گیت صفر باشد (بدنه هم صفر) \(\Leftarrow\)\\
+پس دیودها خاموش است و هیچ جریانی عبور نمی‌کند.\\
+ولی چون دیودها خلاف جهت هستند، پس اگر قرار به عبور جریان باشد،\\
+ممکن نیست \(\leftarrow\) \textbf{ایراد نگاه مبتنی بر دیود}.
+
+\textbf{ولتاژ گیت را مقداری افزایش دهیم:}
+ما یک خازن داریم. یک رسانای\\
+خوب با ولتاژ \(V>0\) و یک نیمه‌هادی با \(V=0\) داریم \(\Leftarrow\) ایجاد\\
+میدان الکتریکی.\\
+این میدان الکتریکی باعث می‌شود که به‌مرور حفره‌ها و الکترون‌ها\\
+جابه‌جا شوند (بار منفی به‌سمت گیت می‌رود) \(=\) \lr{inversion}.\\
+این جابه‌جایی حفره‌ها و الکترون‌ها \underline{۳} حالت دارد.
+
+یک ترانزیستور روشن، مقدار محدود و کران‌داری جریان می‌تواند از خود\\
+عبور دهد. این مقدار جریان، توسط ولتاژ تعیین می‌شود.
+
+\end{document}

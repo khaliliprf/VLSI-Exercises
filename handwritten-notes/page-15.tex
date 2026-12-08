@@ -1,0 +1,65 @@
+% !TeX program = xelatex
+% Physical page 15 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی پنجم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتارهای غیرایده‌آل ترانزیستور}
+
+\medskip
+بسیاری از موادی که اطراف ما هستند، به مرور زمان رفتارشان عوض می‌شود.
+
+\medskip
+\textbf{توضیحات منحنی \lr{Slid 4}:}\\
+دو نمودار، یکی در حالت تئوری و ایده‌آل و دیگری حالت آزمایشگاه است.\\
+این مفهوم که جریان پیوسته است و نمی‌تواند آنی جابه‌جا شود، منجر به این می‌شود\\
+که در مرز خطی و اشباع، جهش ناگهانی جریان نداشته باشیم و به رابطه‌ی
+\[
+  I_{\mathrm{sat}}=\frac{k}{2}(V_{gs}-V_t)^2
+\]
+رسیدیم.
+
+برای توجیه جریان اشباع در آزمایشگاه، یک ضریب که با آزمون و خطا به دست میاد،\\
+اضافه می‌کنیم:
+\hfill \(I_{\mathrm{sat}}=k/2\,(V_{gs}-V_t)^2(1+\lambda V_{ds})\)
+
+این \(\lambda\) را نباید با \(\lambda\) در \lr{Feature Size} اشتباه گرفت.
+
+\medskip
+\textbf{توجه)} رابطه‌ی \(I_{\mathrm{sat}}\) گفته‌شده در بالا، به ازای
+\(V_{ds}>V_{d\mathrm{sat}}\) است و نه مساوی.\\
+\textbf{توجه)} اگر صورت سؤال گفته شد از تأثیر مدولاسیون طول کانال صرف‌نظر کنید\\
+یعنی \(\lambda=0\).
+
+\medskip
+\noindent\begin{tikzpicture}[
+  entry/.style={anchor=north east,inner sep=0pt}
+]
+  \node[entry] (condition) at (15.65,0) {\begin{minipage}{15.3cm}
+    \setRTL
+    شرط اشباع بودن \textbf{\(V_{gs}-V_t<V_{ds}\) است. اگر \(V_{gs}=V_{ds}\)}
+    باشد، حتماً\\
+    ترانزیستور اشباع است.
+  \end{minipage}};
+  \node[entry] (on) at (15.65,-1.70) {\begin{minipage}{15.3cm}
+    \setRTL
+    \textbf{اگر \(I_{\mathrm{on}}=I_{DS}\) را تعریف کنیم:}
+    \hfill \(V_{gs}=V_{ds}=V_{dd}\)
+  \end{minipage}};
+  \draw[->,semithick,blue!60!black] ([xshift=-3.10cm,yshift=1mm]condition.south east)
+    -| ([xshift=-5.85cm,yshift=0.8mm]on.north east);
+\end{tikzpicture}
+
+\textbf{اگر \(V_{gs}=0\) و \(V_{ds}=V_{dd}\) باشد،
+\(I_{ds}=I_{\mathrm{off}}\). قرار این بود}\\
+تا وقتی \(V_{gs}<V_t\) است، \(I_{ds}=0\) باشد و بعد \(V_{gs}>V_t\)، یک\\
+جریان خطی داشته باشیم (تئوری). ولی در عمل مقدار کمی جریان داریم.
+
+\end{document}

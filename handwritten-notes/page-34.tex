@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+% Physical page 34 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{سؤال)} آیا با وجود رفتارهای غیرخطی و غیرایده‌آل ترانزیستور، نمی‌توان از\\
+آن استفاده کرد؟
+
+چرا، کماکان در یک سری بازه‌هایی رفتار سوئیچ را می‌توان از\\
+ترانزیستور گرفت.
+
+\medskip
+\textbf{سؤال)} برای اینکه حواسمان به رفتار غیرخطی و غیرایده‌آل ترانزیستور\\
+باشد، چه مواردی را باید لحاظ کنیم؟\\
+یکی از موارد مهم، ولتاژ تغذیه است.\\
+بحث \lr{Logical effort} (که در آینده گفته می‌شود).\\
+مصرف توان \qquad \(C_0\)\uncertainmark{۱}\qquad
+(توانی که در حالت عادی و غیر بایاس، مصرف می‌کند.)\\
+استفاده از \lr{MOSFET} به عنوان \lr{pass transistor} ملاحظات خاص\\
+خودش را دارد. (به عنوان \lr{Inverter} هم ملاحظات خاص خودش را دارد.)
+
+\medskip
+\textbf{\(\curvearrowleft\) رفتارهای غیرایده‌آل \lr{Process}}
+
+خودِ فرآیند ساخت از خودش رفتارهای عجیب نشان می‌دهد.\\
+روی یک \lr{wafer}، \(n\) تا از یک مدار را تکرار کردیم (تعداد زیادی ترانزیستور\\
+روی یک \lr{wafer}).\\
+در حالت ایده‌آل انتظار داریم همه‌ی این ترانزیستورها، رفتار یکسانی\\
+داشته باشند. ولی در عمل این‌طور نیست.\\
+در عمل: \(L_{\mathrm{eff}}\) می‌تواند متفاوت باشد، \(V_t\) یکسان نیست، \(t_{\mathrm{ox}}\)\\
+می‌تواند متفاوت باشد.
+
+\medskip
+نقطه‌ی \lr{T (Typical)}: تغییرات حول این نقطه‌ی \lr{T} است.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۳۴.}
+در [۱]، نمادِ سطر «مصرف توان» با خوانش احتمالی \(C_0\) آمده است.\par}
+
+\end{document}

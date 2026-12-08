@@ -1,0 +1,78 @@
+% !TeX program = xelatex
+% Physical page 73 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Static power}
+
+\(\leftarrow\) \lr{Power gating}
+
+قطع منبع تغذیه.
+
+مزیت اصلی این روش به \lr{Clock gating} این است که این \lr{Static power} ندارد.
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.12cm]
+\draw (-.65,2.46)--(4.1,2.46);
+\node[above] at (-.37,2.46) {$V_{\mathrm{DD}}$};
+\draw (-.05,1.37)--(3.55,1.37)--(3.55,1.6) (1.69,1.37)--(1.69,.99);
+\node[right] at (1.69,1.2) {$V_{\mathrm{DDV}}$};
+\foreach \x in {0,1.23,2.47,3.55}{
+  \begin{scope}[shift={(\x,0)}]
+  \draw (0,2.46)--(0,2.2)--(-.21,2.2)--(-.21,1.6)--(0,1.6)--(0,1.37);
+  \draw (-.32,1.6)--(-.32,2.07) (-.39,1.85) circle (.07);
+  \draw (-.46,1.85)--(-.57,1.85);
+  \end{scope}
+}
+\draw (-.57,1.85)--(-1.35,1.85) node[left] {\lr{sleep}};
+\draw (-.57,1.85)--(-.57,2.02)--(2.98,2.02)--(2.98,1.85);
+\foreach \x in {1.23,2.47}{\draw (\x-.57,2.02)--(\x-.57,1.85);}
+\draw[->] (4.1,2.46) to[out=-70,in=8] (3.77,2.18);
+\node[anchor=west,align=center] at (4.2,2.35) {\lr{header switch}\\\lr{Transistor}};
+\draw (.76,-.55) rectangle (2.65,.99);
+\node[align=center,font=\small] at (1.71,.21) {\lr{Power}\\\lr{gated}\\\lr{block}};
+\draw (1.71,-.55)--(1.71,-.81) node[ground]{};
+\draw (.04,.68)--(.76,.68) (.04,-.26)--(.76,-.26);
+\node at (.17,.23) {$\vdots$};
+\node[left] at (-.12,.23) {\lr{Inputs}};
+\draw (2.65,.67)--(3.71,.67) (2.65,-.27)--(3.71,-.27);
+\foreach \y in {.72,-.2}{
+  \begin{scope}[shift={(3.71,\y)}]
+  \draw (0,-.35)--(0,.35)--(.25,.35).. controls (.95,.35) and (.95,-.35)..(.25,-.35)--cycle;
+  \draw (.77,0)--(1.11,0);
+  \end{scope}
+}
+\draw (4.12,1.27)--(3.39,1.27)--(3.39,.89)--(3.71,.89)
+  (3.39,.89)--(3.39,-.02)--(3.71,-.02);
+\node[right] at (4.12,1.27) {$\overline{\text{\lr{sleep}}}$};
+\node at (4.74,.26) {$\vdots$};
+\node[right] at (4.91,.26) {\lr{outputs}};
+\node[below,align=center] at (4,-.6) {\lr{output}\\\lr{Isolation}};
+\end{tikzpicture}
+\end{center}
+در \lr{Clk gating} توان استاتیک تغییری نمی‌کند. ولی اینجا هم توان استاتیک و هم دینامیک را از بین بردیم.
+
+\(\ast\) سر راه تغذیه‌ی \(V_{\mathrm{DD}}\) سوئیچ می‌گذاریم. برای سوئیچ می‌توان یک \lr{pMOS} خیلی بزرگ گذاشت که تمام جریان لازم را بدهد که سایز خیلی بزرگ می‌شود. یا راه‌حل منطقی‌تر: موازی کردن چند \lr{pMOS}.
+
+از ترانزیستور \lr{pMOS} باید استفاده کنیم به خاطر \lr{\(V_t\) drop} که ۱ را خوب عبور می‌دهد.
+
+یک مدار اضافه \lr{output Isolation} می‌گذاریم سر راه خروجی‌ها چون می‌خواهیم مطمئن شویم که زمانی خروجی را ببینیم که \lr{Valid} باشد.
+
+ممکن است خروجی نامعتبر بدهد چون زمانی که تغذیه وصل شد و مدار بالا آمد، لزوماً با \lr{Known State} بالا نمیاد.
+
+(در مدارات ترتیبی، علاوه بر ورودی به \lr{State} قبلی هم وابسته است. اینجا نمی‌دانیم \lr{State} قبلی چیست مگر اینکه برای \lr{FF}ها یا \lr{Latch}ها ریست گذاشته باشیم که موقعی که بالا میاد، با \lr{State \(=0\)} بیاد که می‌گوییم \lr{Known State}) \(\longleftarrow\) هزینه داره.
+\[
+ \begin{aligned}
+ \text{\lr{output}}=0 &\longleftarrow \text{\lr{Sleep}}=1\\
+ \text{\rl{انتقال خروجی}} &\longleftarrow \text{\lr{Sleep}}=0
+ \end{aligned}
+\]
+
+\end{document}

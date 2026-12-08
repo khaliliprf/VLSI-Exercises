@@ -1,0 +1,58 @@
+% !TeX program = xelatex
+% Physical page 44 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی سیزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{Delay Estimation}}
+
+\lr{Step Response} که حل معادله دیفرانسیل (به ازای ورودی پله) برای محاسبه تأخیر\\
+است، فقط \lr{1\textsuperscript{st} order RC Res} را می‌دهد.
+
+\medskip
+\noindent\makebox[\linewidth][r]{%
+  \tikz\node[draw,dashed,inner sep=3pt] {\rl{۱) \lr{RC Delay}}};%
+}\par
+ترانزیستور را مشابه مقاومت می‌بینیم. (در واقعیت مقاومت\\
+خطی نیست ولی در تخمین فرض می‌کنیم مقاومت ثابتی است.)\\
+\(\leftarrow\) \lr{Effective Resistance}: مقاومت مؤثر ترانزیستور.\\
+خازن را که می‌توان اندازه‌گیری کرد، اگر مقاومت را هم به دست بیاوریم،\\
+می‌توان تخمین زد \(t_{pd}\) را بر اساس \lr{RC}.
+
+\medskip
+برای ببینیم \lr{effective R} چقدر است، از شاکلی ایده می‌گیریم.
+\[
+ I_{ds}=\frac{V_{ds}}R\quad\longrightarrow\quad R=\frac{V_{ds}}{I_{ds}}.
+\]
+یعنی اگر \(V_{ds}\) و \(I_{ds}\) را داشته باشیم، می‌توان \(R\) را یافت. حالا با توجه\\
+به اینکه جریان و ولتاژ تغییر می‌کنند، \lr{Average} آنها را در نظر می‌گیریم.\\
+که \(R\) را محاسبه نمی‌کنیم و مقدارش را داریم.
+
+\noindent\begin{latin}
+\centering
+\begin{tikzpicture}[semithick]
+  \node[anchor=west] at (0,0) {For 65 nm};
+  \draw[->] (2.22,0) to[out=0,in=180] (2.52,0.28)
+    to[out=70,in=180] (2.91,0.64);
+  \draw[->] (2.22,0) to[out=0,in=180] (2.52,-0.28)
+    to[out=-70,in=180] (2.91,-0.64);
+  \node[anchor=west] at (3.12,0.64)
+    {\(C:\ 1\,\mathrm{fF}/\mu\mathrm{m}\;\rightarrow\) For \(\omega/L=1\)};
+  \node[anchor=west] at (3.12,-0.64)
+    {\(R:\ 1.25\,\mathrm{k\Omega}\cdot\mu\mathrm{m}\;\rightarrow\) For \(\omega/L=1\)};
+\end{tikzpicture}
+\end{latin}
+
+در این مدل، ترانزیستور را مدل می‌کنیم به صورت ترکیبی از یک سوئیچ\\
+ایده‌آل \(+\) مقاومت و خازنی که به آن وصل شده است.\\
+این تخمین‌ها به طور نسبی در نظر گرفته شده و همه با ترانزیستور واحد مقایسه\\
+می‌شود. پس \lr{Feature Size} مهم نیست.
+
+\end{document}

@@ -1,0 +1,61 @@
+% !TeX program = xelatex
+% Physical page 92 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{NRE}
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.7cm]
+\node[anchor=west] at (5.9,0) {\rl{هزینه‌های}};
+\draw (5.8,0)--(5.8,-1.62);
+\draw[->] (5.8,0)--(5.38,0) node[left] {\rl{مهندسی}};
+\draw[->] (5.8,-1.62)--(5.38,-1.62) node[left] {\lr{prototype}};
+\node at (3.77,-.03) {$\left.\vphantom{\begin{matrix}a\\a\\a\end{matrix}}\right\}$};
+\node[anchor=east,align=right] at (3.53,-.03) {\rl{طراح}\\\rl{بیمه، آموزش، کامپیوتر}\\\rl{ابزارهای \lr{CAD}}};
+\node at (3.23,-1.95) {$\left.\vphantom{\begin{matrix}a\\a\end{matrix}}\right\}$};
+\node[anchor=east,align=right] at (3.02,-1.95) {\lr{Mask set}\\\lr{package + test fixture}};
+\end{tikzpicture}
+\end{center}
+
+\(\leftarrow\) \lr{Fixed cost}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.72cm]
+\node[right] at (2.1,0) {\rl{هزینه‌ها}};
+\draw (1.96,0)--(1.96,-1.22);
+\foreach \y/\name in {0/data sheet,-.61/Marketing,-1.22/Yield}{
+  \draw[->] (1.96,\y)--(1.48,\y) node[left] {\lr{\name}};
+}
+\end{tikzpicture}
+\end{center}
+
+\begin{center}
+\lr{Chap 9: Combinational design}
+\end{center}
+
+\lr{Static CMOS}: مداری است که:
+
+\(\checkmark\) به تعداد ورودی‌هایش ترانزیستور \lr{nMOS} دارد و \lr{pMOS} دارد.
+\[
+ \text{\rl{تعداد \lr{Input}}}=\text{\rl{تعداد \lr{pMOS}}}=\text{\rl{تعداد \lr{nMOS}}}\quad\Longleftarrow
+\]
+\(\checkmark\) شبکه‌ی \lr{pulldown} فقط متشکل از \lr{nMOS}ها و شبکه‌ی \lr{pullup} فقط تشکیل می‌شود از \lr{pMOS}ها.
+
+\(\checkmark\) شبکه‌ی \lr{pulldown} و \lr{pullup} همواره دوگان هم هستند.
+
+\(\ast\) می‌خواهیم در چارچوب \lr{Static CMOS} جلو برویم. سه گزینه داریم:
+
+گزینه‌ی ۱) استفاده از مدارات \lr{AND} و \lr{OR} به طور مستقیم.
+
+گزینه‌ی ۲) استفاده از \lr{NAND} و \lr{NOR} و \lr{NOT}.
+
+به واسطه‌ی ماهیت ترانزیستورهایی که داریم، \lr{Inverting logic} می‌توانیم راحت بسازیم. \lr{Non-Inverting} مستقیم قابل ساخت نیستند.
+
+\end{document}

@@ -1,0 +1,66 @@
+% !TeX program = xelatex
+% Physical page 40 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\fbox{\rl{\mbox{\beginL ۲.۵\endL} کتاب}}\hfill جلسه‌ی یازدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۱\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{DC Response}}
+\qquad \textbf{جهت جریان؟}\\
+که یعنی رفتار خروجی نسبت به ورودی (مثلاً \(V=0/1\)\uncertainmark{۱}).
+
+یک \lr{Inverter} داریم. در \lr{nMOS}، \lr{Source} را زمین می‌کنیم، پس\\
+جریان‌دهی به \(\downarrow\) سمت است، انگار خروجی را به زمین اتصال کوتاه کردیم.\\
+\(\Leftarrow\) ترانزیستور \lr{nMOS} وارون می‌کند: \(V_{\mathrm{in}}=V_{DD}\)
+\(\leftarrow\) \(V_{\mathrm{out}}=0\)\\
+ولی یک \lr{nMOS} به تنهایی برای داشتن \lr{Inverter} کفایت نمی‌کند.\\
+در نتیجه از یک \lr{pMOS} هم استفاده می‌کنیم.
+
+\(\ast\) جهت قراردادی \lr{pMOS} از \lr{Source} به \lr{drain}؟\\
+در \lr{pMOS}، \lr{Source} پایه‌ای است که به \(V_{DD}\) وصل شده است. وقتی\\
+\lr{pMOS} روشن است، انگار خروجی اتصال کوتاه شده به \(V_{DD}\).\\
+یعنی در \lr{pMOS}: \(V_{\mathrm{in}}=0\) \(\leftarrow\) \(V_{\mathrm{out}}=V_{DD}\)
+
+\medskip
+\textbf{\lr{DC Response}:} یعنی ولتاژ خروجی را به ازای ولتاژ ورودی در حالت ماندگار در نظر بگیریم.
+
+ولی اینکه در حالت گذار از \(1\leftarrow0\) و برعکس چه اتفاقی می‌افتد هم مهم است. مبنا هم\\
+برای این تحلیل این است که: \qquad \(\mathrm{d}\xrightarrow[\ I\ ]{}\mathrm{s}\)
+
+\noindent\begin{tikzpicture}[semithick]
+  \node[anchor=north east,inner sep=0pt] at (15.8,0) {\begin{minipage}{10.1cm}\setRTL
+    ۱) در زمان بی‌باری، طبق \lr{KCL} داریم:\\
+    ۲) وضعیت ترانزیستور
+  \end{minipage}};
+  \node[anchor=west] (kcl) at (2.65,-0.27) {\(I_{dsn}=|I_{dsp}|\)};
+  \node[anchor=north east,inner sep=0pt] at (15.8,-1.45) {\begin{minipage}{15.3cm}\setRTL
+    \lr{Inverter} را در حالت بی‌بار (بدون \lr{Load}) است پس هیچ جریان به \lr{out} نداریم پس طبق \lr{KCL}
+  \end{minipage}};
+  \draw[->] (0.32,-1.45) to[out=72,in=193] ([xshift=-1mm]kcl.west);
+\end{tikzpicture}
+
+جریان وابسته است به اینکه در کدام ناحیه هستیم. به ازای گذار از \(V_{\mathrm{in}}\) به \(V_{\mathrm{out}}\) چه\\
+تغییراتی روی \lr{nMOS} و \lr{pMOS} اتفاق می‌افتد؟ وضعیتشان چیست؟
+
+\medskip
+\noindent \textbf{\lr{nMOS operation}:}
+\hfill
+\(\text{\lr{nMOS}}\:
+  \left\{\begin{aligned}
+    V_{gsn}&=V_{\mathrm{in}}\\
+    V_{dsn}&=V_{\mathrm{out}}
+  \end{aligned}\right.\)
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۰.}
+در [۱]، عبارت ریزِ زیر عنوان با صورتِ دیداری \(V=0/1\) ثبت شده و تعبیر ممیز یا خط مورب قطعی نیست.\par}
+
+\end{document}

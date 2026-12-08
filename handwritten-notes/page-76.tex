@@ -1,0 +1,42 @@
+% !TeX program = xelatex
+% Physical page 76 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{process Variation}
+
+ب) طول کانال:
+
+\lr{LER}: در ضخامت مقداری اعوجاج داریم (باریک‌تر یا کلفت‌تر).
+
+ج) \lr{InterConnect}:
+
+اعوجاج در مسیرهای \lr{InterConect} یا در ضخامت ترانزیستور.
+
+\(\leftarrow\) \lr{spatial Distribution}
+
+وقتی به \lr{process var} نگاه می‌کنیم، می‌بینیم یه سری وابستگی‌های مکانی وجود دارد.
+
+ـ \lr{within-die (WID) / intradie}: داخل یک \lr{die}، یک گوشه مثلاً سریع‌تر از گوشه‌ی دیگر است.
+
+ـ \lr{Die-to-Die (D2D) / Inter die}: در همه‌ی \lr{die}های یک \lr{wafer} ویژگی‌ای مشترک است (مثلاً گوشه‌ی پایین‌چپ سریع‌تر است).
+
+ـ \lr{wafer-to-wafer (W2W)}: در همه‌ی \lr{wafer}ها یک مشکل مشترک است (مثلاً تمام \lr{die}هایی که از مرکز \lr{wafer}ها آمدن یک ایراد مشترک دارند).
+
+ـ \lr{Lot-to-Lot (L2L)}: همه‌ی \lr{wafer}های تولیدی یک روز یک مشکل دارند.
+
+\(\ast\) ترانزیستورهایی که به هم نزدیک‌ترن، رفتارهای شبیه به هم دارند.
+
+\(\leftarrow\) شبیه‌سازی \lr{Monte Carlo}
+
+تعداد خیلی زیادی روی نمونه‌های واقعی آزمایش انجام دهیم. تست‌های مختلفی روی \lr{die}های مختلف انجام می‌دهند و به \lr{Scatter plot} نگاه می‌کنند ببینن از جهت آماری بین اینها نتیجه‌ای هست یا نه.
+
+\end{document}

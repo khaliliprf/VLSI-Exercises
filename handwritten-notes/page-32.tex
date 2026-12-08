@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+% Physical page 32 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill سربرگِ بریده\uncertainmark{۱} \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\textbf{۴) \lr{Leakage}}
+
+\medskip
+\textbf{\(\ast\) نکات مهم رابطه‌ی \lr{Slide 27}:}\\
+\(\checkmark\) \(\omega\)\uncertainmark{۲} در این رابطه به عنوان ضریب آمده، یعنی جریان با \(\omega\) رابطه‌ی\\
+مستقیم دارد. (هرچه عرض ترانزیستور بیشتر باشد، مقدار جریان عبوری\\
+هم بیشتر خواهد بود.)\\
+عمده‌ی جریان نشتی \lr{BTBT} بین \lr{drain} و کانال است.
+
+\medskip
+\(\checkmark\) ۳) \textbf{\lr{GIDL}:} بهتر است هنگام \lr{Fabricate}، \lr{gate} مقدار کمی\\
+\lr{overlap} با \lr{drain} و \lr{Source} داشته باشد. \hfill
+\begin{tikzpicture}[x=1cm,y=1cm,baseline=0pt,semithick]
+  \draw (0,0) -- (3.15,0);
+  \draw[blue!50!black] (0.18,0) -- (0.18,-0.36) -- (1.16,-0.36) -- (1.16,0)
+    (2.12,0) -- (2.12,-0.36) -- (2.96,-0.36) -- (2.96,0);
+  \draw (0.97,0) -- (0.97,0.33) -- (2.27,0.33) -- (2.27,0);
+  \draw[red!65!black] (1.10,0) circle[radius=2.1pt] (2.19,0) circle[radius=2.1pt];
+\end{tikzpicture}
+
+این پدیده می‌گوید وقتی رفتار ترانزیستور را در ناحیه‌ی قطع (\lr{Cutoff}) می‌بینیم،\\
+با فرض اینکه \(V_{ds}\) ثابت است، تا یک جایی با کاهش \(V_{gs}\)، روند جریان\\
+نشتی هم کاهشی است، ولی از یک جایی به بعد با کاهش \(V_{gs}\)،\\
+جریان نشتی شروع می‌کند به زیاد شدن.
+
+بهترین توجیه برای این پدیده می‌گوید به نظر می‌رسد \lr{overlap}ای که\\
+بین \lr{gate} و \lr{drain} وجود دارد، یک \lr{Leakage}ای به وجود می‌آورد.\\
+(بیشترین تأثیرش هم زمانی است که \(V_{ds}=V_{DD}\) باشد.)
+
+\noindent\begin{tikzpicture}[semithick]
+  \draw (10.45,0) -- (15.65,0) (11.86,0) -- (11.86,0.80) -- (14.20,0.80) -- (14.20,0);
+  \draw[blue!50!black] (10.76,0) -- (10.76,-0.79) -- (12.13,-0.79) -- (12.13,0)
+    (14.02,0) -- (14.02,-0.79) -- (15.16,-0.79) -- (15.16,0);
+  \draw (11.16,0) -- (11.16,0.41) (14.86,0) -- (14.86,0.41) (13.01,0.80) -- (13.01,1.19);
+  \node[above] at (11.16,0.41) {\lr{GND}};
+  \node[above] at (14.96,0.41) {\(V_{DD}\)};
+  \node[anchor=west] at (13.01,1.25) {\(-0/\ldots\)\rl{\uncertainmark{۳}}};
+  \draw[->,red!65!black] (14.64,-0.34) to[out=175,in=-65] (14.18,-0.05)
+    to[out=111,in=0] (13.96,0.37) -- (12.26,0.37)
+    to[out=180,in=83] (11.94,-0.10) to[out=-95,in=9] (11.61,-0.40);
+  \node[anchor=east,inner sep=0pt] at (10.02,-0.10) {\begin{minipage}{9.9cm}
+    \setRTL \lr{Leakage}ای که به واسطه‌ی \lr{gate} به وجود آمده. (یعنی\\
+    گیت باعث به وجود آمدن این جریان شده.)
+  \end{minipage}};
+\end{tikzpicture}
+
+\textbf{توجه)} \lr{GIDL} یک پدیده‌ی واحد است و مقایسه‌ای نیست. یعنی روی یک\\
+منحنی می‌بینیم که با کاهش شدید \(V_{gs}\)، جریان افزایش پیدا می‌کند.\\
+اما \lr{DIBL} تفاضل مقدار جریان در \(V_{gs}\) ثابت با تغییر \(V_{ds}\) است.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۳۲.}
+در [۱] سربرگ از بالا بریده است. در [۲] شکلِ نماد عرض به صورت \(\omega\) آمده و \(w\) نیز خوانش ممکن است.
+در [۳] تنها بخش آغازین برچسب منفیِ گیت خواناست.\par}
+
+\end{document}

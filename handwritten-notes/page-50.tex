@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+% Physical page 50 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{3-input NAND Elmore}}
+
+\medskip
+در \lr{Elmore delay}، \(R\) و \(C\)هایی را در نظر می‌گیرد که در حالت
+\lr{Steady state} مدار\\
+تأثیر دارند.
+
+\medskip
+برای \lr{Rising} (خروجی از \(1\leftarrow0\))، سه نگاه می‌توان داشت:
+
+\medskip
+\noindent\(\checkmark\) اگر خیلی دقیق در نظر بگیریم (\lr{maximal}):
+\[
+\begin{aligned}
+ R(9+5h)C+\left(R+\frac R3\right)3C+\left(R+\frac{2R}3\right)3C
+    &=(18+5h)RC.
+\end{aligned}
+\]
+\(\checkmark\) اگر خیلی دقت کمی باشد (\lr{minimal}): \qquad \(R(9+5h)C\).\\
+در این تحلیل فقط خازن \((9+5h)C\) را در نظر می‌گیرد.
+
+\medskip
+\(\checkmark\) \lr{Elmore}: \qquad \(R(9+5h)C+R\,3C+R\,3C=(15+5h)RC\).\\
+ایراد تحلیل \lr{minimal} این است که زمانی که خروجی از صفر به ۱ ببریم،\\
+یک جریانی عبور می‌کند و داخل خازن می‌رود تا شارژ شود. در همان\\
+زمان یک بخشی از جریان داخل خازن پایین هم می‌رود.\\
+ولی تحلیل \lr{minimalistic} این جریان را \lr{Ignore} می‌کند، پس خطا\\
+را زیاد می‌کند، چون تأثیر خازن‌های \lr{nMOS} را نمی‌توان نادیده گرفت.
+
+\medskip
+در حالت \lr{Steady State}، ولتاژ روی خازن‌های پایینی \(V_{DD}\) است.\\
+پس اختلاف پتانسیل دو سر مقاومت صفر است. (غیر این باشد جریان\\
+ایجاد می‌شود.)
+
+برای رسیدن به \lr{Steady state}، \(R/3\)ها نقشی دارند؟ آنچه تأثیرگذار\\
+است در سرعت رسیدن به \(V_{DD}\) در حالت پایدار، \(R\) است.
+
+\end{document}

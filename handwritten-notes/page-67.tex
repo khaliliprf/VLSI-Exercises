@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% Physical page 67 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Activity Factor}
+
+اگر سیگنال \lr{Clock} را داشته باشیم (\(f\))، \(\alpha=1\) است.
+یعنی \(f_{\mathrm{sw}}=\alpha f\).
+
+اما اگر المان دیگری در مدار هست که با آن فرکانس تغییر نمی‌کند، \(\alpha\) را به صورت نسبت \lr{switching} واقعی به \(f\) تعریف می‌کنیم. \(\alpha\) برای نقاط مختلف مدار متفاوت است.
+
+پس رابطه‌ی توان دینامیک می‌شود:
+\[
+  \boxed{P_{\mathrm{sw}}=\alpha CV_{\mathrm{DD}}^2 f}
+\]
+که \(f\) فرکانس کلاک است.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\node[anchor=west,align=center] at (5.8,0) {\rl{انواع}\\\rl{توان}};
+\draw[->] (5.63,0)|-(5.27,.64);
+\draw[->] (5.63,0)|-(5.27,-.64);
+\node[anchor=east] at (5.19,.64) {\rl{استاتیک (ایستا)}};
+\node[anchor=east] at (5.19,-.64) {\rl{دینامیک (پویا)}};
+\draw[<-] (2.59,-.64)--(2.98,-.64)--(2.98,-1.27);
+\draw[->] (2.98,-1.27)--(2.59,-1.27);
+\node[anchor=east] at (2.51,-.64) {\rl{(بیشتر و مهم‌ترین)}\quad\lr{Switching}};
+\node[anchor=east] at (2.51,-1.27) {\lr{Short Circuit}};
+\end{tikzpicture}
+\end{center}
+
+\(\leftarrow\) \lr{Short Circuit Current}
+
+در نمودار \lr{VTC} که پنج ناحیه داشتیم، سه ناحیه ترانزیستورها روشن بودند.
+در این نواحی از \(V_{\mathrm{DD}}\) به \lr{Ground} یک مسیر اتصال کوتاه داریم.
+
+کمتر از \(10\%\) توان دینامیک مربوط به \lr{Short Circuit} است.
+\[
+ P_{\mathrm{total}}=P_{\mathrm{swt}}+P_{\mathrm{static}}
+\]
+\lr{Contention Current:}
+\begin{center}
+\begin{tikzpicture}
+\draw (.75,2.1)--(1.21,2.1) (.98,2.1)--(.98,1.52)--(.74,1.52)--(.74,1.24)--(.98,1.24)--(.98,.78)--(.74,.78)--(.74,.38)--(.98,.38)--(.98,.08) node[ground]{};
+\draw (.61,1.25)--(.61,1.5) (.61,1.38)--(.16,1.38)--(.16,1.91)--(.98,1.91);
+\draw (.61,.43)--(.61,.74) (.61,.575)--(-.24,.575) node[left] {$V_{\mathrm{in}}$};
+\draw (.98,1.01)--(1.95,1.01);
+\end{tikzpicture}
+\end{center}
+
+\end{document}

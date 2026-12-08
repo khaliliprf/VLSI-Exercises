@@ -1,0 +1,104 @@
+% !TeX program = xelatex
+% Physical page 99 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌ودوم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۳\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Asymmetric skew}
+
+ترکیب \lr{Asymmetric} برای ورودی‌ها (ترجیح یک ورودی بر دیگری).
+
+\(+\) \lr{skewed} برای گذار (ترجیح یک گذار خروجی بر دیگری).
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1.44cm,every node/.style={font=\small}]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (a) at (0,0) {andgate};
+\draw (a-a)--(-.4,.13) node[left] {$A$} (a-b)--(-.4,-.13) node[left] {$\overline{\mathrm{Reset}}$};
+\draw (.67,0) circle (.07) (.74,0)--(1.34,0) (1.41,0) circle (.07);
+\draw (1.48,-.22)--(1.48,.22)--(1.97,0)--cycle (1.97,0)--(2.34,0) node[right] {$Y$};
+\end{tikzpicture}
+\qquad
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);}
+}
+\pic (r) at (0,1.14) {mos};
+\pic at (0,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (r-s) {$1$};
+\pic (a) at (1.25,1.14) {mos};
+\pic at (1.25,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$2$};
+\pic (b) at (1.25,0.04) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$4/3$};
+\pic (c) at (1.25,-0.81) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$4$};
+
+\draw (r-t)--(a-t) (r-b)--(a-b)--(b-t) (b-b)--(c-t) (c-b) node[ground]{};
+\draw (a-b)--(1.82,.75) node[right] {$Y$};
+\draw (-1.45,.04) node[left] {$A$}--(b-g) (.56,.04) |- ([xshift=-1.42mm]a-g);
+\draw (-1.45,-.81) node[left] {$\mathrm{Re}$}--(c-g) (-.83,-.81) |- ([xshift=-1.42mm]r-g);
+\fill (.56,.04) circle (.027) (-.83,-.81) circle (.027);
+\end{tikzpicture}
+\end{center}
+در این مدار علاوه بر ترجیح ورودی \(A\) به \lr{Reset}، به لبه‌ها هم ترجیح داده.
+
+لبه‌ی پایین‌بر همان ۱ را می‌دهد ولی لبه‌ی بالابر در ازای \lr{Reset} کند شده است. (\(A\) کماکان همان سرعت قبلی را دارد ولی \lr{Reset} کندتره.)
+
+\(\leftarrow\) \lr{P/N Ratios}
+
+تا الان نسبت ترانزیستور \lr{P/N} را بر اساس \(\mu\) تنظیم می‌کردیم.
+
+از منظر تئوریک نسبت \lr{P/N} ایده‌آل چقدر باشد تا کمترین تأخیر را داشته باشیم؟
+
+\lr{min delay} را وقتی می‌گیریم که نسبت \(\sqrt K\) باشد (\(K=\mu_n/\mu_p\)).
+
+یعنی \(\sqrt2=1.4\) برای \lr{Inverter} خوب جواب می‌دهد و یک مقدار \(g\) را کم می‌کند.
+
+\(\Longleftarrow\) از منظر \lr{Avg delay} خیلی کم بهبود داریم ولی از منظر \lr{area} و \lr{Power} تفاوت قابل ملاحظه‌ای دارد.
+
+(برای \lr{NAND2} و \lr{NOR2} همان نسبت‌های قبلی‌ست.)
+
+\(\ast\) چالش کار: ضرب \(\lambda\) در \num{1.4} یک عدد صحیح نمی‌دهد. پس ناچاریم در عمل به عدد ۲ تقریب بزنیم. ولی از لحاظ تئوریک \num{1.4} ایده‌آل است.
+
+برای اثبات: \(K=\mu_n/\mu_p\)، نسبت بهینه را \(x\) در نظر گرفته، با \(x\)، تابع تأخیر را که برحسب \(x\) است حل کرده و کمینه می‌کنیم، به مقدار \(x\) که همان \(\sqrt K\) است می‌رسیم.
+
+\end{document}

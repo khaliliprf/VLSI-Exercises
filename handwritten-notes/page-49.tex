@@ -1,0 +1,57 @@
+% !TeX program = xelatex
+% Physical page 49 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{Elmore Delay}}\\
+تأخیر محاسبه‌شده با \lr{Elmore} دقیق‌تر از مدل \lr{RC} است.
+
+\medskip
+\(\ast\) \textbf{نکات مهم در تحلیل درخت \lr{Elmore}:}\\
+۱) \lr{Source} کجاست: بعضی اوقات منبع ولتاژ و بعضی اوقات زمین را باید مبنا\\
+قرار دهیم. (مثلاً برای \lr{Falling}، زمین مبناست.)
+
+۲) کدام مقاومت‌ها در \lr{Steady state} سیستم، تأثیرگذارند.
+
+\medskip
+\textbf{\(\curvearrowleft\) \lr{3-input NAND Elmore}}
+
+یک \lr{NAND} سه‌ورودی داریم که \(h\) تا \lr{NAND} مشابه خودش در خروجی قرار گرفتند.\\
+از منظر خروجی و ورودی، از نتایج \lr{RC delay} استفاده می‌کنم.\\
+برای ورودی \(5C\) و برای خروجی \(9C+3C+3C\) در \lr{RC delay} داشتیم.\\
+در این اسلاید، \(h\) تا \lr{NAND} اضافه شده.
+
+\medskip
+در مسیر تخلیه (\lr{Falling})، همه‌ی خازن‌هایی که شارژ شده‌اند، تخلیه می‌شوند.
+پس مقدار\\
+\(RC\)هایی که می‌بینیم نسبت به \lr{Source} را باید اندازه بگیریم.
+\lr{Source} اینجا زمین\\
+است چون زمین تخلیه می‌کند.
+
+\noindent برای \(\text{\lr{node}}\,n_1\): \qquad
+\(\displaystyle RC=\frac R3\times3C\)\\
+برای \(\text{\lr{node}}\,n_2\): \qquad
+\(\displaystyle {}=\frac{2R}{3}\times3C\)\uncertainmark{۱}\\
+برای \(\text{\lr{node}}\,n_3\): \qquad
+\(\displaystyle 12RC+5hRC=\frac{3R}{3}\times(9+5h)C\)\uncertainmark{۲}
+
+\medskip
+\(\ast\) اگر ترانزیستور قطع و سوئیچ باز باشد، باز هم خازنش را در نظر می‌گیریم.\\
+چون \lr{Charge} و \lr{Decharge} خازن فرقی ندارد و \lr{Transition} مهم است.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۹.}
+در [۱]، نتیجه‌ی سطر \(n_2\) در سمت چپ مساوی نوشته نشده است.
+در [۲]، مقدار \(12RC+5hRC\) در سطر \(n_3\) مطابق اسکن ثبت شده است.\par}
+
+\end{document}

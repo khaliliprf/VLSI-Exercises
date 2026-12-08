@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+% Physical page 52 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{Logical effort}}
+
+یک \(f\) تعریف می‌کنیم به عنوان \lr{effort delay}:
+\hfill \(f=gh\)\\
+(که \lr{Stage effort} هم گفته می‌شود.)\\
+خود \lr{effort delay} هم دو بخش دارد.\\
+\(g\): \lr{Logical effort}: توانایی گیت در درایو کردن، برای \lr{Inverter}\\
+متقارن \(g=1\) است.
+
+\(h\): \lr{electrical effort}: نسبت
+\(\overset{?}{C_{\mathrm{in}}/C_{\mathrm{out}}}\)\uncertainmark{۱}،
+چون فرض این است که\\
+گیت‌های هم‌نوع را به هم وصل می‌کنیم، می‌شود \lr{fanout}. همان مقداری\\
+است که درایو می‌کند. (در واقع باری که باید درایو کند.)
+
+\medskip
+\(p\): \lr{Parasitic delay}: ذات خود گیت در بی‌باری است که همان خازن\\
+پارازیتیک است که باعث تأخیر می‌شود. (به درون ترانزیستور مربوط است.)
+
+\medskip
+\textbf{\lr{Delay plots}:} نمودار اسلاید ۷، محور افقی \(h\) (\lr{electrical effort})\\
+را نشان می‌دهد یعنی \lr{fanout}، یعنی چندتا گیت درایو شود (\lr{Load}).\\
+محور عمودی نشان‌دهنده‌ی \lr{delay} تخمینی بر اساس \lr{logical effort} است.\\
+(یعنی \(gh+p\).)\\
+در نمودار، شیب خط نشان‌دهنده‌ی \(g\) و عرض از مبدأ نشان‌دهنده‌ی \(p\) است.\\
+\(g=1\) معرف \lr{Unit Inverter} است. \(\tau=3RC\) هم برای\\
+\lr{Inverter} واحد است. (که همه‌چیز را نسبت به آن می‌سنجیم.)\\
+برای \lr{2-input NAND}: \(g=4/3\) و \(p=2\) است.\\
+پس تأخیر \lr{2-input NAND} می‌شود:
+\hfill \(\displaystyle d=\frac{4}{3}h+2\).
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۵۲.}
+در [۱] نسبت به ترتیب \(C_{\mathrm{in}}/C_{\mathrm{out}}\) و با علامت سؤال در اسکن آمده است.\par}
+
+\end{document}

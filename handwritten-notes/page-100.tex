@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+% Physical page 100 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+بحث \lr{Sequencing}، \lr{Clock Skew} و \lr{Time borrowing}
+
+\(\leftarrow\) \lr{Sequencing}
+
+مدارهای ترکیبی (\lr{Combinational}) مدارهایی است که خروجی آنها فقط به ورودی وابسته است.
+
+اما در مدارات \lr{Sequencial} فقط با داشتن ورودی نمی‌توان گفت خروجی چیست، بلکه باید \lr{State} (ورودی قبلی) را هم بدانیم.
+
+پس باید تفکیک زمانی بکنیم.
+
+مدلی که برای مدارهای \lr{Sequen} داریم یا \lr{F.S.M (Finite State Machin)} است
+
+یا در حالت کلی جزیره‌های \lr{Combinational} که بین \lr{Register}ها محصور شده‌اند \(\longleftarrow\) اساس مدارهای سنکرون.
+
+جزیره‌ها مستقل‌اند و هرکدام به تنهایی بررسی می‌شوند. و به اتفاقاتی که در حین جابه‌جایی آنها توی این مدارها میفتد کاری نداریم، و فقط در لبه‌های کلاک را بررسی می‌کنیم.
+
+(هازارد\textsuperscript{[۱]} یعنی مدار \lr{Combin} یک رفتار \lr{non-deterministy} از خودش نشان دهد.)
+
+مدار \lr{Hazard-free} مداری است که سعی می‌شود کاملاً \lr{deterministic}اش کنیم که خیلی هزینه دارد و در مقیاس بالا شدنی نیست.
+
+برای ما فقط مهم است که در لبه‌های کلاک رفتار مدار درست باشد و بین دو لبه هر اتفاقی میفتد مهم نیست. پس به جای کل مدار، فقط در یک سری مقاطع خاص \lr{deterministic}اش می‌کنیم.
+
+یه سری ملاحظاتی لازم است. باید یه سری \lr{Sequancing} داشته باشیم، یعنی بگوییم کی مدار آماده است ازش \lr{Sample} بگیریم.
+
+در مدارهای الکتریکی یک سری المان‌های هماهنگ‌کننده قرار می‌دهیم \(\longleftarrow\) \lr{Flip flop}.
+
+\lr{FF}: دیتا زودتر رسید تا لبه‌ی کلاک نگهش می‌دارد. پس داره عدم رسیدن هم‌زمان را تنظیم می‌کند. ولی ایراد این است که ممکن است محدود کند کل سیستم را.
+
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۰.}
+در [۱]، ابتدای عبارت پرانتزی در میانه‌ی صفحه «هازارد» خوانده شده است. در سربرگ، هم «بیست‌وپنجم» و هم عدد داخل پرانتز آمده است.}
+
+\end{document}

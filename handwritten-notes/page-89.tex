@@ -1,0 +1,44 @@
+% !TeX program = xelatex
+% Physical page 89 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیستم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۱\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Real Scaling}
+
+در دنارد همه‌ی نسبت‌ها برحسب \(S\) بود که تا \(65\,\mathrm{nm}\) هم جواب می‌دهد. ولی در کمتر از \(65\,\mathrm{nm}\) محدودیت داریم از جمله:
+
+ـ \(t_{\mathrm{ox}}\) دیگر نمی‌تواند \(1/S\) کوچک‌تر شود (چون خاصیت نارسانایی‌اش را از دست می‌دهد). راه‌حل \(\longleftarrow\) استفاده از \lr{High-k} ضریبی که برای عایق بودن می‌خورد. مثلاً برای \lr{I/O pads} از این می‌توان استفاده کرد. (به اندازه ۴ لایه اتم است و جریان گیت تونل محدود می‌کند.)
+
+ـ \(V_{\mathrm{DD}}\) هم محدود شده است. چون زیر \(1\,\mathrm{V}\) که کمتر کنیم، \lr{SRAM cell} دیگر پایدار نیست.
+
+\(\ast\) دنارد می‌گفت سرعت، هزینه و توان هم بهبود دارند. ولی در واقعیت کمتر از \(65\,\mathrm{nm}\) باید ۲ مورد از ۳ تا را انتخاب کرد، برحسب اپلیکیشن.
+
+\(\leftarrow\) \lr{wire Scaling}
+
+سه بُعد داریم:
+\[
+  \underset{\substack{\downarrow\\\text{\rl{عرض مسیر}}}}{w}
+  \qquad
+  \underset{\substack{\downarrow\\\text{\rl{فاصله بین مسیرها}}}}{s}
+  \qquad
+  t\quad\text{\rl{هم ضخامت}}
+\]
+اینجا \(L\) دیگه در نظر گرفته نمی‌شود.
+
+طول سیم:
+
+\(\hookleftarrow\) \lr{Local InterCnt}: درون تراشه، ماژول‌هایی که نزدیک به هم هستند، به هم وصل می‌کنند. داخل \lr{Functional unit} هستند که با \lr{Feature Size}، \lr{Scale} می‌شوند.
+
+\(\hookleftarrow\) \lr{Semi global}: بین ماژول‌ها (\lr{Functional unit}) هستند که لزوماً کنار هم نیستند ولی خیلی دور نیستند. این دسته هم \(S\) می‌شوند.
+
+\(\hookleftarrow\) \lr{Global}: مثل خط \lr{Clk} که باید در تمام تراشه باشد. اینا طولانی‌تر می‌شوند چون \lr{area} ثابت ولی ابعاد ترانزیستور کم شده \(\longleftarrow\) مسیرها طولانی شده.
+
+\end{document}

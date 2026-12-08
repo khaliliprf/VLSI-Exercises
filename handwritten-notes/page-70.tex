@@ -1,0 +1,36 @@
+% !TeX program = xelatex
+% Physical page 70 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{dynamic P Reduction}
+
+۱) \lr{Activity Factor}
+
+\(\ast\) علاوه بر اینکه \lr{En logic} یک \lr{Area overhead} دارد، مشکل بعدی اینه که اگر قرار باشه ماژول بزرگ باشد، \lr{Clock gater} باید \lr{Load} زیادی را درایو کند.
+
+\(\ast\) مشکل بعدی \lr{Clock Skew} است.
+
+\(\ast\) \lr{Skew}: اگر دو \lr{FF} در دو گوشه‌ی یک تراشه داشته باشیم، زمانی که \lr{FF} نزدیک‌تر لبه‌ی کلاک می‌بیند، با زمانی که \lr{FF} دورتر لبه‌ی کلاک می‌بیند، یکی نیست.
+\[
+ \mathrm{Skew}=\Delta t\bigl(\text{\rl{زودترین \lr{clk}}}-
+ \text{\rl{دیرترین \lr{clk}}}\bigr)
+\]
+
+\lr{jitter}: پریود کلاک \(T_{\mathrm{clk}}\pm\alpha\%\) شود. تغییرات دما، زمان و تغییرات همه است که باعث شود پریود کلاک تغییر کند.
+
+در این مدار مشکل \lr{Clk Skew} داریم. چون در مسیر کلاک یک گیت قرار گرفت با \lr{Fanout} زیاد، در نتیجه یا باید گیت بزرگ باشد یا چندتا \lr{buffer} سر راهش بگذاریم \(\longleftarrow\) یک \lr{delay} در مسیر کلاک اضافه می‌کند.
+
+پس الان در زمان \(T_0+\Delta t\) لبه‌ی کلاک را می‌بیند.
+
+\(\ast\) نقش \lr{Latch}: \lr{Setup T} و \lr{Hold T} تعریف شد که در لبه‌های کلاک، کلاک را ببینیم. پس سیگنال \lr{Enabler} نمی‌تواند هر زمانی بیاد و باید با کلاک سنکرون شود (که تغییرات وسط یک بودن کلاک اتفاق می‌افتد را کاور کند). تغییرات سیگنال فقط در لحظه‌ی صفر بودن \lr{Clk} اتفاق بیفتد. با کلاک سنکرون می‌کنم \(\Longleftarrow\) یک \lr{Latch} سنکرون با لبه‌ی پایین‌رونده‌ی کلاک \(\Longleftarrow\) \lr{Enabler} با لبه‌ی پایین‌رونده‌ی کلاک سنکرون می‌شود.
+
+\end{document}

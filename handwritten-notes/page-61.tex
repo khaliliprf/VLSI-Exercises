@@ -1,0 +1,47 @@
+% !TeX program = xelatex
+% Physical page 61 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Best Number of Stages}
+
+اینجا \(N\) را نمی‌دانیم. یک \lr{Load} ثابت و یک ورودی اولیه‌ی ثابت داریم.
+
+\(\ast\) افزایش طبقات لزوماً به معنی افزایش تأخیر نیست (می‌تواند باشد)، بلکه حتی می‌تواند \lr{delay} را کم کند.
+
+برای محاسبه‌ی \(F\)، \lr{Load} را به ورودی تقسیم می‌کنیم. به یک تأخیر \(D\) برحسب \(N\) می‌رسیم.
+
+به \(N\) مقدار داده و \(D\) را حساب می‌کنیم. مشاهده می‌شود که به ازای یک \(N\)، تأخیر \(D\) کمینه می‌شود.
+
+برای نسبت طبقات (اینکه چند برابر شوند)، \(\hat f\) هرچه باشد، نسبت طبقات هم مضاربی همان تغییر می‌کنند.
+\[
+  \text{\rl{مثلاً}}\quad(\hat f=4:\quad 16\leftarrow4\leftarrow1)
+\]
+
+\(N\) بهینه، \(N\)ای است که در آن \lr{Delay} کمینه می‌شود.
+
+سؤال) \(N\) بهینه را چطور به دست بیاوریم؟
+
+\(\leftarrow\) \lr{Derivation}
+
+فرض کنیم مداری داریم که قرار است \lr{Load}ای را درایو کند. (\lr{Logic block})
+\[
+  \text{\lr{N - Stage}}\ \leftarrow\
+  \left\{\begin{array}{l}
+  \text{\rl{خود مدار \(n_1\) استیج دارد.}}\\
+  \text{\rl{ما هم \(N-n_1\) استیج به مدار اضافه می‌کنیم.}}
+  \end{array}\right.
+\]
+\[
+  D=NF^{1/N}+\sum_{i=1}^{n_1}p_i+(N-n_1)p_{\mathrm{inv}}
+\]
+
+\end{document}

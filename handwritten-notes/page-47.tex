@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+% Physical page 47 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی سیزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{3-input NAND Delay}}
+
+\medskip
+\(\ast\) \textbf{\lr{Stackup}:} وقتی یک \lr{Inverter} داشتیم، برای اینکه متقارن باشد\\
+نسبت را \(2:1\) گرفتیم.\\
+حالا باید ببینیم چه کار کنیم که \lr{NAND} سه‌ورودی مثل \lr{Inverter} متقارن\\
+عمل کند.\\
+با در نظر گرفتن اینکه در چند ترانزیستور سری، \(L\)ها با هم جمع می‌شوند،\\
+یعنی برای \lr{NAND} سه‌ورودی، سه‌تا \lr{nMOS} می‌شود \(3L\).\\
+حالا اگر بخواهیم نسبت \(\displaystyle\frac{\omega_{\mathrm{NAND}}}{L_{\mathrm{NAND}}}\) یک به یک شود،
+\(\omega_{\mathrm{NAND}}\) باید\\
+\(3\omega_{\mathrm{NOT}}\) باشد.\\
+یعنی از منظر بیرونی، رفتار سه‌تا ترانزیستور \lr{nMOS} سری \(3:1\)\\
+معادل یک \lr{nMOS} \(1:1\) می‌شود.
+
+\medskip
+برای \lr{pMOS}: برای سه ورودی \lr{NAND}، هفت حالت داریم که در آن\\
+حداقل یکی از \lr{pMOS}ها روشن است و فقط در یک حالت هر سه\\
+\lr{nMOS} روشن می‌شود.\\
+با توجه به اینکه در هفت حالت، یکی، یا دوتا یا هر سه \lr{pMOS}\\
+روشن هستند، باید \lr{worst Case} را در نظر بگیریم. (از جهت سرعت\\
+\lr{pullup} کردن.) سه‌تا از دوتا، و دوتا از یکی \lr{pMOS} روشن\\
+سریع‌تر است. پس بدترین حالت \(\leftarrow\) یک \lr{pMOS} روشن.\\
+(در ترانزیستورهای موازی، \(\omega\)ها جمع می‌شوند.)
+
+\medskip
+\(\ast\) برای محاسبه‌ی تأخیر دو حالت \lr{Falling} (وقتی خروجی صفر می‌شود) را\\
+در نظر می‌گیریم \(\leftarrow\) مسیر \lr{pulldown}.\\
+حالت بعدی \lr{Rising} (وقتی خروجی به سمت ۱ شدن می‌رود) را در\\
+نظر می‌گیریم \(\leftarrow\) مسیر \lr{pullup}.
+
+\end{document}

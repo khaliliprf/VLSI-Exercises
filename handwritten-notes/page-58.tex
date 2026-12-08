@@ -1,0 +1,36 @@
+% !TeX program = xelatex
+% Physical page 58 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی پانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۵\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+مباحث تا اینجا، \(N\) (تعداد \lr{stage}) و \(D\) معلوم بود و تأخیر کل مدار را حساب می‌کردیم.
+
+اما اگر فرض کنیم \lr{delay} کلی را می‌دانیم (یا می‌خواهیم \lr{minimize} کنیم)، تأخیر هر طبقه را هم می‌دانیم. سؤال این است که چند طبقه بگذاریم تا تأخیر \lr{minimum} شود؟ (\(N\) مجهول)
+
+یا: \(N\) را می‌دانیم، سؤال این است که نسبت طبقات چی باشد؟ یعنی سایز اینورترها را چه ببینیم؟
+
+(بحث \lr{Buffering}؟)
+
+\(\ast\) عامل محدودکننده‌ی تأخیر در \lr{CMOS}: بار خازن.
+
+\(\leftarrow\) \lr{Designing Fast Circuit}
+
+\(\checkmark\) سناریو اول: مداری با \(N\) تا \lr{Stage} داریم که \(N\) معلوم است ولی نسبت‌ها معلوم نیست. \(N\) تا طبقه داریم که جمع تأخیر همه‌ی آنها می‌شود:
+\[
+  D=D_F+P
+\]
+که \(D_F=\sum f_i\) است.
+
+(اگر \(N\) تا عدد داشته باشیم که حاصل‌ضرب آنها ثابت است، در چه حالتی جمع آنها \lr{min} است؟ زمانی که اعداد برابر باشند.)
+
+اینجا \(N\) تا \lr{delay} (برای هر \lr{Stage}) داریم که حاصل‌ضرب آنها ثابت است. جمع آنها زمانی \lr{min} است که هرکدام خودشان \lr{min} باشند. (\(P\) و \(D_F\)، \lr{min} باشند.) که \(D_F\) برای \lr{min} شدن، باید \(f_i\)ها با هم برابر باشند.
+
+\end{document}

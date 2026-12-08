@@ -1,0 +1,61 @@
+% !TeX program = xelatex
+% Physical page 13 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\textbf{\lr{VLSI}}\hfill جلسه‌ی پنجم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\ast\) \lr{pMOS}:}
+
+\medskip
+\(\beta\) در فرمول جریان \lr{nMOS} با ضریب \(\beta\) در ترانزیستور \lr{BJT} متفاوت است.
+
+\(\displaystyle\beta_{\mathrm{BJT}}=\frac{I_C}{I_B}\)
+یک کمیت بی‌بُعد و گین جریان است.
+
+\(\displaystyle\beta_{\mathrm{MOS}}=\mu C_{\mathrm{ox}}\frac{\omega}{L}\)\uncertainmark{۱}
+معروف است \(k_n\) (و \(k_p\) برای \lr{pMOS}).
+
+یک پارامترهایی در \(k_n\) دست ما هست مثل \(\omega\) و \(L\)، ولی اگر
+\(k'_n=\mu C_{\mathrm{ox}}\)\\
+جدا کنیم، \(k'\) دست ما نیست و به جنس وابسته است.\\
+واحد \(k\) و \(k'\) با هم فرقی ندارد و برابر با
+\(\displaystyle\frac{\mathrm{\mu A}}{\mathrm{V}^2}\) است.
+
+\medskip
+\(\ast\) علت اتصال کوتاه کردن \lr{Source} و بدنه این است که
+\textbf{دیود \lr{S} و بدنه را}\\
+\textbf{\lr{Reverse bias} کنیم تا روشن نشود و جریان نکشد.}
+(کمترین ولتاژ در \lr{nMOS}\\
+و بیشترین ولتاژ در \lr{pMOS} معرف \lr{Source} است.)
+
+تا اینجا بخش \mbox{\beginL ۲-۲\endL} کتاب گفته شد و از اینجا به بعد بخش
+\mbox{\beginL ۲-۴\endL} هست.
+
+\medskip
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\medskip
+آنچه تا الان دیدیم، رفتار ساده‌شده و ایده‌آلِ فرض‌شده‌ی ترانزیستور بود.\\
+اما در دنیای واقعی، رفتار ترانزیستور کاملاً غیرخطی و غیرایده‌آل است.
+
+در ادامه به عواملی می‌پردازیم که باعث می‌شود این رفتار غیرایده‌آل بروز بدهد:
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۳.}
+در [۱]، نشانه‌ی عرض با \(\omega\) آمده است. خوانش \(w\) نیز ممکن است.
+در حاشیه‌ی چپِ نیمه‌ی پایین، خطی موج‌دار و کم‌رنگ دیده می‌شود که نوشته‌ی خوانایی ندارد.\par
+}
+
+\end{document}

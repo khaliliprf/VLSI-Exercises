@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+% Physical page 71 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Dynamic P Reduction}
+
+۲) \lr{Capacitance}
+
+یه بخشی از ظرفیت خازن به \lr{process} برمی‌گردد که دست ما نیست. ولی راهکارهایی که دست ما هست:
+\[
+\begin{aligned}
+ \text{\lr{gate \(C\)}}\quad&
+ \left\{\begin{array}{l}
+ \text{\rl{کاهش \lr{Logic stages}}}\\
+ \text{\rl{کاهش \lr{gate size}}}
+ \end{array}\right.\\[2pt]
+ \text{\lr{wire \(C\)}}\quad&
+ \left\{\begin{array}{l}
+ \text{\rl{\lr{Floor plane} بهتر، مسیرهای \lr{Interconnect} نزدیک به هم}}\\
+ \text{\rl{مسیرهای طولانی را با بافر یا اینورتر درایو کنیم (به جای \lr{Complex gate}).}}
+ \end{array}\right.
+\end{aligned}
+\]
+۳) \lr{Voltage / Frequency}
+
+ـ قسمت‌هایی از تراشه را ولتاژش را کم کنیم تا توان کم شود. (ناحیه‌بندی تراشه)
+
+ـ \lr{Voltage domain}: هر ناحیه‌ای که ولتاژ خاص خودش را دارد.
+
+\(\ast\) مشکل: ارتباط ناحیه‌ها باهم. اگر با \(V\) پایین‌تر، ناحیه‌ای با \(V\) بالاتر را درایو کنیم، خطا می‌خورد (\lr{Noise margine})، یا برعکس ولتاژ زیاد بدهیم.
+
+نیاز به \lr{Level Converter}
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.75cm]
+\draw (-1.9,1.7)--(1.9,1.7) node[pos=.55,above] {$V_{\mathrm{DDH}}$};
+\draw (-1.4,1.7)--(-1.4,1.35)--(-1.15,1.35)--(-1.15,1.03)--(-1.4,1.03)--(-1.4,-.54)
+  (-1.4,-.94)--(-1.4,-1.23)--(1.4,-1.23)--(1.4,-.94)
+  (1.4,-.54)--(1.4,1.03)--(1.15,1.03)--(1.15,1.35)--(1.4,1.35)--(1.4,1.7);
+\draw (-1.03,1.03)--(-1.03,1.35) (1.03,1.03)--(1.03,1.35);
+\draw (-.94,1.19) circle (.075) (.94,1.19) circle (.075);
+\draw (-.865,1.19)--(-.47,1.19)--(.22,.4)--(1.68,.4) node[right] {$Y$};
+\draw (.865,1.19)--(.5,1.19)--(-.22,.49)--(-1.68,.49) node[left] {$X$};
+\node[left] at (-1.4,1.26) {$P_1$};\node[right] at (1.4,1.26) {$P_2$};
+\draw (-1.4,-.54)--(-1.62,-.54)--(-1.62,-.94)--(-1.4,-.94)
+  (1.4,-.54)--(1.18,-.54)--(1.18,-.94)--(1.4,-.94);
+\draw (-1.75,-.55)--(-1.75,-.93) (1.05,-.55)--(1.05,-.93);
+\draw (-2.4,-.74) node[left] {$A$}--(-1.75,-.74);
+\draw (-1.92,-.74)|-(-1.91,-.32)--(-.35,-.32)--(-.35,-.74)--(-.2,-.74);
+\draw (-.2,-.92)--(-.2,-.56)--(.15,-.74)--cycle (.22,-.74) circle (.07);
+\draw (.29,-.74)--(1.05,-.74);
+\draw (-.04,-.59)--(-.04,-.4) node[above right] {$V_{\mathrm{DDL}}$};
+\node[below left] at (-1.57,-.93) {$N_1$};\node[right] at (1.4,-.74) {$N_2$};
+\draw (0,-1.23)--(0,-1.46) node[ground]{};
+\end{tikzpicture}
+\end{center}
+اگر \(A=0\) باشد، \(N_1\) خاموش و \(N_2\) روشن \(\longleftarrow\) مسیر \(Y\) \lr{pulldown} \(\longleftarrow\) \(P_1\) روشن \(\longleftarrow\) \(X=1\) \(\longleftarrow\) \(Y=0\).
+
+اگر \(A=1\) باشد، \(N_1\) روشن و مسیر \lr{pulldown} \(\longleftarrow\) \(X=0\) \(\longleftarrow\) \(P_2\) روشن \(\longleftarrow\) \(Y\) می‌شود \(V_{\mathrm{DDH}}\) \(\Longleftarrow\) ۱ ضعیف \(V_{\mathrm{DDL}}\) دادیم و ۱ قوی \(V_{\mathrm{DDH}}\) گرفتیم.
+
+در این مدار ۶ تا ترانزیستور \lr{overhead} داریم \(\longleftarrow\) مدار باید به حد کافی بزرگ باشد که این \lr{overhead} را تحمل کنیم (چه در \lr{area} و چه در مصرف توان).
+
+\lr{Level Conv} برای \(\text{\lr{High}}\leftarrow\text{\lr{Low}}\) لازم است.
+
+\end{document}

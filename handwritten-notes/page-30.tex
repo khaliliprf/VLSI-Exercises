@@ -1,0 +1,68 @@
+% !TeX program = xelatex
+% Physical page 30 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هشتم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\textbf{۴) \lr{Leakage}}
+
+\textbf{\(\bullet\) \lr{Junction Leakage}}
+
+در ترانزیستور هم هرجا \(n\) و \(p\) داریم، یک دیود داریم و تمام این\\
+دیودها هم \lr{Junction Leakage} خودشان را دارند.
+
+\medskip
+\noindent\begin{tikzpicture}[x=1cm,y=1cm,semithick]
+  \node[anchor=west,inner sep=0pt] at (0.9,0)
+    {\(\displaystyle I_D=I_S\left(\mathrm{e}^{V_D/v_T}-1\right)\)\rl{\uncertainmark{۱}}};
+  \draw (11.8,0) -- (12.95,0);
+  \draw (12.95,-0.25) -- (12.95,0.25) -- (13.55,0) -- cycle;
+  \draw (13.59,-0.27) -- (13.59,0.27);
+  \draw (13.59,0) -- (14.69,0);
+  \fill (11.8,0) circle[radius=1.2pt];
+  \fill (14.69,0) circle[radius=1.2pt];
+  \node[above] at (11.8,0.08) {\(+\)};
+  \node[above] at (14.69,0.08) {\(-\)};
+  \node[above] at (13.22,0.26) {\(V_D\)};
+  \draw[->] (12.91,-0.63) -- (13.69,-0.63);
+  \node[below] at (13.30,-0.65) {\(I_D\)};
+\end{tikzpicture}
+
+\medskip
+در رابطه‌ی \(I_D\) اگر \(V_D\to-\infty\)، در این صورت \(I_D=-I_S\).\\
+پس \(I_S\) می‌شود بیشترین مقدار \lr{Leakage} که می‌توان گرفت. (\lr{Peak}\\
+جریان در ریورس بایاس).\\
+اگر \(V_D\) به اندازه‌ی کافی منفی شود، باز ما می‌توانیم نزدیک به \(I_S\) شویم.
+
+\medskip
+\textbf{سؤال) جریان \(I_S\) تابع چه عواملی است؟}\\
+۱) \lr{doping}: مقدار ناخالصی که ایجاد کردیم و \lr{p-n junction}\\
+به وجود آمده.\\
+۲) ابعاد هندسی و فیزیکی \lr{Junction} و ناحیه‌ی تخلیه‌ای\uncertainmark{۲}\\
+که ایجاد می‌شود.
+
+\medskip
+\(\ast\) بین این سه جریان نشتی، \lr{gate Leakage} بیشترین آزاردهندگی\\
+رو داره چون گیت اصلاً نباید جریان می‌کشید.
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۳۰.}
+در [۱]، نشانه‌ی ولتاژ در مخرج توان با خوانش احتمالی \(v_T\) آمده است.\par
+در [۲]، پس از «تخلیه‌ای» جزئی از سطر کم‌رنگ است و تنها «ای» جداافتاده دیده می‌شود.\par
+}
+
+\end{document}

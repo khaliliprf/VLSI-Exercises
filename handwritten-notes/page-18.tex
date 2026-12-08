@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+% Physical page 18 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\textbf{سؤال) روابط ریاضی؟}\hfill جلسه‌ی ششم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\medskip
+\textbf{۱) تأثیر میدان‌های شدید:}\\
+اشباع‌شدگی سرعت: از یک جایی به بعد، \textbf{با افزایش \(V_{ds}\)}،
+سرعت بالاتر\\
+نمی‌رود و اشباع می‌شود.
+\[
+\begin{aligned}
+  \text{\lr{electrons:}}\quad &v_{\mathrm{sat}}=10^7\,\mathrm{cm/s},\\
+  \text{\lr{holes:}}\quad &v_{\mathrm{sat}}=8\times10^6\,\mathrm{cm/s}.
+\end{aligned}
+\]
+یک مدل ارائه شده که دو ناحیه دارد و برای هر ناحیه یک فرمول مجزا باید\\
+اعمال کنیم.
+\[
+  v =
+  \begin{cases}
+    \dfrac{\mu_{\mathrm{eff}}E}{1+\dfrac{E}{E_c}}, & E<E_c,\\[4pt]
+    v_{\mathrm{sat}}, & E\geqslant E_c\text{\rl{\uncertainmark{۱}}}.
+  \end{cases}
+\]
+که در فرمول بالا داریم:
+\quad \(\displaystyle E_c=E_{\mathrm{critical}}
+    =\frac{2v_{\mathrm{sat}}}{\mu_{\mathrm{eff}}}\)
+
+با توجه به اینکه پدیده‌های فیزیکی، پیوسته‌اند و ما نمی‌توانیم جهش و\\
+ناپیوستگی داشته باشیم، مقدار به ازای \(E=E_c\) (مرز)، یکی است.\\
+فرض می‌شود که \(E_c\) مستقل از \(E_{\mathrm{lat}}\) و \(V_{ds}\) و \(L\) است.
+
+\medskip
+\(\ast\) در معادلات شاکلی، سرعت و \(\mu\) را ثابت در نظر گرفتیم.
+
+اگر در معادله‌ی \(I_{ds}=\frac{\beta}{2}(V_{gs}-V_t)^2\)
+در نظر بگیریم \(V_{gs}=V_{DD}\)، می‌توان گفت\\
+جریان با توان دوم \(V_{DD}\) متناسب است.
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۸.}
+در [۱]، خوانشِ احتمالی علامت سطر دوم \(\geqslant\) است.
+نشانه‌ی حلقه‌دار سرعت در روابط این صفحه با خوانش احتمالی \(v\) آمده است.\par
+}
+
+\end{document}

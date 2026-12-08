@@ -1,0 +1,88 @@
+% !TeX program = xelatex
+% Physical page 46 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی سیزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{RC Delay}}
+
+برای \lr{pMOS}، باز هم در ورودی گیت، خازن \(kC\) داریم.\\
+برای \lr{Source} علاوه بر خازن \(kC\)، مقاومت \(2R/k\) داریم. چرا\\
+\(2R\)؟ به خاطر اینکه \(\frac{1}{2}\mu_n=\mu_p\).
+
+\medskip
+\textbf{\(\curvearrowleft\) \lr{Inverter Delay Estimate}}
+
+\noindent\begin{tikzpicture}[semithick]
+  \node[anchor=north east,inner sep=0pt] at (15.8,2.52) {\begin{minipage}{9.5cm}\setRTL
+    \lr{Inverter} واحد:\\
+    در این اسلاید ۱۰، بررسی تخمین \lr{delay}\\
+    برای دو \lr{Inverter} سری \(=\) \lr{buffer}\\
+    با مدل \lr{RC Delay}
+  \end{minipage}};
+  \draw (1.55,3.05)--(2.05,3.05) (1.80,3.05)--(1.80,2.65)--(1.65,2.65)
+    --(1.65,2.15)--(1.86,2.15)--(1.86,1.52)--(1.65,1.52)
+    --(1.65,1.05)--(1.88,1.05)--(1.88,0.43);
+  \draw (1.75,0.43)--(2.01,0.43)--(1.88,0.21)--cycle;
+  \draw (0.25,1.84)--(0.84,1.84) (0.84,1.30)--(0.84,2.40)--(1.23,2.40)
+    (0.84,1.30)--(1.42,1.30) (1.42,1.05)--(1.42,1.55)
+    (1.42,2.15)--(1.42,2.65) (1.86,1.84)--(3.04,1.84);
+  \draw (1.33,2.40) circle[radius=0.09];
+  \node[right] at (1.96,2.60) {\(2\)};
+  \node[right] at (1.96,1.27) {\(1\)};
+\end{tikzpicture}
+
+\textbf{توجه)} اگر در ترانزیستور \lr{Source} به \lr{GND} وصل باشد
+\(\leftarrow\) خازن معادلش\\
+\lr{bypass} و حذف می‌شود.\\
+با توجه به اینکه در حالت پایدار \lr{Inverter} فقط یکی از \lr{nMOS} یا \lr{pMOS}\\
+روشن است، پس در هر زمان فقط یک \(R\) داریم.\\
+در مجموع برای دوتا \lr{unit Inverter} سری:
+\quad \(d=6RC\).
+
+\medskip
+\textbf{\(\curvearrowleft\) \lr{3-input NAND Delay}}
+
+\noindent\begin{tikzpicture}[x=1cm,y=1cm,semithick]
+ \node[anchor=north east,inner sep=0pt] at (15.8,4.90) {\begin{minipage}{8.2cm}\setRTL
+ محاسبه‌ی تأخیر \(t_{pdr}\) و \(t_{pdf}\)\\
+ در \lr{NAND} کافی‌ست یکی از سه ورودی\\
+ صفر باشد تا خروجی ۱ شود.\\
+ اگر هر سه ورودی ۱ باشند، \lr{nMOS}ها\\
+ روشن شده و یک مسیر \lr{pulldown}\\
+ داریم.
+ \end{minipage}};
+ \draw (0.92,4.68)--(6.11,4.68) (1.58,3.10)--(6.28,3.10);
+ \foreach \x in {1.58,3.60,5.62} {
+   \draw (\x,4.68)--++(0,-0.41)--++(-0.25,0)--++(0,-0.76)
+     --++(0.25,0)--(\x,3.10);
+   \draw ([xshift=-0.42cm]\x,3.50)--([xshift=-0.42cm]\x,4.24);
+   \draw ([xshift=-0.51cm]\x,3.85) circle[radius=0.085];
+   \node[right] at ([xshift=0.04cm]\x,3.86) {\(2\)};
+ }
+ \draw (5.62,3.10)--(5.62,2.76);
+ \foreach \y in {2.76,1.95,1.14} {
+   \draw (5.62,\y)--++(-0.24,0)--++(0,-0.47)--++(0.24,0)--++(0,-0.34);
+   \draw (5.22,\y)--++(0,-0.47);
+   \node[right] at (5.72,{\y-0.18}) {\(3\)};
+ }
+ \draw (5.62,0.33)--(5.62,0.07) (5.44,0.07)--(5.80,0.07)--(5.62,-0.16)--cycle;
+ \fill (5.62,3.10) circle[radius=1.3pt];
+ \draw[blue!50!black] (0.45,2.53) node[left] {\lr{A}} -- (5.22,2.53)
+    (0.45,1.72) node[left] {\lr{B}} -- (5.22,1.72)
+    (0.45,0.91) node[left] {\lr{C}} -- (5.22,0.91);
+ \draw[blue!50!black] (4.78,2.53)--(4.78,3.85)--(5.025,3.85)
+    (2.78,1.72)--(2.78,3.85)--(3.005,3.85)
+    (0.78,0.91)--(0.78,3.85)--(0.985,3.85);
+ \foreach \x/\y in {4.78/2.53,2.78/1.72,0.78/0.91}
+   {\fill[blue!50!black] (\x,\y) circle[radius=1.35pt];}
+\end{tikzpicture}
+
+\end{document}

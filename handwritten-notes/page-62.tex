@@ -1,0 +1,53 @@
+% !TeX program = xelatex
+% Physical page 62 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+از \(D\) به دست آمده، \(\partial D/\partial N=0\) را حساب می‌کنیم:
+\[
+  \frac{\partial D}{\partial N}=-F^{1/N}\ln F^{1/N}+F^{1/N}+p_{\mathrm{inv}}=0
+\]
+با توجه به اینکه \(F\) و \(N\) هر دو مجهول‌اند، از تغییر متغیر استفاده می‌کنیم: \(\rho=F^{1/N}\).
+\[
+  \Rightarrow\quad p_{\mathrm{inv}}+\rho(1-\ln\rho)=0
+\]
+برای حل این معادله تا یک حدی از تقریب استفاده می‌کنیم. به این صورت که فرض می‌کنیم:
+\[
+  \begin{aligned}
+    \rho(1-\ln\rho)=0 &\quad\Leftarrow\quad p_{\mathrm{inv}}=0\\
+    \hookrightarrow\quad \rho=2.718\ (e)&\quad\hookleftarrow\\
+    \rho=3.59 &\quad\Leftarrow\quad p_{\mathrm{inv}}=1
+  \end{aligned}
+  \qquad
+  \underset{\substack{\downarrow\\\text{\rl{ایده‌آل}}}}{\hat N}
+  =\log_{\rho} F
+\]
+
+می‌خواهیم یک \lr{Range} دربیاوریم که به اندازه‌ی کافی به عددی که دنبالش هستیم، نزدیک باشد.
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.8cm]
+\node[align=left,anchor=east] at (0,0) {\lr{Need to find}\\\lr{Integer close to it}};
+\draw[->] (.1,0)|-(.55,.47);
+\draw[->] (.1,0)|-(.55,-.47);
+\node[anchor=west] at (.6,.47) {$\uparrow\rho$ \lr{and} $\downarrow\hat N\quad\Rightarrow$\enspace\lr{lower parasitic delay}};
+\node[anchor=west] at (.6,-.47) {$\downarrow\rho$ \lr{and} $\uparrow\hat N\quad\Rightarrow$\enspace\lr{higher parasitic delay}};
+\end{tikzpicture}
+\end{center}
+
+\(\leftarrow\) \lr{Sensitivity Analysis}
+
+نمودار \(D\) را برحسب \(N\)، به صورت \lr{normalize} نشان می‌دهد.
+
+(یعنی محور افقی \(N/\hat N\)، و محور عمودی نسبت \lr{delay} به ازای \(N\)، تقسیم بر \lr{delay} به ازای \(\hat N\).)
+
+که \(\hat N\) همان \(N\) ایده‌آل است.
+
+\end{document}

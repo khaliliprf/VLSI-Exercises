@@ -1,0 +1,77 @@
+% !TeX program = xelatex
+% Physical page 77 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Noise}
+
+منابع نویز \(\longleftarrow\) منبع تغذیه: ولتاژ تغذیه که قرار بود مثلاً \(2\,\mathrm V\)\textsuperscript{[۱]} صاف باشد، \lr{Ripple} دارد (نویز \lr{50 Hz}).
+
+\(\longleftarrow\) \lr{ground bounce}: چون سیم‌ها مقاومت دارند، افت ولتاژ داریم. در نتیجه به جای ولتاژ صفر، ولتاژ \(R_2i\) می‌بینیم. کف به جای صفر شده \(R_2i\) \(\longleftarrow\) \lr{ground bounce}.
+\begin{center}
+\begin{circuitikz}[x=1.05cm,y=.74cm]
+\draw (-1.6,0) circle (.26);
+\draw (-1.6,.26)--(-1.6,.7) to[R] (1.4,.7)--(1.4,.3);
+\draw (-1.6,-.26)--(-1.6,-.7) to[R] (1.4,-.7)--(1.4,-.3);
+\node at (-.1,.25) {$R_1$};
+\node at (-.1,-.25) {$R_2$};
+\node[left] at (-1.92,0) {$V$};
+\node at (-1.6,.12) {$+$};\node at (-1.6,-.12) {$-$};
+\draw (.93,-.3) rectangle (1.87,.3);
+\node at (1.4,0) {\rl{مدار}};
+\node[right] at (1.89,.28) {$+$};\node[right] at (1.89,-.27) {$-$};
+\draw[->] (1.2,.96)--(1.59,.96)--(1.74,.65) node[right] {$V-R_1i$};
+\draw[->] (1.77,-.49)--(1.77,-.9)--(1.23,-.9);
+\node[right] at (1.88,-.77) {$R_2i$};
+\end{circuitikz}
+\end{center}
+
+\(\longleftarrow\) \lr{Capacitive Coupling}: دو مسیر رسانای مستقل داریم. در یکی، یک لبه‌ی بالارونده ایجاد شده. یعنی یک پایه‌ی خازن داره بالا میره. خازن برای اینکه با این شارژ شدن مقابله کند، در پایه‌ی دیگر یه لحظه بالا آمدن را می‌بینیم. (آن قدر انرژی نداریم که خازن را شارژ کنیم.)
+
+خازن با تغییرات ولتاژ دو سرش مقاومت می‌کند. پس دلش می‌خواد که پایه‌ی پایینی به اندازه‌ی ولتاژ بالایی بالا برود، ولی گراند شده و نمی‌تواند بالا رود.
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.66cm]
+\foreach \y in {0,1.3}{
+  \draw (-.8,\y)--(.1,\y) (.1,\y-.17)--(.1,\y+.17)--(.5,\y)--cycle (.5,\y)--(3.35,\y);
+}
+\draw (.29,-.09)--(.29,-.65) node[ground]{};
+\draw[thin,dashed] (1.68,-.58)--(1.68,1.98);
+\draw (1.08,1.48)--(1.38,1.48).. controls (1.7,1.48) and (1.63,2.01)..(1.95,2.01)--(2.94,2.01);
+\draw (1.02,.16).. controls (1.32,.16) and (1.47,.16)..(1.62,.49)
+ .. controls (1.83,.98) and (2.03,.82)..(2.2,.46)
+ .. controls (2.35,.17) and (2.58,.16)..(2.96,.16);
+\node[above] at (2.9,2.01) {\rl{سیگنال}};
+\draw[->] (2.83,2.11)--(2.57,2.11);
+\node[above right] at (2.37,.68) {\rl{نویز}};
+\draw[->] (2.45,.78)--(2.16,.65);
+\end{tikzpicture}
+\end{center}
+
+\(\longleftarrow\) \lr{Charge sharing}: با درصد روشن بودن ترانزیستورها، خازن‌ها باهم موازی می‌شوند و بارشان را بین هم تقسیم می‌کنند.
+
+\(\longleftarrow\) \lr{Leakage}: ولتاژ قرار بوده یک مقداری باشد ولی به واسطه‌ی نشتی مقدار دیگری شده است.
+
+\(\longleftarrow\) \lr{Noise feedthrough}: یک عامل بیرونی نویز ایجاد کرده ولی آنقدر قوی بوده که روی خروجی تأثیر گذاشته. نویز از یک طرف به طرف دیگر تراشه می‌رود.
+\begin{center}
+\begin{tikzpicture}[x=.9cm,y=.65cm]
+\draw (0,0)--(1.37,0) (1.37,-.21)--(1.37,.21)--(1.88,0)--cycle (1.88,0)--(3.32,0);
+\draw (.04,.18)--(.28,.18).. controls (.45,.64) and (.49,-.13)..(.67,.18)
+  .. controls (.79,.31) and (.8,.47)..(.91,.47)--(1.12,.47);
+\draw (2.08,.14)--(2.33,.14).. controls (2.5,.28) and (2.56,.09)..(2.7,.26)
+  .. controls (2.76,.36) and (2.8,.4)..(2.88,.4)--(3.25,.4);
+\end{tikzpicture}
+\end{center}
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۷۷.}
+در [۱]، رقم ولتاژ سطر نخست کم‌رنگ است. \(2\,\mathrm{V}\) خوانش حدسی است.}
+
+\end{document}

@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% Physical page 19 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی ششم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\medskip
+اگر رابطه را با در نظر گرفتن سرعت \(v_{\max}=v_{\mathrm{sat}}\) بازنویسی کنیم، داریم:
+\[
+  I_{ds}=C_{\mathrm{ox}}\,\omega\,(V_{gs}-V_t)v_{\max}
+        \text{\rl{\uncertainmark{۱}}}
+\]
+ملاحظه می‌شود که در این معادله، \(L\) تأثیری روی جریان ندارد.\\
+در این رابطه اگر \(V_{gs}=V_{DD}\) بگیریم، جریان با توان اول \(V_{DD}\) متناسب است.
+
+اما در دنیای واقعی، یک توان \(1<\alpha<2\) در نظر می‌گیریم. (به ویژگی‌های\\
+مواد و پراسس وابسته است.) مقدار \(\alpha\) با سعی و خطا به دست میاد.
+
+\medskip
+\textbf{مدل \lr{\(\alpha\)-power}:}
+\[
+  I_{ds} = \left\{
+  \begin{array}{@{}lll}
+    0, & V_{gs}<V_t, & \text{\lr{Cutoff}},\\[3pt]
+    I_{d\mathrm{sat}}\dfrac{V_{ds}}{V_{d\mathrm{sat}}}, &
+      V_{ds}<V_{d\mathrm{sat}}, & \text{\lr{Linear}},\\[3pt]
+    I_{d\mathrm{sat}}, & V_{ds}>V_{d\mathrm{sat}}, & \text{\lr{Saturation}}.
+  \end{array}\right.
+\]
+که برای محاسبه‌ی \(I_{d\mathrm{sat}}\) و \(V_{d\mathrm{sat}}\) روابط زیر را داریم:
+\[
+  \begin{aligned}
+    I_{d\mathrm{sat}} &= P_c\,\frac{\beta}{2} V_{\mathrm{GT}}^\alpha,\\[3pt]
+    V_{d\mathrm{sat}} &= P_v\, V_{\mathrm{GT}}^{\alpha/2}
+      \text{\rl{\uncertainmark{۲}}}.
+  \end{aligned}
+\]
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۹.}
+در [۱]، شکل‌های دست‌نویسِ عرض و سرعت با خوانش‌های \(\omega\) و \(v\)
+آمده‌اند. برای عرض، \(w\) نیز ممکن است.\par
+در [۲]، شکل حروف ضرایبِ دو رابطه با خوانش احتمالی \(P_c\) و \(P_v\) آمده است.\par
+}
+
+\end{document}

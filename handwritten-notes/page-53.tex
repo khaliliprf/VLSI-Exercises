@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% Physical page 53 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\lr{Logical effort} \(=\) نسبت خازنی که در ورودی برای یک گیت می‌بینیم به\\
+خازنی که در ورودی گیت \lr{Inverter} واحد با همان قدرت درایو.
+
+به این ترتیب \lr{Logical effort} را می‌توان با استفاده از منحنی‌هایی که \lr{delay}\\
+را نسبت به \lr{fanout}، تخمین می‌زنیم.
+
+\begin{latin}
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,scale=0.93,semithick,
+  pics/nmos/.style={code={
+    \draw (0.25,0.50)--(0.25,0.22)--(0,0.22)--(0,-0.22)--(0.25,-0.22)--(0.25,-0.50);
+    \draw (-0.17,-0.22)--(-0.17,0.22);
+    \coordinate (-t) at (0.25,0.50); \coordinate (-b) at (0.25,-0.50);
+    \coordinate (-g) at (-0.17,0);
+  }},
+  pics/pmos/.style={code={
+    \draw (0.25,0.50)--(0.25,0.22)--(0,0.22)--(0,-0.22)--(0.25,-0.22)--(0.25,-0.50);
+    \draw (-0.17,-0.22)--(-0.17,0.22) (-0.25,0) circle[radius=0.075];
+    \coordinate (-t) at (0.25,0.50); \coordinate (-b) at (0.25,-0.50);
+    \coordinate (-g) at (-0.325,0);
+  }}]
+  \node at (1.45,3.98) {Unit Inverter};
+  \pic (up) at (1.94,2.77) {pmos}; \pic (down) at (1.94,1.52) {nmos};
+  \draw (up-t) --++(0,0.27) ++(-0.22,0) --++(0.44,0);
+  \draw (up-b)--(down-t) (2.19,2.14)--(3.21,2.14) node[right] {Y};
+  \draw (down-b) -- (2.19,0.63) --++(-0.16,0)--++(0.16,-0.23)--++(0.16,0.23)--cycle;
+  \draw (0.31,2.14) node[left] {A} -- (1.06,2.14) (up-g)-|(1.06,1.52)--(down-g);
+  \node[right] at (2.20,2.77) {\(2\)}; \node[right] at (2.20,1.52) {\(1\)};
+  \node at (1.62,-0.04) {\(C_{\mathrm{in}}=3\)};
+  \node at (1.62,-0.60) {\(g=3/3\)};
+  \begin{scope}[xshift=4.75cm]
+  \node at (2.0,3.98) {2 input NAND};
+  \pic (pb) at (1.61,2.94) {pmos}; \pic (pa) at (2.86,2.94) {pmos};
+  \pic (na) at (2.86,1.78) {nmos}; \pic (nb) at (2.86,0.68) {nmos};
+  \draw (pb-t)--++(0,0.12)-|(pa-t) (pb-b)--(1.86,2.34)--(3.11,2.34)
+    (pa-b)--(na-t) (3.11,2.34)--(3.86,2.34) node[right] {Y};
+  \draw (na-b)--(nb-t) (nb-b)--(3.11,0.03)--++(-0.16,0)--++(0.16,-0.23)--++(0.16,0.23)--cycle;
+  \draw (0.35,1.78) node[left] {A} -- (na-g) (pa-g)-|(2.30,1.78);
+  \draw (0.35,0.68) node[left] {B} -- (nb-g) (pb-g)-|(0.89,0.68);
+  \fill (2.30,1.78) circle[radius=1.2pt] (0.89,0.68) circle[radius=1.2pt];
+  \node[right] at (1.84,2.94) {\(2\)};
+  \foreach \y in {2.94,1.78,0.68}{\node[right] at (3.1,\y) {\(2\)};}
+  \node at (2,-0.54) {\(C_{\mathrm{in}}=4\)};
+  \node at (2,-1.10) {\(g=4/3\)};
+  \end{scope}
+  \begin{scope}[xshift=10.30cm]
+  \node at (1.9,3.98) {2 input NOR};
+  \pic (pa) at (2.80,3.05) {pmos}; \pic (pb) at (2.80,1.95) {pmos};
+  \pic (na) at (1.57,0.65) {nmos}; \pic (nb) at (2.80,0.65) {nmos};
+  \draw (pa-t)--++(0,0.12) ++(-0.22,0)--++(0.44,0)
+    (pa-b)--(pb-t) (pb-b)--(nb-t);
+  \draw (na-t)--(1.82,1.35)--(3.76,1.35) node[right] {Y};
+  \draw (na-b)--(1.82,0.05)--(3.05,0.05)--(nb-b)
+    (2.40,0.05)--(2.40,-0.09)--++(-0.16,0)--++(0.16,-0.23)--++(0.16,0.23)--cycle;
+  \draw (0.19,3.05) node[left] {A} -- (pa-g) (0.64,3.05)|-(na-g);
+  \draw (0.19,1.95) node[left] {B} -- (pb-g) (2.12,1.95)|-(nb-g);
+  \fill (0.64,3.05) circle[radius=1.2pt] (2.12,1.95) circle[radius=1.2pt];
+  \foreach \y in {3.05,1.95}{\node[right] at (3.05,\y) {\(4\)};}
+  \node[right] at (1.82,0.65) {\(1\)}; \node[right] at (3.05,0.65) {\(1\)};
+  \node at (1.95,-0.54) {\(C_{\mathrm{in}}=5\)};
+  \node at (1.95,-1.10) {\(g=5/3\)};
+  \end{scope}
+\end{tikzpicture}
+\end{latin}
+
+روابط بالا نشان می‌دهد که در شرایط یکسان مدار \lr{NOR} از مدار \lr{NAND}\\
+کندتر است. (\lr{Logical effort} برای \lr{NOR} بیشتر است.)
+
+\medskip
+\(\ast\) به طور کلی برای \(n\) ورودی می‌شود:\\
+\(\hookleftarrow\) \lr{n Input NAND}: \(\displaystyle(n+2)/3\)\\
+\(\hookleftarrow\) \lr{n Input NOR}: \(\displaystyle(2n+1)/3\)
+
+\textbf{نتیجه)} در گیت \lr{NAND}، هرچه تعداد ورودی‌ها اضافه شود، نرخ رشد\\
+\lr{Logical effort} با ضریب ۱ رشد می‌کند. (شیب خط \(1/3\))\\
+ولی در \lr{NOR} با ضریب ۲ برابر است. (شیب خط \(2/3\))\\
+\(\Leftarrow\) سرعت رشد تأخیر برای \lr{NOR} خیلی بالاست.
+
+\end{document}

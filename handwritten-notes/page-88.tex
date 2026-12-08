@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% Physical page 88 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیستم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۱\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Scaling} (\(\num{7.4}\))
+
+طبق قانون مور، تعداد ترانزیستورها در یک مقیاس لگاریتمی، به صورت خط راست جلو می‌رود.
+
+با افزایش ترانزیستورها روی \lr{die}:
+
+ـ سرعت بیشتر
+
+ـ \lr{IPC} بیشتر
+
+ـ \lr{delay} کمتر
+
+ولی \lr{InterConnect}ها به همان نسبت نمی‌تواند \lr{Scale} شود \(\longleftarrow\) گلوگاه.
+
+به طور معمول، \lr{Scale} هست: \(S=\sqrt2\)، یعنی به نسبت \(1/\sqrt2\) سایز کوچک‌تر می‌شود.
+
+\(\leftarrow\) \lr{Denard Scaling}
+
+اگر پارامترهای زیر:
+\[
+\begin{array}{ll}
+  1/S & \text{\rl{ابعاد (\(w\) و \(L\) و \(t_{\mathrm{ox}}\))}}\\
+  1/S & \text{\rl{ولتاژ \(V_{\mathrm{DD}}\) و \(V_t\)}}\\
+  S & \text{\rl{سطح ناخالصی}}
+\end{array}
+\]
+را با مقیاس \(S\) تغییر بدهیم، تأثیرش در جدول اسلاید ۷.
+\[
+ \beta=\frac{w}{Lt_{\mathrm{ox}}}
+ \qquad
+ C=\frac{wL}{t_{\mathrm{ox}}}
+\]
+\(\ast\) خود جریان \(1/S\) شده ولی چگالی جریان \(S\) برابر شده است (بد).
+
+\(\ast\) توان استاتیک با کاهش \lr{Feature Siz}، خیلی بیشتر شده است (\(60\%\,P_{\mathrm{total}}\)).
+
+\(\ast\) افزایش چگالی جریان \(\longleftarrow\) تقویت مشکل مهاجرت الکتریکی (\lr{wearout}).
+
+\(\hookleftarrow\) روی سرعت \lr{aging} تأثیر می‌گذارد.
+
+\end{document}

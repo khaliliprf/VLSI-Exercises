@@ -1,0 +1,32 @@
+% !TeX program = xelatex
+% Physical page 87 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill  \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۱\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+چگونه \(R_{\mathrm{well}}\) و \(R_{\mathrm{sub}}\) را کم کنیم؟ طراح \lr{Layout} انجام می‌دهد.
+
+هرجا که ناحیه‌ی \lr{diffusion} داریم، دورتادور آن حلقه‌های \lr{gaurd ring} بگذاریم که مقاومت با \(V_{\mathrm{DD}}\) و \lr{GND} را به حداقل ممکن برسونیم.
+
+با \lr{ring}ها به جای یک نقطه‌ی ارتباطی با \lr{\(V_{\mathrm{DD}}\)/GND}، \(n\) تا نقطه‌ی ارتباطی ایجاد کردیم \(\longleftarrow\) مقاومت‌های موازی و کاهش مقاومت کل.
+
+\(\leftarrow\) \lr{Soft Errors}
+
+مشاهده شد که سلول‌های حافظه (به خصوص \lr{DRAM}ها)، رندوم و تصادفی \lr{Flip} می‌کردن و مقدارشان عوض میشد \(\longleftarrow\) کاملاً رندوم.
+
+علت: ذرات \(\alpha\) با انرژی بسیار کم، یک پرتو کیهانی، اگر تصادفاً از ناحیه‌ی \lr{diffusion} رد شود، چون انرژی دارد و وارد می‌شود و چون باردار است، اتم‌ها را شکسته و یونیزه می‌کند.
+
+این \(+\) و \(-\)ها جابه‌جا شده و یک فرم تیغ‌مانند ایجاد می‌کنند. الکترون‌ها جذب شده به سمت بالا و حفره‌ها می‌مانند. این باعث یک تغییر در ساختار ناحیه‌ی \lr{depletion} می‌شود. تغییر ساختاری موقتی (\lr{Soft} است، برمی‌گردد).
+
+راه‌حل: \lr{Shield} دورتادور به \lr{GND} (قاب فلزی دور تراشه).
+
+این ذرات \(\alpha\) در سطح دریا کمترین و در ارتفاعات بسیار زیاد است.
+
+\end{document}

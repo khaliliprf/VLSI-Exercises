@@ -1,0 +1,74 @@
+% !TeX program = xelatex
+% Physical page 42 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill سربرگ بریده\uncertainmark{۱} \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۱\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(V_{\mathrm{in}}=V_{DD}/2\)
+\(\underset{k_n=k_p}{\longleftarrow}\)\uncertainmark{۱}
+\qquad \(\leftarrow\) به ازای ولتاژ ثابت، هر جریانی می‌توان گرفت.
+
+\(\Leftarrow\) باید تلاش کنیم که روی \(V_{\mathrm{in}}=V_{DD}/2\) نماند. (نقطه‌ی ناپایدار)\\
+\(\ast\) \(V_{DD}-V_{\mathrm{out}}=V_{DS-p}\)
+
+\medskip
+\(\ast\) \textbf{نکته)} در حالت واقعی و در نظر گرفتن تأثیر مدولاسیون طول کانال، خط کاملاً\\
+عمودی نیست و کمی شیب دارد.\\
+\(\ast\) \textbf{نکته)} خطی یا اشباع بودن را مدار تعیین می‌کند و این‌طور نیست که
+قطع \(\leftarrow\) خطی \(\leftarrow\) اشباع باشد.
+
+\(\ast\) \textbf{تأثیر \(k_p\) و \(k_n\):} اگر \(k_p/k_n=1\)
+\(\Leftarrow\) شکل صفحه‌ی قبل.
+
+اما اگر \(k_p/k_n\ne1\) \(\Leftarrow\) برحسب اینکه نسبتشان چقدر باشد، منحنی صفحه‌ی قبل\\
+به سمت راست یا چپ شیفت پیدا می‌کند.
+
+\noindent\begin{tikzpicture}[semithick]
+  \node[anchor=east,inner sep=0pt] at (11.5,0.62) {\rl{\(k_p/k_n>1\): شیفت به راست}};
+  \node[anchor=east,inner sep=0pt] at (11.5,-0.25) {\rl{\(k_p/k_n<1\): شیفت به چپ}};
+  \node[anchor=west] at (12.68,0.62) {\rl{برای}};
+  \draw[->] (12.58,0.62)--(11.62,0.62);
+  \draw[->] (12.30,0.62)--(12.30,-0.25)--(11.62,-0.25);
+\end{tikzpicture}
+
+در حالت معمول، مطلوب است که \lr{Inverter} متقارن باشد یعنی
+\hfill \(k_p/k_n=1\)\\
+\(\Leftarrow\) \(W_p=2W_n\)\\
+اگر غیر این باشد می‌گوییم \lr{Skewed gate}.
+
+\medskip
+\textbf{\(\curvearrowleft\) \lr{Noise Margins}}\\
+یکی از امتیازات مدارات دیجیتال، تحمل‌پذیری بیشتر آن در مقابل اختلال است.
+
+\medskip
+اگر فرض کنیم که دو گیت \lr{Inverter} را پشت سر هم داریم:
+\hfill
+\begin{tikzpicture}[baseline=-0.05cm,semithick]
+  \draw (0,0)--(0.65,0) (0.65,-0.22)--(0.65,0.22)--(1.05,0)--cycle;
+  \draw (1.13,0) circle[radius=0.075];
+  \draw (1.205,0)--(1.98,0) (1.98,-0.22)--(1.98,0.22)--(2.38,0)--cycle;
+  \draw (2.46,0) circle[radius=0.075];
+  \draw (2.535,0)--(3.12,0);
+\end{tikzpicture}\\
+حداکثر خروجی‌ای که گیت اول بالقوه می‌تواند تولید کند \(V_{DD}\) است.\\
+اما در عمل ولتاژ کمی کمتر است.\\
+\(V_{\mathrm{OH}}\) را کمترین ولتاژ خروجی گیت اول در نظر می‌گیریم به عنوان ۱ منطقی.\\
+\(V_{\mathrm{OL}}\) را بالاترین ولتاژ خروجی گیت اول در نظر می‌گیریم به عنوان ۰ منطقی.\\
+\(V_{\mathrm{IH}}\) را کمترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۱ منطقی.\\
+\(V_{\mathrm{IL}}\) را بیشترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۰ منطقی.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۲.}
+در [۱] سربرگ و ابتدای یادداشت بالای آن از لبه‌ی اسکن بریده شده‌اند.
+عبارت‌های خوانای یادداشت در آغاز صفحه ثبت شده‌اند.\par}
+
+\end{document}

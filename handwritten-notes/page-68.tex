@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% Physical page 68 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\lr{Power static}
+
+\lr{Contention Current:} بستگی دارد به تکنولوژی. دو ترانزیستور که باهم رقابت می‌کنند. در \lr{CMOS} معمولی نداریم. مثلاً تکنولوژی \lr{nMOS}، در \lr{pullup} به جای استفاده از \lr{pMOS}، از \lr{nMOS} همواره روشن استفاده می‌کنیم. برای حافظه استفاده می‌شود. در ورودی ۱، هردو \lr{nMOS} روشن هستند. یکی را کوچک می‌گیریم آنقدر که خاموش شود.
+
+در حافظه، \lr{FF} و \lr{Latch}ها رقابت بین ترانزیستورها زیاد است.
+
+چرا استاتیک؟ چون وقتی \lr{Switch} نمی‌کنیم، هست.
+
+\(\leftarrow\) \(P_{\mathrm{dyn}}\) \lr{Example}
+
+تراشه‌های حافظه، بیشترین به خاطر ماهیت مدارشان.\textsuperscript{[۱]}
+
+عرض متوسط \lr{logic} بیشتر از حافظه است، چون بار زیادی را درایو می‌کند.
+
+\(\alpha\) حافظه خیلی کم است. چون به طور معمول فقط به بخشی از حافظه \lr{access} داریم که آن هم دائم تغییر نمی‌دهیم.
+
+در مثال گفته شد، اگر \(f\) مطابق با تکنولوژی‌های قدیمی بود، توان خیلی کم می‌شد.
+
+نرمال مصرف توان، چندصد \lr{mW} است.
+
+\(\leftarrow\) \lr{Dynamic P Reduction}
+
+راه‌های کاهش با توجه به رابطه‌ی \(P_{\mathrm{sw}}=\alpha fCV_{\mathrm{DD}}^2\)
+
+۱) \lr{Activity Factor}
+
+\(P_i\) = احتمال ۱ بودن \lr{node \(i\)} \(\Longrightarrow\) احتمال صفر بودن \(=1-P_i=\bar P_i\).
+\[
+  \Rightarrow\quad \alpha_i=\bar P_i\times P_i
+\]
+اگر \lr{Switch} نکنیم، یکی از این \(P_i\) یا \(\bar P_i\) یک است \(\longleftarrow \alpha_i=0\).
+
+ولی غیر از این، \(\alpha_i\) میزان فعالیت را نشان می‌دهد.
+
+\(\alpha\) را برحسب گیت‌ها (\lr{AND}، \lr{OR}، \(\ldots\)) می‌بینیم.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۶۸.}
+در [۱]، سطر نخست مثال \(P_{\mathrm{dyn}}\) به همین صورت ناتمام به نظر می‌رسد.}
+
+\end{document}

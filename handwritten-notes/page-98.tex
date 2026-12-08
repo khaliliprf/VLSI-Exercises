@@ -1,0 +1,80 @@
+% !TeX program = xelatex
+% Physical page 98 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌ودوم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۳\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Skewed gates}
+
+در این بحث تفاوت را روی یک \lr{edge} بالا / پایین‌رونده می‌گذاریم \(\longleftarrow\) خروجی. (بحث تقدم / تأخر + گیت نامتقارن + \lr{Skewed}، سه بحث مجزا و متفاوت‌اند.)
+
+اینجا می‌گیم گاه ممکن است در یک کاربردی، سرعت یک گذار مثلاً صفر به ۱ مهم‌تر از ۱ به صفر باشد \(\longleftarrow\) استفاده از \lr{Skewed} گیت. پس یک گذار را تسریع می‌کنیم به قیمت کند شدن گذار دیگر.
+
+مثلاً اگر در یک مداری خروجی \lr{Rising} ترجیح بیشتری دارد، پس باید مسیر \lr{pMOS} را تقویت کنیم (نسبت به \lr{nMOS}).
+
+پس خازن پایین‌بر را کوچک می‌کنیم. بالابر را با همان سرعت قبلی حفظ کردیم ولی سرعت پایین‌بر را کم کردیم.
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.95cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (p) at (0,0.6) {mos};
+\pic at (0,0.6) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (p-s) {$2$};
+\pic (n) at (0,-0.6) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (n-s) {$1/2$};
+
+\draw (p-b)--(n-t) (0,0)--(.69,0) node[right] {$Y$};
+\draw (-1.38,0) node[left] {$A$}--(-.85,0)|-([xshift=-1.42mm]p-g)
+  (-.85,0)|-(n-g);
+\draw (p-t)--(0,1.14) (-.21,1.14)--(.21,1.14) (n-b)--(0,-1.13) node[ground]{};
+\end{tikzpicture}
+\end{center}
+
+برای محاسبه‌ی \lr{logical effort}، مبنای مقایسه می‌شود \lr{unskewed Inverter} با همان جریان (برای \lr{Rise} بالابرها باهم و برای \lr{Fall} پایین‌برها باهم مقایسه می‌شوند).
+
+در \lr{Skewed}، \(g_u\) (بالابر) با \(g_d\) (پایین‌بر) فرق می‌کند.
+
+در گیت‌های \lr{Skewed}، سایز ترانزیستورهایی که \lr{Critical} نیست کاهش پیدا می‌کند.
+\[
+ \left.\begin{array}{l}
+  \text{\rl{\lr{HI Skew}: بهبود \lr{Rising} \(\longleftarrow\) کوچک کردن \lr{nMOS}}}\\
+  \text{\rl{\lr{Low Skew}: بهبود \lr{Falling} \(\longleftarrow\) کوچک کردن \lr{pMOS}}}
+ \end{array}\right\}
+\]
+\lr{Logical effort} برای لبه‌ای که ترجیح داده شده، پایین میاد ولی برای لبه‌ی دیگر زیاد می‌شود.
+
+\(g\) کلی می‌شود \(\mathrm{Avg}(g_u,g_d)\).
+
+\(\ast\) نکته مهم اسلاید ۱۷: برای \lr{2 input NOR} که \lr{Low skew} است، از \lr{unskew NOR} بهتر عمل می‌کند. پس بهتر است کلاً از \lr{Low skew} استفاده کنیم که \lr{area} کمتری هم دارد.
+
+\end{document}

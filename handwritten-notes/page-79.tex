@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% Physical page 79 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Reliability}
+
+عواملی که اطمینان‌پذیری را خراب می‌کنند:
+
+\(\hookleftarrow\) \lr{Hard Errors}: تأثیر درازمدت دارند.
+
+\hspace{1em}\(\hookleftarrow\) \lr{oxide wearout}
+
+\hspace{1em}\(\hookleftarrow\) \lr{Inter Connect wearout}
+
+\hspace{1em}\(\hookleftarrow\) \lr{Overvoltage failure}
+
+\hspace{1em}\(\hookleftarrow\) \lr{Latchup}
+
+\(\hookleftarrow\) \lr{Soft Errors}: ماهیت رندوم و لحظه‌ای دارند.
+
+باید بتوان مقادیر کمّی داد (\lr{Characterize})، با پارامترهایی از جمله:
+\[
+ \frac{\text{\rl{تعداد \lr{device}ها}}\times\text{\rl{ساعت عملکرد}}}
+      {\text{\rl{تعداد خرابی}}}=\mathrm{MTBF}
+ \qquad
+ \left(\frac{\text{\rl{تعداد خرابی‌ها}}}{\text{\rl{زمان}}}\right)
+ \Big/\!
+ \begin{array}{c}\text{\rl{تعداد}}\\\text{\lr{device}}\end{array}
+ =\mathrm{FIT}
+\]
+
+\(\leftarrow\) \lr{Accelerated Lifetime Test}
+
+\lr{Stress test}: دستگاه‌هایی که تراشه‌ها را برای تست در آن گذاشته، تحت \lr{Temp} و \(V\) زیاد (شرایط \lr{Stress})، رفتار را مشاهده کرده و براساس این نتایج تخمین زده می‌شود که رفتار در چند سال آینده چگونه می‌شود.
+
+\(\leftarrow\) \lr{Effect of aging oxide layer}
+
+لایه‌ی اکساید دچار فرسودگی در زمان می‌شود.
+
+سه عامل دخیل هستند:
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=.65cm]
+\draw (1,0)--(1,-1.42);
+\foreach \y/\name in {0/Hot Carrier,-.71/NBTI,-1.42/TDDB}{
+  \draw[->] (1,\y)--(.6,\y);
+  \node[left] at (.6,\y) {\lr{\name}};
+}
+\end{tikzpicture}
+\end{center}
+
+\end{document}

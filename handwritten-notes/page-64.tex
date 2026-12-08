@@ -1,0 +1,60 @@
+% !TeX program = xelatex
+% Physical page 64 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{power}
+
+توان را از پایه‌های \(V_{\mathrm{DD}}\) تراشه می‌گیریم. (تراشه‌های امروزی چون جریان زیادی می‌خواهند، چند پایه \(V_{\mathrm{DD}}\) دارند.)
+
+\(\checkmark\) \lr{Instantanous power} (توان لحظه‌ای)
+\[
+  p(t)=\text{\rl{جریان لحظه‌ای}}\times\text{\rl{ولتاژ لحظه‌ای}}
+\]
+\(\checkmark\) \lr{Energy}: انرژی لحظه‌ای نیست بلکه در یک بازه‌ی زمانی محاسبه می‌شود.
+اگر \(T\) پریود مدار باشد:
+\[
+  E=\int_0^T p(t)\,dt
+\]
+\(\checkmark\) \lr{Average power}: توان متوسط
+\[
+  P_{\mathrm{Avg}}=\frac{E}{t}
+\]
+
+\(\leftarrow\) \lr{power in circuit elements}
+
+توانی که منبع تأمین می‌کند:
+\begin{center}
+\begin{circuitikz}[x=1cm,y=.85cm]
+\draw (0,0) circle (.32) (0,-.32)--(0,-.64) (0,.32)--(0,.64);
+\node at (0,.14) {$+$};
+\node at (0,-.13) {$-$};
+\draw[red,->] (.46,-.25)--(.46,.29) node[right,midway] {$I_{\mathrm{DD}}$};
+\node[left,align=center] at (-.7,0) {$P_{\mathrm{VDD}}(t)=I_{\mathrm{DD}}(t)\cdot V_{\mathrm{DD}}$};
+\node[left] at (-7.15,0) {\rl{توان تغذیه}};
+\draw (0,-2.35) to[R] (0,-1.15);
+\node at (-.5,-1.75) {$V_R$};
+\node[red] at (-.5,-1.3) {$+$};
+\node[red] at (-.5,-2.23) {$-$};
+\draw[red,->] (.43,-1.46)--(.43,-2.01) node[right,midway] {$I_R$};
+\node[left] at (-.95,-1.75) {$P_R(t)=\dfrac{V_R^2(t)}{R}=I_R^2(t)\cdot R$};
+\node[left] at (-7.15,-1.75) {\rl{توان مقاومت}};
+\draw (0,-4.12) to[C] (0,-2.88);
+\node at (-.5,-3.5) {$V_C$};
+\node[red] at (-.5,-3.05) {$+$};
+\node[red] at (-.5,-3.98) {$-$};
+\draw[red,->] (.43,-3.21)--(.43,-3.76) node[right,midway] {$I_C=C\dfrac{dv}{dt}$};
+\node[left] at (-.95,-3.5) {$E_C=\displaystyle\int_0^\infty I(t)\cdot V(t)\,dt=\tfrac12CV_C^2$};
+\node[left] at (-7.15,-3.5) {\rl{توان خازن}};
+\end{circuitikz}
+\end{center}
+
+\end{document}

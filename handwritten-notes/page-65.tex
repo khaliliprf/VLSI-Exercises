@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+% Physical page 65 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Charging a Capacitor}
+
+یک \lr{Inverter} داریم که در خروجی آن، خازن \(C_L\) قرار گرفته است.
+
+از خروجی صفر شروع کرده و به ۱ می‌رسانیم \(\longleftarrow\) شارژ خازن.
+
+\begin{center}
+\begin{circuitikz}[x=1cm,y=.9cm]
+\draw (-1.6,0) node[left] {$V_{\mathrm{in}}$}--(-1.16,0)--(-1.16,.83)--(-.48,.83);
+\draw (-1.16,0)--(-1.16,-.86)--(-.18,-.86);
+\draw (-.23,.83) circle (.1) (-.13,.83)--(-.08,.83) (-.08,.56)--(-.08,1.12)
+  (.02,.57)--(.02,1.11) (.02,1.09)--(.31,1.09)--(.31,1.42)
+  (.1,1.42)--(.52,1.42) node[above left] {$V_{\mathrm{DD}}$}
+  (.02,.58)--(.31,.58)--(.31,-.6)--(.02,-.6)
+  (-.18,-1.1)--(-.18,-.6) (.02,-1.11)--(.02,-.57)
+  (.02,-1.08)--(.31,-1.08)--(.31,-1.42) node[ground]{}
+  (-.33,.83)--(-.48,.83);
+\draw (.31,-.03)--(2.42,-.03) node[above] {$V_{\mathrm{out}}$};
+\draw (2.31,-.03) to[C,l=$C_L$] (2.31,-1.37)--(.31,-1.37);
+\draw[->,red] (.52,1.03)--(.52,.56) node[right,midway] {$I_P$};
+\draw[->,red] (.52,-.65)--(.52,-1.11) node[right,midway] {$I_n$};
+\draw[->,red] (1.86,-.65)--(1.86,-1.11) node[left,midway] {$I_C$};
+\end{circuitikz}
+\end{center}
+
+\lr{Swing} به اندازه‌ی \(V_{\mathrm{DD}}\) است. در روند صفر به ۱، به اندازه‌ی \(E_C=\tfrac12 C_LV_{\mathrm{DD}}^2\) انرژی در خازن ذخیره می‌شود.
+
+این انرژی از منبع تغذیه آمده است.
+
+سؤال) آیا منبع تغذیه، به جز \(E_C\)، انرژی دیگری تأمین نکرده؟
+
+خود ترانزیستورها دارای مقاومت هستند. ترانزیستور \lr{PMOS} با جریان \(I_P\) مقداری انرژی کشیده است. مقدارش چقدر؟
+
+یک راه برای محاسبه، استفاده از فرمول زیر: (این روش توصیه نشده)
+\[
+  E=\int_0^T I(t)\,V(t)\,dt=
+\]
+
+راه بهتر:
+
+\(\hookleftarrow\) در نیم‌سیکل اول (خروجی از صفر به ۱)، انرژی کشیده‌شده از منبع تغذیه می‌شود:
+\[
+  E=\tfrac12 C_LV_{\mathrm{DD}}^2+(\text{\rl{انرژی تلف‌شده در \lr{PMOS}}})
+\]
+
+\(\hookleftarrow\) در نیم‌سیکل دوم (خروجی از ۱ به صفر)، خازن شارژ و \lr{PMOS} روشن است. \lr{NMOS} می‌خواهد روشن شود، و خروجی می‌خواهد صفر شود \(\longleftarrow\) تخلیه‌ی خازن.
+
+در این حالت انرژی ذخیره‌شده در خازن از طریق \lr{nMOS} تخلیه می‌شود \(\Longleftarrow\)
+یعنی اتلاف آن انرژی توسط \lr{nMOS}.
+
+انرژی تلف‌شده در \lr{nMOS} (از ۱ به صفر):
+\[
+  E=\tfrac12 C_L V_{\mathrm{DD}}^2
+\]
+
+\end{document}

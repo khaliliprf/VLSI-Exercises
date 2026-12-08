@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% Physical page 36 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی دهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۶\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) \lr{parameter Variation}}
+
+یعنی \lr{Variation}هایی که پارامترهای ترانزیستور دارند که از یک ترانزیستور و\\
+دیگری، تغییر می‌کند.
+
+\medskip
+ترانزیستور ساخته‌شده در یک محیط قرار می‌گیرد. سؤال اینجاست که\\
+رفتار \lr{nMOS} و \lr{pMOS} در یک \lr{Inverter} در شرایط محیطی متفاوت\\
+یکسان است؟ نه \(\leftarrow\) \lr{Environmental Variation} (تأثیر محیط)
+
+\bigskip
+محیط هم تأثیرات خودش را روی رفتار ترانزیستور نشان می‌دهد، از جمله:
+
+\medskip
+\textbf{۱) \(V_{DD}\):} ما تلاش می‌کنیم، مقدار ولتاژ منبع تغذیه‌مان ثابت\\
+باشد، ولی در واقعیت مقداری \lr{Ripple} خواهد داشت.\\
+پس تأثیر اول \(V_{DD}\)، اعوجاج‌هایی‌ست که در خروجی مشاهده می‌کنیم.\\
+\(+\) در \lr{DC}، افت ولتاژ داریم. (ولتاژی که به ترانزیستور در نقطه‌ی\\
+دورتر می‌رسد، کمتر از منبع \(V_{DD}\) است.)\\
+\(\Leftarrow\) فرض بر این بوده که ترانزیستور با ولتاژ \(V_{DD}\) کار می‌کند، ولی در\\
+عمل ممکن است مقدار ولتاژ کمتر یا بیشتر از \(V_{DD}\) باشد.
+
+\medskip
+\textbf{۲) درجه حرارت:} درجه حرارت روی \(I_{\mathrm{ON}}\) و \(I_{\mathrm{OFF}}\) تأثیرگذار\\
+است.\\
+چالش این است که درجه حرارت در مکان‌ها و ساعت‌های مختلف، متفاوت\\
+است که باعث می‌شود رفتار کلی مدار، متفاوت باشد.
+
+\medskip
+\(\Leftarrow\) \(V_{DD}\) و \(T\)، هم با زمان و هم با فضا تغییر می‌کنند. (با شرایط\\
+مختلف محیطی، عوض می‌شوند.)
+
+\end{document}

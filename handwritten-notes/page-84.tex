@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+% Physical page 84 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{TDDB}
+
+چه کار کنیم؟
+
+با توجه به اینکه عدم تطابق امپدانس در گذار از درون تراشه به بیرون تراشه (و برعکس) بیشتر است \(\Longleftarrow\) دامنه انعکاس بالاتر است \(\Longleftarrow\) دامنه \lr{Ringing} می‌تواند بالاتر باشد \(\Longleftarrow\) حواسمان در \lr{I/O pad}ها بیشتر به ضخامت باشد.
+
+اگر ولتاژ بالاتر از \(V_{\mathrm{DD}}\) باشد، در این صورت میدانی که مد نظر ما بود \num{0.7} باشد (برای عمر مفید بیشتر)، از این حد بیشتر می‌شود.
+
+\(\leftarrow\) \lr{InterConnect wearout}
+
+ارتباطات هم دچار \lr{wearout} می‌شوند، به دو فرم:
+
+\(\hookleftarrow\) \lr{Electro migration}
+
+\(\hookleftarrow\) \lr{self-heating}
+
+\(\leftarrow\) \lr{Electro migration}
+
+وقتی در یک ماده‌ی رسانا، جریان عبور می‌کند، در درازمدت این عبور الکترون‌ها می‌تواند روی فیزیک آن رسانا اثر\textsuperscript{[۱]} دارد.
+
+در ابعاد کوچک و وقتی چگالی جریان زیاد شود، می‌تواند تأثیرات فیزیکی داشته باشد، تا حدی که می‌تواند یک مدار بسته را قطع کند.
+
+این اتفاق بیشتر در جریان‌های \lr{DC} (یک‌طرفه) است، یعنی در طول زمان آنقدر یک جریان در یک جهت بوده که اتم‌ها را جابه‌جا کرده است.
+
+ـ این پدیده به چه عواملی وابسته است:
+
+\(\hookleftarrow\) جنس خود رسانا. معمولاً مس بهتر از \lr{Al} است.
+
+\(\hookleftarrow\) چگالی جریان بسیار تأثیرگذار است.
+
+\(\hookleftarrow\) درجه حرارت: تعیین‌کننده‌ی امکان و میزان جابه‌جایی و تحرک اتم‌ها که با درجه حرارت بیشتر می‌شود به صورت نمایی.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۸۴.}
+در [۱]، بعد از «آن رسانا» سطر دوم بند نخست \lr{Electro migration}، واژه‌ی «اثر» حدس است.}
+
+\end{document}

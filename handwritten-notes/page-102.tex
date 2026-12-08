@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Physical page 102 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+اونی که رایج‌تر از همه است، استفاده از \lr{FF}هاست.
+
+ـ در مدل \lr{Flip Flop}، مدار \lr{Combinational} محصور شده است بین \lr{FF}ها و یک کلاک داریم.
+
+ـ در مدل \lr{2 phase Latch}، می‌توانیم \lr{Combinational logic} را بشکافیم به دو قسمت تقریباً مساوی، \lr{CL1} و \lr{CL2}، و مابین آنها هم \lr{Latch} بگذاریم. و اینجا باید دو کلاک داشته باشیم به گونه‌ای بتوان یکی درمیان آنها را فعال کرد (\lr{master-slave}).
+
+مزیت این کار این است که مدار کوچک‌تری است و \lr{manage} کردن آن آسان‌تر است و \lr{optimize} کردن آن آسان‌تر است.
+
+ـ در مدل \lr{puls Latch}، می‌گوید همان لچ را می‌گذاریم ولی یک پالس کوتاه به آن می‌دهیم. (عملاً آن را \lr{FF} کردیم.)
+
+تعاریف:
+
+\lr{propegation delay (pd)}: از زمانی که ورودی \lr{Stable} می‌شود تا زمانی که خروجی \lr{Stable} شود (انتهای آلوده شدن خروجی).
+
+\lr{Contamination delay (cd)}: از زمانی که ورودی تغییر می‌کند تا زمانی که خروجی شروع به تغییر می‌کند (ابتدای آلوده شدن خروجی).
+
+\lr{clock to Q (qQ)}\textsuperscript{[۱]}: از زمانی که کلاک تغییر می‌کند تا زمانی که خروجی \(Q\) تغییر می‌کند. خود این هم \lr{Contamination} و \lr{propegation} دارد (\lr{ccq} و \lr{ppq}).
+
+\lr{ccq}: یعنی از زمانی که کلاک تغییر می‌کند تا شروع تغییرات در خروجی.
+
+\lr{ppq}: یعنی از زمانی که کلاک آمده تا پایان تغییرات خروجی.
+
+(وقتی لچ فعال است تأخیر \(D\to Q\) داریم.)
+
+\lr{Setup time} و \lr{hold time} هم هست (مدار منطقی).
+
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۲.}
+در [۱]، حروف داخل پرانتز کنار \lr{clock to Q} به صورت \lr{qQ} حدس زده شده‌اند. نشانه‌های \lr{ccq} و \lr{ppq} مطابق همان سطرها آمده‌اند.}
+
+\end{document}

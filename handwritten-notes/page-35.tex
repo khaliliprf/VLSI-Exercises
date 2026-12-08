@@ -1,0 +1,69 @@
+% !TeX program = xelatex
+% Physical page 35 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل \lr{Process}}
+
+\lr{Slide 31}: فرض می‌کنیم یک \lr{wafer} داریم که روی آن چند هزار \lr{nMOS}\\
+و چند هزار \lr{pMOS} هست که دو به دو یک \lr{Inverter} ایجاد کردیم.\\
+می‌دانیم که این \lr{nMOS}ها و \lr{pMOS}ها عیناً مثل هم نیستند.
+
+\noindent\begin{tikzpicture}[semithick]
+ \node[anchor=north east,inner sep=0pt] at (8.5,2.95) {\begin{minipage}{8.5cm}\setRTL
+ اگر بین همه‌ی این \lr{nMOS}ها، مطلق کندترین\\
+ را پیدا می‌کنیم \(\leftarrow\) نقطه‌ی \lr{Slow}\\
+ بین همه‌ی \lr{nMOS}ها سریع‌ترین مطلق را\\
+ هم پیدا می‌کنیم \(\leftarrow\) نقطه‌ی \lr{Fast}\\
+ برای \lr{pMOS} هم همین کار را می‌کنیم.
+ \end{minipage}};
+ \coordinate (origin) at (11.25,0);
+ \draw[->] (origin) -- (15.55,0);
+ \draw[->] (origin) -- (11.25,3.33);
+ \node[left] at (11.25,3.04) {\lr{Fast}};
+ \node[left] at (11.25,1.66) {\lr{pMOS}};
+ \node[left] at (11.25,0.22) {\lr{Slow}};
+ \node[below] at (12.10,0) {\lr{Slow}};
+ \node[below] at (14.98,0) {\lr{Fast}};
+ \node[below] at (13.43,-0.43) {\lr{nMOS}};
+ \coordinate (ss) at (12.05,0.83); \coordinate (sf) at (12.05,2.63);
+ \coordinate (fs) at (14.18,1.12); \coordinate (ff) at (14.23,2.88);
+ \draw[red!70!black] (ss)--(sf)--(ff)--(fs)--cycle;
+ \foreach \point in {ss,sf,ff,fs}{\fill[red!70!black] (\point) circle[radius=1.3pt];}
+ \fill[red!70!black] (13.05,1.73) circle[radius=1.3pt];
+ \node[above] at (13.05,1.73) {\lr{TT}};
+ \node[below] at (ss) {\lr{SS}}; \node[above] at (sf) {\lr{SF}};
+ \node[right] at (ff) {\lr{FF}}; \node[below] at (fs) {\lr{FS}};
+\end{tikzpicture}
+
+\medskip
+\noindent\begin{tikzpicture}[semithick]
+ \node[anchor=east,inner sep=0pt] at (10.7,1.10) {\rl{\lr{SS}: هم \lr{pMOS} و هم \lr{nMOS} کندترین}};
+ \node[anchor=east,inner sep=0pt] at (10.7,0.36) {\rl{\lr{SF}: \lr{nMOS} کندترین و \lr{pMOS} سریع‌ترین}};
+ \node[anchor=east,inner sep=0pt] at (10.7,-0.36) {\rl{\lr{FS}: \lr{nMOS} سریع‌ترین و \lr{pMOS} کندترین}};
+ \node[anchor=east,inner sep=0pt] at (10.7,-1.10) {\rl{\lr{FF}: \lr{nMOS} سریع‌ترین و \lr{pMOS} سریع‌ترین}};
+ \node[anchor=west] at (12.06,0) {\begin{minipage}{3.6cm}
+  \setRTL احتمالات برای\\ ساخت \lr{Inverter}\\ (بهترین و بدترین)
+ \end{minipage}};
+ \foreach \y in {1.10,0.36,-0.36,-1.10}{\draw[->] (12.0,0)--(11.62,\y)--(10.85,\y);}
+ \fill (12,0) circle[radius=1.1pt];
+\end{tikzpicture}
+
+در حالت کلی و به صورت \lr{random}، هر دو \lr{pMOS} و \lr{nMOS} دلخواهی را\\
+که در نظر بگیریم، داخل چهارضلعی بالا قرار می‌گیرد.
+
+\medskip
+\textbf{\lr{process Variation}:} تغییرات ناشی از \lr{process}.
+
+در شکل بالا، بهتر است چهارضلعی کوچک باشد، یا اگر بزرگ است، بهتر است چگالی\\
+حول \lr{TT} بیشتر باشد.
+
+\end{document}

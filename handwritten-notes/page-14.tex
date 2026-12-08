@@ -1,0 +1,82 @@
+% !TeX program = xelatex
+% Physical page 14 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی پنجم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۳۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\medskip
+\noindent\begin{tikzpicture}[
+  entry/.style={anchor=north east,inner sep=0pt},
+  branch/.style={->,semithick}
+]
+  \node[entry] (field) at (12.50,0) {\begin{minipage}{12.50cm}
+    \setRTL
+    \textbf{تأثیر میدان شدید:} تأثیر میدان‌هایی که غیرقابل‌صرف‌نظراند.\\
+    در نگاه اولیه، میدان خیلی بهتر از جریان کشیدن (\lr{BJT}) است.\\
+    ولی در دنیای واقعی باعث ایجاد معایب و مشکلاتی هم می‌شود.\\
+    یکی از مشکلات میدان شدید، تأثیر روی رفتار غیرایده‌آل و\\
+    غیرخطی ترانزیستور است.\\
+    \(\mathord{-}\) \textbf{افت \(\mu\):} تمایل داریم \(\mu\) بالا باشد تا به ازای ولتاژ مشخصی،\\
+    جریان بیشتری بتوانیم داشته باشیم.\\
+    \(\mathord{-}\) \textbf{اشباع‌شدگی سرعت:} تمایل داریم سرعت حرکت \lr{Carrier}\\
+    (خصوصاً الکترون) بالا باشد.\\
+    در واقعیت منحنی سرعت از یک جایی به بعد به اشباع\\
+    می‌رسد. (ناشی از تأثیر میدان)
+  \end{minipage}};
+  \node[entry] (modulation) at ([yshift=-3mm]field.south east) {\begin{minipage}{12.50cm}
+    \setRTL
+    \textbf{مدولاسیون طول کانال:} این عامل هم ناشی از میدان‌های شدید\\
+    است و باعث رفتار غیرایده‌آل ترانزیستور می‌شود.
+  \end{minipage}};
+  \node[entry] (threshold) at ([yshift=-3mm]modulation.south east) {\begin{minipage}{12.50cm}
+    \setRTL
+    \textbf{تغییرات \(V_t\):} در تکنولوژی‌های پیشرفته‌تر، \(V_t\) دیگه ثابت\\
+    نیست. (با دو ترانزیستور عین همدیگه ولی با \(V_t\)های مختلف)\\
+    خود این عامل، نشئت‌گرفته از عوامل زیر است:\\
+    \(\mathord{-}\) تأثیر بدنه\\
+    \(\mathord{-}\) \lr{DIBL}\\
+    \(\mathord{-}\) تأثیر طول کانال کوتاه
+  \end{minipage}};
+  \node[entry] (leakage) at ([yshift=-3mm]threshold.south east) {\begin{minipage}{12.50cm}
+    \setRTL
+    \textbf{نشتی:} حتی در ترانزیستور خاموش، نشتی جریان داریم.\\
+    \(\mathord{-}\) جریان نشتی ترانزیستور خاموش\\
+    \(\mathord{-}\) جریان نشتی گیت\\
+    \(\mathord{-}\) \lr{junction Leakage}
+  \end{minipage}};
+  \node[entry] (variation) at ([yshift=-3mm]leakage.south east) {\begin{minipage}{12.50cm}
+    \setRTL
+    \textbf{\lr{process Variation}:} دو ترانزیستور از یک خانواده با رفتارهای متفاوت\\
+    \(+\) تأثیرات محیطی (سالخوردگی)
+  \end{minipage}};
+  \node[draw=magenta!68!black,fill=yellow!22,rounded corners=8pt,rotate=-90,inner sep=6pt]
+    at ([xshift=2.12cm,yshift=0.25cm]threshold.north east)
+    {\rl{عوامل بروز رفتار غیرایده‌آل ترانزیستور}};
+  \foreach \topic in {field,modulation,threshold,leakage,variation} {
+    \coordinate (\topic-tip) at ([xshift=0.08cm,yshift=-0.25cm]\topic.north east);
+  }
+  \coordinate (field-start) at ([xshift=1.38cm,yshift=0.45cm]modulation.north east);
+  \coordinate (modulation-start) at ([xshift=1.38cm,yshift=-0.25cm]modulation.north east);
+  \coordinate (threshold-start) at ([xshift=1.38cm,yshift=-0.25cm]threshold.north east);
+  \coordinate (leakage-start) at ([xshift=1.38cm,yshift=-1.05cm]threshold.north east);
+  \coordinate (variation-start) at ([xshift=1.38cm,yshift=-1.90cm]threshold.north east);
+  \draw[branch] (field-start) -- ([xshift=0.46cm]field-tip) -- (field-tip);
+  \draw[branch] (modulation-start) -- (modulation-tip);
+  \draw[branch] (threshold-start) -- (threshold-tip);
+  \draw[branch] (leakage-start) -- ([xshift=0.46cm]leakage-tip) -- (leakage-tip);
+  \draw[branch] (variation-start) -- ([xshift=0.40cm]variation-tip) -- (variation-tip);
+  \foreach \topic in {field,modulation,threshold,leakage,variation} {
+    \filldraw[fill=white] (\topic-start) circle[radius=1.25pt];
+  }
+\end{tikzpicture}
+
+\end{document}

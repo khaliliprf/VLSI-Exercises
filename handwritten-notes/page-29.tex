@@ -1,0 +1,57 @@
+% !TeX program = xelatex
+% Physical page 29 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هشتم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\textbf{۴) \lr{Leakage}}
+
+\textbf{\(\bullet\) جریان نشتی \lr{gate}}
+
+\(\ast\) توضیح خط \lr{Trend} برای \(V_{DD}\) روی نمودار: درسته که با گذشت زمان\\
+ضخامت لایه‌ی اکساید کم شده، ولی \(V_{DD}\) هم کمتر شده و این کاهش\\
+\(V_{DD}\)، جلوی افزایش خیلی زیاد جریان نشتی برای ضخامت‌های نازک\\
+را گرفته.
+
+\textbf{\(\Leftarrow\) چرا با کوچک شدن \lr{Feature Size}، \(V_{DD}\) را کم می‌کنیم؟}\\
+\textbf{دلیل اول) توان متناسب است با \(V_{DD}^2\) \(\leftarrow\) توان دینامیک}\\
+\textbf{دلیل دوم) کاهش جریان نشتی گیت \(\leftarrow\) توان استاتیک}\\
+(با پیشرفت تکنولوژی، توان استاتیک زیاد و زیادتر می‌شود.)
+
+\textbf{سؤال) جریان نشتی \lr{gate} در \lr{nMOS} بیشتره یا \lr{pMOS}؟}\\
+\textbf{\lr{nMOS} بیشتر است.}\\
+\textbf{جریان نشتی گیت ناشی از عبور \lr{Carrier}ها از لایه‌ی اکساید است.}\\
+\textbf{در \lr{nMOS} که \lr{Carrier} الکترون است، تحرک \lr{Carrier} بیشتر است.}
+
+\medskip
+\textbf{\(\ast\) وقتی ولتاژ گیت صفر است، تقریباً \lr{gate Leakage} هم صفر است.}\\
+\textbf{ولی وقتی \(V_{DD}\) شد، مشکل ایجاد می‌کند.}
+
+\medskip
+\textbf{\(\bullet\) \lr{Junction Leakge}}\uncertainmark{۱}\\
+رابطه‌ی جریان \(\mathord{-}\) ولتاژ دیود، یک رابطه‌ی نمایی در واقعیت است. در این\\
+رابطه‌ی نمایی می‌بینیم که وقتی ولتاژ کمتر از \num{0.7} است، باز هم\\
+جریان عبور می‌دهد. (حتی اگه خیلی پایین‌تر از \num{0.7} برویم، دیود زنر می‌شود.)\\
+\textbf{پس برای دیود هم \lr{Subthreshold Leakage} وجود دارد.} (دیودی که\\
+\textbf{ریورس بایاس هست هم جریان عبور می‌دهد از خودش.)}
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۲۹.}
+در [۱]، خوانشِ املای عنوان دست‌نویس \lr{Junction Leakge} است.\par
+}
+
+\end{document}

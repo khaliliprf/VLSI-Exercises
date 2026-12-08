@@ -1,0 +1,48 @@
+% !TeX program = xelatex
+% Physical page 57 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی پانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۵\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Paths that branch}
+
+در این مثال چون \lr{branch} داریم، استفاده از رابطه‌ی \(H\) صفحه‌ی قبل درست نیست.
+
+\(\leftarrow\) \lr{Branching Effort}
+
+وقتی \lr{branch} داریم، برای اصلاح فرمول \(H\)، یک ضریب \(B\) را تعریف و اضافه می‌کنیم:
+\[
+  B=\prod b_i
+\]
+
+\(b\) تعریف می‌شود به صورت تأثیر مسیری که \lr{on} است، با در نظر گرفتن مسیری که \lr{off} است، به روی مسیر \lr{on}.
+\[
+  b=\frac{C_{\mathrm{on\,path}}+C_{\mathrm{off\,path}}}{C_{\mathrm{on\,path}}}
+  \quad\Rightarrow\quad \prod h_i=BH
+\]
+\begin{center}
+\begin{tikzpicture}[baseline=(equation.base)]
+\node (equation) [draw,dashed,inner sep=5pt] {$F=GBH$};
+\node[anchor=east,xshift=-3mm] at (equation.west) {$\Rightarrow$};
+\node[anchor=west,xshift=11mm] (branch) at (equation.east) {\lr{Branch effort}};
+\draw[->] (equation.east)--(branch.west);
+\end{tikzpicture}
+\end{center}
+
+\(\leftarrow\) \lr{Multi stage Delays}
+
+یکی از کاربردهای \lr{Logical effort}، تأخیر \lr{Multistage} است. اگر چند \lr{Stage} پشت سر هم داشته باشیم، \lr{path delay} کلی می‌شود:
+\[
+  \hookrightarrow\quad D=\sum d_i=D_F+p=\sum f_i+\sum p_i
+\]
+
+مسئله: اگر \(N\) تا \lr{Stage} داشته باشیم و بخواهیم ببینیم بهترین \lr{delay} چقدر است، یا برای محاسبه‌ی \(N\) چه باید کرد؟
+
+\end{document}

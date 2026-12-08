@@ -1,0 +1,50 @@
+% !TeX program = xelatex
+% Physical page 75 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+مقایسه‌ی \lr{Clk gating} و \lr{Power gating}:
+
+برای بخش‌های بیرونی مدار، \lr{power gating} بهتر جواب می‌دهد، مثل \lr{External GPU}.
+
+ولی درون تراشه‌ها کمتر از \lr{power gating} استفاده می‌شود.
+
+\medskip\hrule\medskip
+
+\(\leftarrow\) \lr{Chap7: process Variation}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.85cm]
+\node[anchor=west] at (4.5,0) {\lr{Variation}};
+\draw (4.32,0)--(4.32,-3.54);
+\draw[->] (4.32,0)--(3.87,0);
+\draw[->] (4.32,-2.36)--(3.87,-2.36);
+\draw[->] (4.32,-3.54)--(3.87,-3.54);
+\node[anchor=east,align=center] at (3.8,-.05) {\lr{process}\\\rl{(فرآیند ساخت)}};
+\node[anchor=east] at (3.8,-2.36) {\rl{محیط}};
+\node[anchor=east] at (3.8,-3.54) {\lr{aging}\quad\rl{به واسطه‌ی گذار زمان}};
+\node[anchor=east,align=right] at (1.54,-.48) {$V_t$\\\rl{طول کانال}\\\rl{ابعاد \lr{Interconnect}}};
+\node at (1.76,-.48) {$\left.\vphantom{\begin{matrix}a\\a\\a\end{matrix}}\right\}$};
+\node[anchor=east,align=right] at (1.54,-2.52) {\lr{Voltage}\\\lr{Temp}};
+\node at (1.76,-2.5) {$\left.\vphantom{\begin{matrix}a\\a\end{matrix}}\right\}$};
+\end{tikzpicture}
+\end{center}
+
+\(\leftarrow\) \lr{Process Variation}
+
+الف) \(V_t\): دلایل تغییر عبارتند از:
+
+ـ \lr{dopants}ها همه یکجا و ثابت نیستند و بعضی‌ها بیشتر یا کمتر است. انحراف معیار موقعیت \lr{dopants}ها نسبت عکس دارد با مساحت. هرچه مساحت کمتر می‌شود \(\longleftarrow\) \lr{Standard deviation} بزرگ‌تر می‌شود.
+
+ب) طول کانال: قرار بوده طول کانال یه مقدار مشخصی باشد ولی دقیق آن نیست.
+
+\lr{ACLV}: این سیستماتیک است. دستگاهی که قرار بوده لایه لایه بردارد، به جای ۷ مثلاً \num{7.1} بوده \(\longleftarrow\) برای همه‌ی تراشه این اتفاق میفتد.
+
+\end{document}

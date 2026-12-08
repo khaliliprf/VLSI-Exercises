@@ -1,0 +1,65 @@
+% !TeX program = xelatex
+% Physical page 91 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Scaling}
+
+\(\leftarrow\) \lr{Reachable Radius}
+
+اگر یک \lr{die} داشته باشیم که در مرکز آن یک سیگنالی را تولید کنیم، شعاعی که سیگنال می‌تواند منتقل شود، تا کجا خواهد بود؟
+
+با کوچک‌تر شدن تکنولوژی، شعاع دسترسی کوچک‌تر شده است.
+
+سؤال) چرا شعاع را با مربع نشان دادیم؟ چون مسیر مورب نداریم، بلکه مسیرها منهتن است (چهارراه‌بندی).
+
+\(\leftarrow\) \lr{Productivity}
+
+در دنارد \lr{Scaling} همه چیز در نظر گرفته شده به جز بهره‌وری. یعنی آدم‌ها فارغ از بحث الکترونیک چقدر توانایی دارند.
+
+با \lr{Scaling}، تعداد گیت‌های روی تراشه بیشتر \(\longleftarrow\) مدار پیچیده‌تر \(\longleftarrow\) نیاز به مهندسان بیشتر \(\longleftarrow\) افزایش هزینه + فشار زیاد کاری.
+
+ـ راهکار:
+\[
+ \left.\begin{array}{l}
+  \text{\rl{سنتزهای اتوماتیک (\lr{High Level})}}\\
+  \text{\rl{\(+\) \lr{IP block}: بلاک‌هایی که قبلاً طراحی شده و کار می‌کند،}}\\
+  \text{\rl{دوباره استفاده کنیم.}}\\
+  \text{\rl{\(+\) مدیران مناسب}}
+ \end{array}\right\}
+\]
+\(\leftarrow\) \lr{VLSI Economics}
+
+میزان سودآوری:
+\[
+ S_{\mathrm{total}}=\frac{C_{\mathrm{total}}}{1-m}
+ \qquad
+ \left.\begin{array}{ll}
+ \text{\rl{قیمت فروش}}&S_{\mathrm{total}}\\
+ \text{\rl{هزینه‌ی کل}}&C_{\mathrm{total}}\\
+ \text{\rl{حاشیه‌ی سود}}&m
+ \end{array}\right\}
+\]
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\node[right] at (5.84,0) {\lr{total Cost}};
+\draw (5.87,0)--(5.58,0) (5.58,.72)--(5.58,-.72);
+\draw[->] (5.58,.72)--(5.14,.72) node[left] {\rl{\lr{NRE}: هزینه‌هایی که تکرار نمی‌شوند (مثل طراحی، \lr{mask set})}};
+\draw[->] (5.58,0)--(5.14,0) node[left] {\rl{\lr{Recurring Cost}: هزینه‌هایی که تکرار می‌شوند (مثل تعداد ویفر)}};
+\draw[->] (5.58,-.72)--(5.14,-.72) node[left] {\rl{\lr{Fixed Cost}: بریدن \lr{die}، \lr{packing}}};
+\end{tikzpicture}
+\end{center}
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۹۱.}
+بالای صفحه، ابتدای عنوان جلسه در لبه‌ی اسکن بریده شده است. «جلسه‌ی بیست‌ویکم» بر اساس تاریخ و صفحه‌ی بعد حدس زده شده است.}
+
+\end{document}

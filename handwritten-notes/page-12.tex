@@ -1,0 +1,55 @@
+% !TeX program = xelatex
+% Physical page 12 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill ج چهارم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۲۳\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\ast\) \lr{pMOS}:}
+
+\textbf{\(\leftarrow\) خازن گیت:}\\
+تنها خازنی که داریم، خازن \lr{gate} به کانال نیست، بلکه\\
+\lr{Source} نسبت به بدنه و \lr{drain} نسبت به بدنه هم خازن تشکیل\\
+می‌دهد.
+\[
+  C_{gs}=\varepsilon_{\mathrm{ox}}\,wL/t_{\mathrm{ox}}
+    =C_{\mathrm{ox}}\,\omega L=C_{\mathrm{permicron}}\cdot W
+    \text{\rl{\uncertainmark{۱}}}
+\]
+
+\textbf{\(\leftarrow\) \lr{power Supply}:}\\
+به مرور زمان هرچه \lr{process} بهتر شده، \(V_{dd}\) هم کاهش پیدا\\
+کرده. چون که:
+
+\textbf{۱) \(V_{dd}\) بزرگ با توجه به کاهش ضخامت لایه‌ی اکسید، می‌تواند\\
+لایه‌ی اکسید را شکاف داده و بسوزاند (اتصال کوتاه).}
+
+\smallskip
+\textbf{۲) توان دینامیک \(\mathord{\propto}\)\uncertainmark{۲}
+\(V_{dd}^2\) است \(\Leftarrow\) مصرف توان دینامیک\\
+با کاهش \(V_{dd}\)، خیلی کم می‌شود.}
+
+\smallskip
+روند کاهش \(V_{dd}\) هم تقریباً با روند
+\(\displaystyle\frac{1}{\sqrt{2}}\) است.
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۲.}
+در [۱]، سه شکلِ نشانه‌ی عرض در رابطه‌ی خازن به‌ترتیب با
+\(w\)، \(\omega\) و \(W\) بازنمایی شده‌اند.\par
+در [۲]، شکل دست‌نویس میان «توان دینامیک» و \(V_{dd}^2\)
+با خوانش احتمالی \(\mathord{\propto}\) آمده است.\par
+}
+
+\end{document}

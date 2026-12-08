@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+% Physical page 5 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی دوم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۱۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{توجه)} ترانزیستور \lr{nMOS}~ای که برده باشیم به حالت اشباع، می‌تواند\\
+مثل یک منبع جریان عمل کند. (\lr{Current Source})
+
+\medskip
+\noindent\begin{tikzpicture}[
+  formula/.style={anchor=west,inner sep=0pt},
+  branch/.style={->,semithick},
+  prose/.style={anchor=north east,inner sep=0pt}
+]
+  \node[prose] at (15.7,0) {\rl{\textbf{رابطه‌ی \(I\! -\! V\):}}};
+  \node[formula,draw=teal,semithick,inner sep=6pt] at (0.95,-1.17) {\(I=Q/t\)};
+  \node[prose] at (15.7,-0.92) {%
+    \begin{minipage}{7.65cm}
+      \setRTL
+      اولین قدم محاسبه‌ی بار الکتریکی روی خازن\\
+      و تعیین سرعت حرکت بار الکتریکی.\\
+      (\(C\) \(=\) ظرفیت خازن، \(V\) \(=\) ولتاژ)\\
+      \(C_{\mathrm{ox}}\) (خازن واحد سطح \(=\) \(\varepsilon_{\mathrm{ox}}/t_{\mathrm{ox}}\))
+    \end{minipage}
+  };
+  \node[formula] at (1.15,-2.47) {\(Q=\)};
+  \node[inner sep=1pt] (charge-c) at (2.19,-2.47) {\(C\)};
+  \node[inner sep=1pt] (charge-v) at (2.57,-2.47) {\(V\)};
+  \node[formula] (capacitance) at (2.48,-4.06) {%
+    \(C=C_{\mathrm{ox}}\cdot\omega\cdot L\)\rl{\uncertainmark{۱}}%
+  };
+  \node[formula] (channel-voltage) at (1.29,-5.51) {\(V=V_{gc}-V_t\)};
+  \node[formula] at (1.29,-6.27) {\(V=(V_{gs}-V_{ds}/2)-V_t\)};
+  \node[prose] at (15.7,-4.49) {%
+    \begin{minipage}{7.65cm}
+      \setRTL
+      برای ولتاژ \(V\): چون بدنه نیمه‌هادی\\
+      است، پس ولتاژ باید بین \(0=V_s\) و\\
+      \(V_d\) باشد \(\Leftarrow\) \(V=V_{ds}/2\)\\
+      \(V_{gc}\) \(=\) ولتاژ گیت-کانال
+    \end{minipage}
+  };
+  \draw[branch,blue!60!black] (charge-c.south)
+    .. controls (1.76,-3.04) and (2.96,-3.56)
+    .. ([xshift=-1mm,yshift=1mm]capacitance.west);
+  \draw[branch,teal!85!black] (charge-v.south)
+    .. controls (2.45,-3.33) and (1.25,-3.28) .. (0.96,-3.90)
+    .. controls (0.71,-4.43) and (0.83,-5.03)
+    .. ([xshift=-2mm]channel-voltage.west);
+\end{tikzpicture}
+
+\medskip
+\noindent\begin{tikzpicture}[
+  formula/.style={anchor=west,inner sep=0pt},
+  prose/.style={anchor=east,inner sep=0pt}
+]
+  \node[formula] at (0.85,0) {\(E=V_{ds}/L\)};
+  \node[prose] at (15.7,0) {\rl{%
+    \(t\) وابسته به سرعت است و سرعت وابسته است به شدت میدان:%
+  }};
+  \node[formula] (distance) at (1.10,-1.40) {%
+    \(\displaystyle v=\frac{\text{\rl{مسافت}}\,(L)}{t}\)\rl{\uncertainmark{۲}}%
+  };
+  \node[formula] at (6.10,-1.40) {\rl{،}};
+  \node[formula] at (7.00,-1.40) {\(v=\mu E\)};
+  \node[prose] at (15.7,-1.40) {\rl{\(\mu\) ثابت است.}};
+  \node[formula] (time) at (2.15,-2.83) {\(\displaystyle t=\frac{L}{v}=\frac{L}{\mu E}\)};
+  \draw[->,semithick,blue!60!black] (1.16,-2.02) |- ([xshift=-2mm]time.west);
+\end{tikzpicture}
+
+\medskip
+\noindent\begin{tikzpicture}[
+  formula/.style={anchor=west,inner sep=0pt}
+]
+  \node[anchor=north east,inner sep=0pt] at (15.7,0) {%
+    \begin{minipage}{4.45cm}
+      \setRTL
+      \bfseries
+      رابطه‌ی جریان \(\mathord{-}\)\\
+      ولتاژ ترانزیستور\\
+      در ناحیه‌ی خطی
+    \end{minipage}
+  };
+  \node[formula] at (0.95,-0.29) {%
+    \(\displaystyle I_{ds}=\mu C_{\mathrm{ox}}\frac{\omega}{L}
+      \left[V_{gs}-V_t-\frac{V_{ds}}{2}\right]V_{ds}\)%
+  };
+  \node[formula] at (1.30,-1.63) {\(Q_{\mathrm{channel}}=C_g(V_{gc}-V_t)\)};
+  \node[formula] at (1.52,-2.74) {%
+    \(\displaystyle C_g=k\varepsilon_0\frac{\omega L}{t_{\mathrm{ox}}}
+      =\varepsilon_{\mathrm{ox}}\frac{\omega L}{t_{\mathrm{ox}}}
+      =C_{\mathrm{ox}}\,\omega\cdot L\)%
+  };
+\end{tikzpicture}
+
+{\centering \(\varepsilon_0=8.85\times 10^{-14},\qquad k=3.9\)\par}
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۵.}
+در [۱]، نشانه‌ی عرض در روابط با \(\omega\) بازنمایی شده است.
+خوانش \(w\) نیز ممکن است.\par
+در [۲]، نشانه‌ی حلقه‌دارِ سرعت در دو معادله‌ی سرعت و در مخرج زمان،
+با خوانش احتمالی \(v\) آمده است.\par
+}
+
+\end{document}

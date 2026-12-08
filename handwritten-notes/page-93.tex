@@ -1,0 +1,254 @@
+% !TeX program = xelatex
+% Physical page 93 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Compound gates}
+
+گزینه‌ی ۳) گیت‌های مرکب: براساس نیاز، یک چیدمانی از گیت‌ها را از پیش تعریف می‌کنیم و به عنوان یک المان آماده استفاده می‌کنیم.
+
+\lr{AND-OR-Inverted 2:1 : AOI21}
+
+\(\overline{AB+C}\)؛ دوتا را باهم \lr{AND} می‌کند و با یکی \lr{OR} می‌کند. در نهایت اینورت.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (a) at (.54,.42) {andgate};
+\pic (o) at (1.42,.25) {orgate};
+\draw (a-a)--(.15,.55) node[left] {$A$} (a-b)--(.15,.29) node[left] {$B$};
+\draw (a-y)-|(1.33,.38)--(o-a) (o-b)--(.15,.12) node[left] {$C$};
+\draw (1.42+.78,.25) circle (.07) (1.42+.85,.25)--(2.48,.25) node[right] {$Y$};
+\end{scope}
+\pic (pa) at (5,1.3) {mos};
+\pic at (5,1.3) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt,font=\scriptsize] at (pa-s) {$4$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (pb) at (6.25,1.3) {mos};
+\pic at (6.25,1.3) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$4$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.11,0) node[left,inner sep=1pt,font=\scriptsize] {$B$};
+\pic (pc) at (5.65,0.43) {mos};
+\pic at (5.65,0.43) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$4$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+
+\pic (na) at (5,-0.51) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (5,-1.34) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (nc) at (6.25,-0.92) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$1$};
+\draw (nc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b) (pc-t)--(5.65,.91);
+\draw (pc-b)--(5.65,-.12) (na-t)--(6.6,-.12) node[right] {$Y$} (nc-t)--(6.25,-.12);
+\draw (na-b)--(nb-t) (nb-b)--(6.25,-1.73)--(nc-b);
+\node[anchor=west] at (7.8,0) {$\begin{aligned}
+ g_A&=6/3\\g_B&=6/3\\g_C&=5/3\\p&=7/3
+\end{aligned}$};
+\node[align=right] at (1.45,-.93) {\rl{تأخیری که \(C\) می‌بیند کمتر از}\\\rl{\(A\) و \(B\) است، چون خازن کوچک‌تری}};
+
+\end{tikzpicture}
+\end{center}
+
+\lr{AND-OR-Inverted 2:2 : AOI22}\qquad \(\overline{AB+CD}\)
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (a) at (.5,.61) {andgate};\pic (c) at (.5,.03) {andgate};\pic (o) at (1.38,.32) {orgate};
+\draw (a-a)--(.13,.74) node[left] {$A$} (a-b)--(.13,.48) node[left] {$B$};
+\draw (c-a)--(.13,.16) node[left] {$C$} (c-b)--(.13,-.10) node[left] {$D$};
+\draw (a-y)-|(1.21,.45)--(o-a) (c-y)-|(1.21,.19)--(o-b);
+\draw (2.16,.32) circle (.07) (2.23,.32)--(2.5,.32) node[right] {$Y$};
+\end{scope}
+\pic (pa) at (5,1.25) {mos};
+\pic at (5,1.25) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$4$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (pb) at (6.6,1.25) {mos};
+\pic at (6.6,1.25) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$4$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (pc) at (5,0.44) {mos};
+\pic at (5,0.44) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$4$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (pd) at (6.6,0.44) {mos};
+\pic at (6.6,0.44) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pd-s) {$4$};
+\draw ([xshift=-1.42mm]pd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+
+\pic (na) at (5,-0.44) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (5,-1.25) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (nc) at (6.6,-0.44) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$2$};
+\draw (nc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (nd) at (6.6,-1.25) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nd-s) {$2$};
+\draw (nd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b)--(pd-t) (pa-b)--(pc-t) (pc-b)--(pd-b)--(nd-t |- na-t) (pc-b)--(na-t) (pd-b)--(7.23,.05) node[right] {$Y$};
+\draw (na-b)--(nb-t) (nc-b)--(nd-t) (nb-b)--(nd-b);
+\node[anchor=west] at (7.89,0) {$\begin{aligned}
+ g_A&=6/3\\g_B&=6/3\\g_C&=6/3\\g_D&=6/3\\p&=12/3
+\end{aligned}$};
+
+\end{tikzpicture}
+\end{center}
+
+\lr{AOI Complex}\qquad \(A(B+C)+DE\)
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (bc) at (.47,-.55) {orgate};
+\pic (de) at (1.4,.51) {andgate};\pic (a) at (1.4,-.17) {andgate};\pic (o) at (2.27,.17) {orgate};
+\draw (de-a)--(.10,.64) node[left] {$D$} (de-b)--(.10,.38) node[left] {$E$};
+\draw (a-a)--(.10,-.04) node[left] {$A$};
+\draw (bc-a)--(.10,-.42) node[left] {$B$} (bc-b)--(.10,-.68) node[left] {$C$};
+\draw (bc-y)-|(1.3,-.3)--(a-b) (de-y)-|(2.12,.30)--(o-a)
+  (a-y)-|(2.12,.04)--(o-b);
+\draw (3.05,.17) circle (.07) (3.12,.17)--(3.43,.17) node[right] {$Y$};
+\end{scope}
+\pic (pb) at (5.15,1.62) {mos};
+\pic at (5.15,1.62) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$6$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (pc) at (5.15,0.82) {mos};
+\pic at (5.15,0.82) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$6$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (pa) at (6.72,0.82) {mos};
+\pic at (6.72,0.82) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$3$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.12,0) node[left,inner sep=1pt] {$A$};
+\pic (pd) at (5.15,0.02) {mos};
+\pic at (5.15,0.02) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pd-s) {$6$};
+\draw ([xshift=-1.42mm]pd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+\pic (pe) at (6.72,0.02) {mos};
+\pic at (6.72,0.02) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pe-s) {$6$};
+\draw ([xshift=-1.42mm]pe-g)--++(-.22,0) node[left,inner sep=1pt] {$E$};
+
+\pic (ne) at (5.15,-0.88) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (ne-s) {$2$};
+\draw (ne-g)--++(-.22,0) node[left,inner sep=1pt] {$E$};
+\pic (nd) at (5.15,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nd-s) {$2$};
+\draw (nd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+\pic (na) at (6.72,-0.88) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (6.2,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.12,0) node[left,inner sep=1pt,font=\scriptsize] {$B$};
+\pic (nc) at (7.46,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$2$};
+\draw (nc-g)--++(-.12,0) node[left,inner sep=1pt,font=\scriptsize] {$C$};
+
+\draw (pb-t)--(6.72,2.01)--(pa-t) (pb-b)--(pc-t);
+\draw (pc-b)--(pa-b) (pc-b)--(pd-t) (pa-b)--(pe-t);
+\draw (pd-b)--(pe-b)--(7.43,-.37) node[right] {$Y$};
+\draw (pd-b)--(ne-t) (pe-b)--(na-t) (ne-b)--(nd-t);
+\draw (nb-t)--(nc-t) (na-b)--(6.72,-1.29) (nd-b)--(nc-b) (6.2,-2.07)--(6.2,-2.18) node[ground]{};
+\node[anchor=west] at (-2.47,.5) (data) {$\begin{aligned}
+ g_A&=5/3\\g_B&=8/3\\g_C&=8/3\\g_D&=8/3\\p&=16/3
+\end{aligned}$};
+\draw[->] (4.38,.96) .. controls (3.77,2.1) and (1.43,2.13) .. ([yshift=1.2mm]data.north east);
+
+\end{tikzpicture}
+\end{center}
+
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۹۳.}
+در سطر کنار شکل اول، جمله پس از «خازن کوچک‌تری» ناتمام است. کنار مدار آخر، \(g_E\) نوشته نشده و عبارت \(A(B+C)+DE\) هم بدون خط بالایی است.}
+
+\end{document}

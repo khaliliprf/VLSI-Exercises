@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+% Physical page 82 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{NBTI}
+
+برای ضخامت‌های کمتر اتم \lr{H} یا مولکول \(\mathrm{H_2}\) می‌توانند به \lr{poly} برسند و \lr{trap} شوند که یک تأثیر درازمدت دارد و کاری نمی‌توان کرد (\lr{Stress}).
+
+وقتی ترانزیستور خاموش شود، بعضی از آنها که \lr{trap} شدند می‌توانند برگردند و لایه‌ی \lr{Si-H} را تشکیل دهند (\lr{Recovery}).
+
+این اتفاق در درجه حرارت بالاتر رخ می‌دهد. شکستن پیوند \lr{Si-H} یا حرکت اتم \lr{H} در دمای بالاتر راحت‌تر است.
+
+بعد از مدتی باعث افزایش \(V_t\) می‌شود.
+
+در فاز \lr{Stress} این اتفاق میفتد، در فاز \lr{Recovery} بخشی از آن برمی‌گردد و بخشی که تجمع بخش‌های \lr{trap} شده باعث تغییر رفتار.
+
+راه‌حل: ضخامت که دست ما نیست. ولی می‌توان با کاهش ولتاژ، انرژی را کم کرد \(\longleftarrow\) تنظیم \(V_{\mathrm{DD}}\).
+
+قبلاً چون ضخامت بالا بوده اتم‌ها به \lr{poly} نمی‌رسیدن، و در \lr{submicron} بیشتر اتفاق میفتد.
+
+\(\leftarrow\) \lr{PBTI}
+
+برای \lr{nMOS} وقتی بایاس مثبت است این اتفاق میفتد. \(V_s=0\) و \(V_{gs}=V_{\mathrm{DD}}\).
+
+\(\ast\) این تأثیر روی \lr{pMOS} شدیدتر از \lr{nMOS} است و در اینورتر قبل از اینکه \lr{nMOS} مشکل ایجاد کند، \lr{pMOS} آنقدر مشکل پیدا کرده که اینورتر از کار افتاده است.
+
+\(\leftarrow\) \lr{TDDB}
+
+این پدیده می‌گوید در ابتدای استفاده از ترانزیستور، مقداری جریان نشتی در گیت می‌دیدیم. اما بعد مدتی، با همان ولتاژ، جریان نشتی گیت بیشتری را مشاهده می‌کنیم.
+
+\end{document}

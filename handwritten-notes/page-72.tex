@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% Physical page 72 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۲\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Dynamic P Reduction}
+
+۳) \lr{Voltage / frequency}
+
+ـ \lr{DVFS / DVS}:
+
+در \lr{Voltage domain}ها، \(V_{\mathrm{DD}}\) بلاک‌ها فیکس است. ولی اینجا ایده است که در حین کار به صورت دینامیک، برحسب \lr{workload}، \(V_{\mathrm{DD}}\) را جابه‌جا کنیم. (\lr{Low power} در پردازنده‌ها)
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm]
+\draw (-1.46,-.91) rectangle (1.46,.91) (4.44,-.91) rectangle (7.06,.91)
+  (4.44,1.66) rectangle (7.06,2.91);
+\node[align=center] at (0,0) {\lr{DVS}\\\lr{Controller}};
+\node[align=center] at (5.75,0) {\lr{Core}\\\lr{Logic}};
+\node[align=center] at (5.75,2.29) {\lr{Switching V}\\\lr{Regulator}};
+\draw[->] (2.65,2.51) node[left] {$V_{\mathrm{in}}$}--(4.44,2.51);
+\draw[->] (.7,.91)|-(4.44,2.02) node[pos=.79,below] {\lr{V control}};
+\draw[->] (6.25,1.66)--(6.25,.91) node[right,midway] {$V_{\mathrm{DD}}$};
+\draw[->] (1.46,.53)--(4.44,.53) node[above,midway] {\lr{f control}};
+\draw[<-] (1.46,-.05)--(4.44,-.05) node[above,midway] {\lr{workload}};
+\draw[<-] (1.46,-.64)--(4.44,-.64) node[below,midway] {\lr{Temp}};
+\end{tikzpicture}
+\end{center}
+یک \lr{main logic} داریم که یک \(V_{\mathrm{DD}}\) و یک فرمان \(f\) می‌گیرد. حسب شرایطی که دارد، یا خودش تشخیص میده یا جزو تعیین می‌کند\textsuperscript{[۱]}، \(f\) و \(D\) را تنظیم می‌کند.
+
+\lr{Switching Regu} یک مدار آنالوگ است و کارش این است که با \lr{pwm} یک ولتاژ ورودی می‌گیرد و یک \(V_{\mathrm{out}}\) فیکس می‌دهد. می‌توان آن را \lr{adjustable} کرد، یعنی سطح ولتاژ را کم و زیاد کنیم \(\longleftarrow\) کنترلر \lr{DVFS / DVS}.
+
+کنترلر برحسب \lr{Load}، تشخیص و فرمان می‌دهد به رگولاتور که \(V_{\mathrm{DD}}\) را کم یا زیاد کند.
+
+\lr{Temp} هم اگر زیاد باشد، مصرف توان زیاد بوده \(\Longleftarrow\) \(V\) و \(f\) را کاهش داد.
+
+\(\leftarrow\) \lr{Static power}
+
+جریان نشتی توان می‌بلعد در \lr{off devices}.
+
+\lr{High \(V_t\)}: مقدار \lr{Leakage} کمتر چون \(V_t\) بالاتری دارند. جاهایی که کمتر تغییرات داریم (\lr{Static power} عمده است) مثل حافظه‌ها، از \lr{H \(V_t\)} استفاده می‌کنیم.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۷۲.}
+در [۱]، کنار شکل، عبارت بعد از «یا خودش تشخیص میده» مبهم است. «یا جزو تعیین می‌کند» خوانش حدسی است.}
+
+\end{document}

@@ -1,0 +1,92 @@
+% !TeX program = xelatex
+% Physical page 4 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی دوم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۱۸\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\noindent\begin{tikzpicture}[
+  branch/.style={->,semithick},
+  entry/.style={anchor=north east,inner sep=0pt}
+]
+  \node[anchor=north west,inner sep=0pt] at (13.22,0) {%
+    \begin{minipage}{2.45cm}
+      \setRTL
+      \bfseries نواحی\\ عملکردی
+    \end{minipage}
+  };
+  \node[entry] (cutoff) at (12.52,0) {%
+    \begin{minipage}{12.52cm}
+      \setRTL
+      \textbf{۱) \lr{cut off} (قطع)}\qquad \(V_{gs}<V_t\)
+    \end{minipage}
+  };
+  \node[entry] (linear) at (12.52,-1.25) {%
+    \begin{minipage}{12.52cm}
+      \setRTL
+      \textbf{۲) \lr{Linear} (خطی):}
+      اگر \(V_d\) خیلی نسبت به \(V_g\) بیشتر\\
+      شود، شکل مستطیلی از بین می‌رود. کوچک \(V_{ds}\) و \(V_{gs}>V_t\)\\
+      الکترون‌ها تحت تأثیر دو میدان قرار می‌گیرند:\\
+      \lr{a}) میدان عمودی: باعث ایجاد ناحیه‌ی \lr{Inversion} می‌شود. (\(d\) نازک)\\
+      \lr{b}) میدان افقی: مادامی که \(V_d\) خیلی بیشتر از \(V_g\) نیست،\\
+      این میدان قابل اغماض است. (در مقابل میدان عمودی که باعث\\
+      ایجاد ناحیه‌ی \lr{Inversion} شده.)\\
+      برای میدان ناشی از \lr{drain} (افقی)، ضخامت \(d\) خیلی بیشتر\\
+      است. پس به ازای ولتاژ یکسان، چون
+      \(d_{\text{\rl{عمودی}}}\ll d_{\text{\rl{افقی}}}\)\\
+      \textbf{در نتیجه این میدان افقی قابل اغماض است
+      \(\Leftarrow\) تأثیر زیادی}\\
+      \textbf{روی الکترون‌ها نمی‌گذارند.}\\
+      ولی اگه \(V_d\) زیاد و زیادتر کنیم، میدان افقی هم می‌تواند به\\
+      اندازه‌ی کافی قوی شود که به چشم بیاد.
+
+      \medskip
+      \textbf{پس در ناحیه‌ی خطی، کانال تشکیل شده، \(I_{ds}\) داریم و نسبت\\
+      مستقیم دارد با \(V_{ds}\) ولی تا یک جایی.\\
+      تا جایی که دیگه از وضعیت خطی خارج می‌شویم.} (اشباع)
+    \end{minipage}
+  };
+  \node[entry] (saturation) at ([yshift=-0.65cm]linear.south east) {%
+    \begin{minipage}{12.52cm}
+      \setRTL
+      \textbf{\lr{Saturation} (اشباع):}
+      \(V_{ds}\) را آن‌قدر زیاد کردیم که\\
+      میدان افقی به اندازه‌ی کافی قوی هست که الکترون جابه‌جا کند.\\
+      و فرم کانال مثلثی می‌شود (\lr{Pinche off}).\\
+      \textbf{از اینجا به بعد دیگه \(I_{ds}\) به \(V_{ds}\) وابسته نیست و افزایش\\
+      پیدا نمی‌کند، بلکه مقدار ثابت می‌گیرد
+      \(\leftarrow\) جریان اشباع (مثل منبع \(I\))}\\
+      جریان اشباع صفر نیست، ثابت است.
+      \(V_{ds}\gg{}\)\uncertainmark{۱} و \(V_{gs}>V_t\)
+    \end{minipage}
+  };
+  \coordinate (spine) at (13.02,0);
+  \coordinate (cutoff-tip) at ([xshift=0.07cm,yshift=-0.26cm]cutoff.north east);
+  \coordinate (linear-tip) at ([xshift=0.07cm,yshift=-0.26cm]linear.north east);
+  \coordinate (saturation-tip) at ([xshift=0.07cm,yshift=-0.26cm]saturation.north east);
+  \draw[semithick] (spine |- cutoff-tip) -- (spine |- saturation-tip);
+  \draw[branch] (spine |- cutoff-tip) -- (cutoff-tip);
+  \draw[branch] (spine |- linear-tip) -- (linear-tip);
+  \draw[branch] (spine |- saturation-tip) -- (saturation-tip);
+  \fill (13.02,-0.87) circle[radius=1.2pt];
+\end{tikzpicture}
+
+\medskip
+\hrule
+\smallskip
+{\small
+\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴.}
+در [۱]، سطر پایانی شاخه‌ی \lr{Saturation}، سمت راستِ علامت
+\(\gg\) در دست‌نوشته خالی است.\par
+}
+
+\end{document}

@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% Physical page 103 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+در ادامه می‌خواهیم هر سه حالت مدار گفته‌شده را از بابت \lr{max delay} و \lr{min delay} بررسی کنیم.
+
+\(\leftarrow\) \lr{max delay: Flip Flops}
+
+یک \lr{CL} داریم که بین دو \lr{FF} محصور شده است.
+
+کلاک به هردو \lr{FF} می‌آید. اولی که کلاک را می‌بیند، در خروجی اولش \(t_{\mathrm{ccq}}\) میاد که مهم نیست (چون \(Q\) می‌شود ورودی \lr{CL} و باید معتبر باشد). چقدر طول می‌کشد تا خروجی \(Q\) پایدار شود \(\longleftarrow\) \(t_{\mathrm{pcq}}\).
+
+\lr{CL} از زمان \(t_{\mathrm{pcq}}\) اجازه دارد به \(Q\) نگاه کند. خود \(Q\) یک \(t_{\mathrm{pd}}\) دارد تا زمانی که \(D_2\) بخواهد معتبر شود.
+
+از زمانی که \(D_2\) پایدار می‌شود، حداقل باید اول \(t_{\mathrm{setup}}\) در \lr{FF} دوم باشد. پس شروع \lr{setup} باید اینجا باشد تا آمدن کلاک \lr{FF2}.
+
+\(T_c\) کوچک‌ترین پریود کلاک:
+\[
+ t_{\mathrm{pd}}\leq T_c\;\underbrace{(t_{\mathrm{setup}}+t_{\mathrm{pcq}})}_{\text{\lr{Sequencing overhead}}}
+ \qquad\text{\rl{[۱]}}
+\]
+این رابطه حداکثر تأخیر \lr{CL} را مشخص می‌کند.
+
+\(\ast\) براساس این رابطه نتیجه می‌شود که \lr{max delay FF} وابستگی به \(t_{\mathrm{hold}}\) ندارد.
+
+اینکه \lr{Sequencing overhead} را صفر کنیم تقریباً غیرممکن است چون با درجه حرارت، تأخیرها تغییر می‌کنند \(\longleftarrow\) خیلی زود دچار \lr{aging} می‌شود.
+
+\(\leftarrow\) \lr{max delay Violation: 2 phase Latches}
+
+یک \(\phi_1\) داریم و یک \(\phi_2\) که هیچ وقت هردو باهم ۱ نیستند (در یک بازه‌هایی هردو صفر هستند).
+
+در \(D_1\) یک سری تغییراتی داشتیم. از نقطه‌ای که \(D_1\) معتبر است شروع به تحلیل می‌کنیم.
+
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۳.}
+در [۱]، در فرمول میانه‌ی صفحه بین \(T_c\) و پرانتز علامتی دیده نمی‌شود. علامت محتمل «منها» است.}
+
+\end{document}

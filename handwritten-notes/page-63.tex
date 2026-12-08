@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Physical page 63 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Sensitivity Analysis}
+
+چون نمودار \lr{normilize} شده، پس جایی که روی محور افقی ۱ است، یعنی \(N\) همان \(\hat N\) ایده‌آل باشد، در این نقطه نسبت \lr{delay} هم ۱ است و کمینه است. (\lr{min} نمودار)
+
+وقتی \(N/\hat N\) بیشتر می‌شود، \lr{delay} افزایش پیدا می‌کند و نسبت‌اش از یک بیشتر می‌شود.
+
+\(\ast\) نقاط کلیدی نمودار:
+
+اگر در نظر بگیریم که می‌خواهیم سقف فاصله از \lr{delay} ایده‌آل، \(15\%\) باشد (یعنی حداکثر \(15\%\) از حالت ایده‌آل بیشتر باشیم).
+
+برای اینکه \(1+0.15\) را روی محور عمودی پیدا کرده و با نمودار تلاقی می‌دهیم. \(\rho\) را در نقاط تلاقی پیدا می‌کنیم.
+
+\(\rho=2.4\) و \(\rho=6\) را می‌دهد. معنایش این است که اگر بتوان \(\rho\) خوب که با \lr{process} می‌خواند، پیدا کنیم (در فاصله‌ی \(2.4<\rho<6\))، مطمئن هستیم که حداکثر \lr{delay} اضافه‌ای که نسبت به \lr{delay} ایده‌آل داریم، \(15\%\) خواهد بود.
+\[
+  \ast \quad \text{\lr{Typically}}\quad \rho=4
+\]
+
+\(\leftarrow\) \lr{Summary}
+\begin{latin}
+\begin{enumerate}
+\item Compute path effort: \(\ F=GBH\)
+\item Estimate best number of stages: \(\ N=\log_4 F\)
+\item Sketch path with \(N\) stage:
+\item Estimate least delay: \(\ D=NF^{1/N}+P\)
+\item Determine best stage effort: \(\ \hat f=F^{1/N}\)
+\item Find gate size: \(\ C_{\mathrm{in}i}=g_i C_{\mathrm{out}i}/\hat f\)
+\end{enumerate}
+\end{latin}
+
+\end{document}

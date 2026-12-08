@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Physical page 101 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+منطبق کند بر کندترین المان داخل مجموعه.
+
+پس هنر طراح باید این باشد که توزیع \lr{CL}ها (جزیره‌های \lr{Combin}) را به گونه‌ای بچیند که باهم \lr{balance} باشند وگرنه اتلاف زمان. به این اتلاف زمانی \lr{Sequncing overhead} گفته می‌شود.
+
+بین جزیره‌ها، علاوه بر \lr{Flip Flop}، از \lr{Latch} هم می‌توان به عنوان المان هماهنگ‌کننده استفاده کرد.
+
+\lr{Latch}ها مداراتی‌اند که حساس به \lr{Level}اند. یعنی مادامی که \lr{Level} صفر یا ۱ باشد، دیتا عبور می‌کند \(\longleftarrow\) \lr{Transparent} (هرچی در ورودی باشد با یک تأخیری در خروجی‌اش ظاهر می‌شود).
+
+در غیر این صورت لچ \lr{opaik}\textsuperscript{[۱]} است (آخرین وضعیت قبلی را نشان می‌دهد). ولی \lr{Flip Flop} در لبه‌ی کلاک \lr{Sample} می‌کند.
+
+(تفاوت \lr{FF} و \lr{Latch} روی شکل، وجود \(\triangle\) روی شکل شماتیکی \lr{FF}.)
+
+توضیح مدار: لچ حساس به \lr{Level 1} است. کلاک که ۱ شود، ورودی \(D\) در هردوی آنها می‌آید.
+
+به خروجی لچ اگر نگاه کنیم می‌بینیم از زمانی که کلاک فعال می‌شود می‌بینیم که \(D=0\) پس خروجی لچ باید صفر شود (با یک تأخیری). اگر \(D=1\) شود با یک تأخیری خروجی لچ هم ۱ می‌شود \(\longleftarrow\) \(t_{\mathrm{dq}}\).
+
+در \lr{FF} حساس به لبه هستیم و با آمدن لبه‌ی کلاک، ورودی \(d\) را \lr{Sample} می‌کنیم.
+
+\(\ast\) در مدارهای الکتریکی مجبوریم از \lr{Sequencing element}ها استفاده کنیم که روند گذار منطقی دیتا را بتوانیم اعمال کنیم. برای این کار سه روش پیشنهاد شده است:
+
+ـ استفاده از \lr{FF}
+
+ـ استفاده از \lr{two phase Latch}
+
+ـ استفاده از \lr{Pulse Latch}
+
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۱.}
+در [۱]، املای واژه‌ی بعد از «لچ» به شکل \lr{opaik} خوانده شده است. واژه‌ی محتمل \lr{opaque} است.}
+
+\end{document}

@@ -1,0 +1,45 @@
+% !TeX program = xelatex
+% Physical page 85 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Electro migration}
+
+راه‌حل: مقدار چگالی جریان را تحت کنترل بگیریم در حد \(1\!-\!2\,\mathrm{mA}/\mu\mathrm m^2\).
+
+\(\leftarrow\) \lr{self heating}
+
+وقتی از یک رسانا جریان عبور می‌کند، گرم می‌شود.
+
+دور این رسانا به مرور زمان می‌تواند یک لایه اکساید تشکیل شود که خود آن اکسیده شدن، مثل یک عایق حرارتی عمل می‌کند \(\longleftarrow\) رسانا نمی‌تواند حرارتش را دفع کند. پس بیشتر گرم می‌شود \(\longleftarrow\) مقاومت بالاتر \(\longleftarrow\) جریان کمتر و تأخیر بیشتر.
+
+این پدیده در مسیرهایی که جریان دو جهته است (\lr{AC}) بیشتر مشهوده.
+
+راه‌حل: چگالی جریان \(I_{\mathrm{rms}}\) باید در حد:
+\[
+ J_{\mathrm{rms}}<15\,\mathrm{mA}/\mu\mathrm m^2
+ \qquad
+ I_{\mathrm{rms}}=\sqrt{\frac{\displaystyle\int_0^{\infty} I^2(t)\,dt}{T}}
+\]
+
+\(\leftarrow\) \lr{overvoltage failure}
+
+ولتاژ بالا می‌تواند ترانزیستور را بسوزاند:
+
+\(\checkmark\) \lr{Electrostatic Discharge (ESD)}: این عامل دست ماست.
+
+\(\checkmark\) \lr{oxide breakdown}: درون خود تراشه می‌تواند \lr{arc} (قوس) الکتریکی اتفاق بیفتد (بین ترانزیستورها) \(\longleftarrow\) منجر به شکسته شدن لایه‌ی \lr{ox}.
+
+\(\checkmark\) \lr{Punch-through}: این قوس آنقدر می‌تواند جدی باشد که لایه‌ی \lr{ox} را سوراخ کند. در \(V_{ds}\) بزرگ، می‌تواند دو سر \(d\) و \(s\) را قطع کند.
+
+می‌توان به عنوان فیوز استفاده کرد که اگر جریان زیادی عبور کرد، قطع کند که بقیه مدار آسیب نبیند \(\longleftarrow\) برای حفاظت (\lr{termistor}).
+
+\end{document}

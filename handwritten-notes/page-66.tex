@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Physical page 66 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+اگر \lr{Inverter}ها متقارن باشند، انرژی تلف‌شده در \lr{nMOS} و \lr{pMOS} باهم برابر است.
+
+\(\Longleftarrow\) انرژی کشیده‌شده از منبع:
+\[
+  E=\tfrac12 C_LV_{\mathrm{DD}}^2+\tfrac12 C_LV_{\mathrm{DD}}^2=C_LV_{\mathrm{DD}}^2
+\]
+در نیم‌سیکل اول \(C_LV_{\mathrm{DD}}^2\) انرژی از منبع می‌کشیم، که نصفش را در خازن ذخیره کرده و نصف دیگرش را در \lr{pMOS} تلف کردیم.
+
+در نیم‌سیکل دوم، از منبع انرژی نمی‌کشیم، بلکه انرژی‌ای که در خازن ذخیره شده بود را در \lr{nMOS} تخلیه می‌کنیم.
+
+\(\ast\) سه نوع مصرف توان داریم:
+
+ـ بیشترین و مهم‌ترین ناشی از \lr{Switching} است.
+
+\(\leftarrow\) \lr{Switching power}
+\[
+  P_{\mathrm{switching}}=\frac1T\int_0^T i_{\mathrm{DD}}(t)V_{\mathrm{DD}}\,dt
+  =\boxed{CV_{\mathrm{DD}}^2 f_{\mathrm{sw}}}
+\]
+طبق این رابطه، توان مصرفی:
+
+ـ به طور مستقیم با ظرفیت خازن متناسب است.
+
+ـ به طور مستقیم با توان دوم \(V_{\mathrm{DD}}\) متناسب است.
+
+ـ به طور مستقیم با فرکانس \lr{Switch} رابطه دارد.
+
+اما در یک مدار، همه‌ی المان‌ها با این \lr{Rate} تغییر نمی‌کنند و باید تأثیر آن را در نظر بگیریم. چطور؟ با تعریف ضریب \lr{Activity Factor} (\(\alpha\)).
+
+\end{document}

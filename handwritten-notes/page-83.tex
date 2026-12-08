@@ -1,0 +1,36 @@
+% !TeX program = xelatex
+% Physical page 83 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{TDDB}
+
+به نظر میاد که لایه‌ی دی‌الکتریک (عایق)، شکسته می‌شود (\lr{breakdown}) و جریان نشتی بیشتری را از خودش عبور می‌دهد. اسم جریان اضافه \(\longleftarrow\) \lr{SILC}.
+
+راه‌حل:
+
+ـ کاهش ولتاژ تغذیه
+
+ـ کاهش نویز روی منبع تغذیه (\lr{overshoot})
+
+ـ تا حد امکان از لایه‌ی اکساید پهن‌تری استفاده کنیم، به خصوص سر \lr{I/O pads} (\lr{primary Input/output}) چون جریان زیادی را باید تحمل کنند \(\longleftarrow\) \lr{ringing} و \lr{reflection}
+
+\(\ast\) \lr{ringing} و \lr{reflection}: هر زمان که یک موج در یک مسیر حرکت می‌کند، وقتی به نقطه‌ای می‌رسد که امپدانس مسیر تغییر می‌کند، بخشی از موج برمی‌گردد و بخشی عبور می‌کند.
+
+یک تراشه داریم، ۱ پین خروجی، یک سیگنال در سیم عبور می‌کند که تا الان درون تراشه بوده و از اینجا به بعد وارد سیمی با امپدانس متفاوت می‌شود. در این حالت بخشی از سیگنال عبور می‌کند و بخشی برمی‌گردد (\lr{Reflection}).
+
+این سیگنال انعکاس‌یافته وقتی با سیگنال اولیه ترکیب می‌شود، می‌گوییم \lr{Ringing}. وقتی که سیگنال اصلی با انعکاسی‌ها آنقدر ترکیب شود که به راحتی نتوان سیگنال اصلی را از \lr{Reflection}ها تشخیص داد، می‌گوییم \lr{Ringing} مشهود شده است.
+
+در \lr{I/O pad}ها بیشتر است و این \lr{Ringing} باعث می‌شود که وقتی این سیگنال‌ها باهم جمع می‌شوند، اگر دو پیک مثبت سیگنال باهم ترکیب شوند، در اثر \lr{Ringing} ولتاژهای بالاتر از \(V_{\mathrm{DD}}\) می‌بینیم.
+
+\(\Longleftarrow\) در یک تراشه با ولتاژ \(V_{\mathrm{DD}}\) امکان مشاهده‌ی ولتاژ بالاتر از \(V_{\mathrm{DD}}\) وجود دارد. به علت \lr{overshoot} + \lr{Ringing} و \lr{Reflection}.
+
+\end{document}

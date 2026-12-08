@@ -1,0 +1,49 @@
+% !TeX program = xelatex
+% Physical page 25 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفتم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\textbf{۳) تغییرات \(V_t\)}
+
+\textbf{\(\bullet\) تأثیر طول کانال کوتاه}
+
+با افزایش طول کانال: \(\uparrow V_t\) \(\leftarrow\) \(\downarrow I\)\\
+با کاهش طول کانال: \(\downarrow V_t\) \(\leftarrow\) \(\uparrow I\)
+
+\bigskip
+\textbf{جمع‌بندی:} در عمل با کوچک‌تر شدن ترانزیستور، جریان نسبت به آنچه از معادله‌ی\\
+شاکلی انتظار می‌رفت، افزایش پیدا کرد.\\
+دنبال این افزایش جریان بودیم:
+\begin{description}
+  \item[\lr{a})] مدولاسیون طول کانال
+  \item[\lr{b})] \lr{DIBL}
+  \item[\lr{c})] تأثیر کانال کوتاه
+\end{description}
+
+\medskip
+\textbf{۴) \lr{Leakage}}
+
+قرار بود در حالت ایده‌آل، وقتی در حالت \lr{Cutoff} (\(V_{gs}<V_t\)) هستیم،\\
+جریان صفر باشد. ولی در واقعیت جریان صفر نداریم \(\leftarrow\) جریان نشتی.\\
+جریانی که در ناحیه‌ی \lr{Subthreshold} داریم، ناشی از این است که \lr{Carrier}ها\\
+(به‌خصوص الکترون) به طور طبیعی ساکن نیستند. (در نیمه‌هادی داخل شبکه\\
+محدود شده است ولی چون \(n^+\)، یعنی خیلی \lr{dope} شده، بعضی از این الکترون‌ها\\
+می‌توانند آزاد باشند و به صورت تصادفی \lr{Barrier} را رد کرده و جریان\\
+اندکی را ایجاد کنند \(\leftarrow\) بخشی از جریان نشتی به خاطر عدم سکون در طبیعت\\
+جابه‌جایی الکترون انتشار حرارتی را به وجود می‌آورد.
+
+که ترانزیستور هیچ‌وقت نمی‌تواند کامل خاموش باشد و به‌علاوه هیچ‌گاه نمی‌توانیم\\
+ترانزیستور را دفعتاً و ناگهانی \lr{ON} یا \lr{OFF} کنیم.\\
+\(\ast\) این نشتی برای جریان \(I_{ds}\) است.
+
+\end{document}

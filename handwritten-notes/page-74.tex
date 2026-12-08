@@ -1,0 +1,40 @@
+% !TeX program = xelatex
+% Physical page 74 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{Static power}
+
+\(\leftarrow\) \lr{power gating}
+
+\(\ast\) چالش‌های روش:
+
+\(\checkmark\) با وجودی که ترانزیستور \lr{pMOS} گذاشتیم، در دنیای واقعی \lr{drop} کاملاً صفر نیست و مقدار کمی \lr{Voltage drop} داریم \(\longleftarrow\) \(V_{\mathrm{DDV}}\ne V_{\mathrm{DD}}\).
+
+ترانزیستورها مقاومت \(R_{\mathrm{ON}}\) دارند \(\longleftarrow\) هرچه جریان بیشتر بکشیم، افت ولتاژ بیشتر می‌شود \(\longleftarrow\) \lr{Voltage drop} روی \(V_{\mathrm{DD}}\) داریم که روی پرفورمنس تأثیر دارد. کاهش \(V_{\mathrm{DD}}\) باعث افزایش \lr{delay} و کاهش فرکانس کاری.
+
+راه‌حل: استفاده از ترانزیستورهای عریض‌تر (ولی باز هم هزینه‌ی \lr{area}).
+
+\(\checkmark\) با چه \lr{rate}ای می‌خواهیم مدار را خاموش یا روشن کنیم؟ هر بار \(\text{\lr{OFF}}\leftarrow\text{\lr{ON}}\) یا برعکس، یعنی یک \lr{Transition} \(\longleftarrow\) یک \lr{dynamic P}.
+
+اگر برای حل مشکل قبل ترانزیستور عریض‌تر بگذاریم، با هر \lr{ON} و \lr{OFF} خازن‌ها را شارژ و دشارژ می‌کنیم \(\longleftarrow\) \lr{Switching power}.
+
+\(\checkmark\) سر راه خروجی‌ها یک \lr{delay} اضافه کردیم.
+
+\(\checkmark\) وقتی \lr{block}مان را \lr{OFF} کردیم، ورودی‌ها از کجا میان؟ بقیه مدار که \lr{off} نیستند. پس می‌توان در ورودی ولتاژ داشت که می‌تواند به ترانزیستور آسیب بزند.
+
+\(\ast\) اگر مداری که قراره خاموش بشه به اندازه کافی بزرگ باشد که نسبت \lr{overhead area} به نسبت \lr{area} کل پایین باشد، می‌ارزد.
+
+اگر مدار در مسیر بحرانی نباشد، \lr{delay} اضافه شده مهم نیست.
+
+اگر \lr{rate} خاموشی / روشن کم باشد، \(P_{\mathrm{dyn}}\) اندک است.
+
+\end{document}

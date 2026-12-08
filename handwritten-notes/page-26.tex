@@ -1,0 +1,43 @@
+% !TeX program = xelatex
+% Physical page 26 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی هفتم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۷\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
+
+\textbf{۴) \lr{Leakage}}
+
+\textbf{\(\bullet\) \lr{gate Leakage}}
+
+یک خازن با اینکه جریان \lr{DC} از خودش عبور نمی‌دهد، ولی جریان \lr{AC} عبور\\
+می‌دهد که همین عامل می‌تواند منشأ نشتی باشد. دو نوع تفسیر داریم:
+
+\(\checkmark\) ما گیت را به صورت خازن تفسیر کردیم. در گذار \(V_g\) از یک ولتاژ به یک ولتاژ\\
+دیگر، یک جریان ایجاد می‌کند.
+
+\(\checkmark\) لایه‌ی \(\mathrm{SiO}_2\) که در تکنولوژی امروزه خیلی نازک شده (در حد دو، سه لایه اتم)،\\
+امکان پرش یک الکترون آزاد از یک طرف به طرف دیگر لایه‌ی عایق فراهم\\
+شده است \(\leftarrow\) \lr{Tunneling}: یعنی یک الکترون توانسته تونل\\
+بزند و عبور کند از لایه‌ی \lr{Ultra thin} گیت.\\
+(استفاده از متریال متفاوت برای لایه‌ی عایق که عایق خوبی باشند و مقدار\\
+این نشتی را با انتخاب ماده‌ی بهتر می‌توان کمتر (ولی نه صفر) کرد.)
+
+\bigskip
+\textbf{نکته)}\\
+\lr{DIBL}: اختلاف جریان به ازای \(V_{gs}\) ثابت و \(V_{ds}\) متفاوت.\\
+\lr{GIDL}: تغییر جریان به ازای \(V_{gs}\) متغیر و \(V_{ds}\) ثابت.
+
+\medskip
+در \lr{DIBL} می‌گوییم افزایش \(V_{ds}\) باعث افزایش جریان نشتی می‌شود.\\
+در \lr{GIDL} می‌گوییم با کاهش \(V_{gs}\)، از یک جایی به بعد، \(I_{ds}\) به جای\\
+اینکه کم شود، افزایش می‌یابد.
+
+\end{document}

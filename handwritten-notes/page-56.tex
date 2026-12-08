@@ -1,0 +1,57 @@
+% !TeX program = xelatex
+% Physical page 56 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\mbox{}\hfill جلسه‌ی پانزدهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۵\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+\(\leftarrow\) \lr{FO4 Inverter}
+
+\lr{Fanout-of-4 Inverter:} اگر یک اینورتر واحد را به ۴ تا اینورتر واحد موازی‌شده با هم وصل کنیم (یعنی ۴ تا اینورتر را هم‌زمان درایو کند)، تأخیرش چیست؟
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.85cm,line cap=round,line join=round]
+\tikzset{inv/.pic={
+  \draw (0,-.26)--(0,.26)--(.48,0)--cycle;
+  \draw (.55,0) circle (.07);
+}}
+\pic at (0,0) {inv};
+\draw (-.55,0)--(0,0) (.62,0)--(1.42,0) (1.42,-1.23)--(1.42,1.23);
+\foreach \height in {-1.23,-.41,.41,1.23}{
+  \draw (1.42,\height)--(2.15,\height) (2.77,\height)--(3.12,\height);
+  \pic at (2.15,\height) {inv};
+}
+\draw (-.1,.64)--(-.1,.76)--(.72,.76)--(.72,.64);
+\node at (.31,.94) {$d$};
+\node[right] at (3.4,0) {$\mathrm{delay}=gh+p=(1)(4)+1=5$};
+\end{tikzpicture}
+\end{center}
+
+کاربرد: به عنوان یک مبنا برای مقایسه‌ی \lr{Process}ها.
+
+\(\leftarrow\) \lr{Multi Stage Logic Networks}
+
+محاسبه‌ی تأخیر چند \lr{Stage} با \lr{Logical effort}
+
+\lr{path logical effort:} \(g\)ها برای کل مسیر
+\[
+  G=\prod g_i
+\]
+\lr{path electrical effort:} \lr{Load} آخری به اولین \lr{Load}
+\[
+  H=\frac{C_{\mathrm{out\,path}}}{C_{\mathrm{in\,path}}}
+\]
+\lr{path effort:}
+\[
+  F=\prod f_i=\prod g_i h_i
+\]
+
+توجه) آیا \(H=C_{\mathrm{out\,path}}/C_{\mathrm{in\,path}}\) همواره درست است؟ خیر. در صورتی درست است که \lr{Branch} نداشته باشیم. اگر \lr{branch} داشتیم، رابطه درست نیست.
+
+\end{document}

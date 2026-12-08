@@ -1,0 +1,62 @@
+% !TeX program = xelatex
+% Physical page 39 of the scan. Build from the project root using build.ps1.
+\documentclass[12pt,a4paper]{article}
+\input{tex/preamble}
+
+\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
+
+\begin{document}
+\pagestyle{empty}
+
+\noindent\begin{minipage}{7.2cm}\setLTR
+\lr{\underline{HW1}}\hfill \lr{= MPW}\\[-1pt]
+{\small\lr{2.2, 2.3, 2.6, 2.7, 2.8, 2.9, 2.10 (2 Aban)}\rl{\uncertainmark{۱}}}
+\end{minipage}\hfill جلسه‌ی دهم \lr{Subject:}\\
+\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۶\endL} \lr{Date:}\par
+\hrule
+\medskip
+
+برای \lr{power}، بدترین حالت یعنی \lr{nMOS} و \lr{pMOS} و \(V_{DD}\) و \(T\)
+\lr{Fast}:\\
+می‌گذاریم.
+
+برای \lr{Subthreshold Leakage} (یعنی توان استاتیکی): بدترین حالت یعنی\\
+\lr{nMOS}، \lr{pMOS}، \(V_{DD}\): \lr{Fast} و \lr{Slow Temp} در نظر می‌گیریم.
+
+\medskip
+\textbf{\(\curvearrowleft\) \lr{Geometry Dependence}}
+
+یعنی وابستگی هندسی (ابعادی).\\
+به عنوان طراح یک طول و عرض \(W_{\mathrm{drawn}}\) و \(L_{\mathrm{drawn}}\) ایده‌آل داریم،\\
+ولی در عمل مقداری خطا داریم در طول و عرض \lr{Fab}: \(x_L\) و \(x_\omega\).\\
+از طرفی \lr{Lateral diffusion} هم داریم که در عمل از طول و عرض\\
+کم می‌کند به اندازه‌ی \(L_D\) و \(\omega_D\)\uncertainmark{۲}.\\
+پس در مجموع، عملاً طول و عرض می‌شود:
+\[
+  \begin{aligned}
+    L_{\mathrm{eff}}&=L_{\mathrm{drawn}}+x_L-2L_D,
+      & &\text{\rl{(\(x_L\) مثبت و منفی است.)}}\\
+    \omega_{\mathrm{eff}}&=W_{\mathrm{drawn}}+x_\omega-2\omega_D,
+      & &\text{\rl{(\(x_\omega\) مثبت و منفی است.)}}
+  \end{aligned}
+\]
+در عمل جریانی که می‌کشیم، از مقدار مورد انتظار متفاوت است.\\
+\(\ast\) توجه) طبق رابطه‌ی شاکلی \(I\propto\omega\) و \(I\propto1/L\).\\
+پس کاهش \(\omega\) می‌تواند باعث کاهش جریان شود. چرا\\
+\lr{Lateral diffusion} باعث افزایش جریان می‌شود؟ چون تأثیر کاهش \(\omega\)\\
+کمتر از چند برابر شدن نسبت \(\omega\) در \lr{stackup} است.
+
+\medskip
+\textbf{تأثیرات دیگر \lr{Geometry}:} (تأثیرات درجه ۲)\\
+\(\checkmark\) تغییرات \(V_t\) ناشی از تغییرات \(L\) \(\Leftarrow\) تغییر جریان و سرعت\\
+\(\checkmark\) کاهش مدولاسیون طول کانال ناشی از افزایش \(L\) \(\Leftarrow\) کاهش \(I_{\mathrm{sat}}\)\\
+\(\Leftarrow\) در مجموع باید در تمام طراحی، سعی کنیم \(L\) و \(\omega\) یکسانی برای همه\\
+داشته باشیم تا جریان یکنواخت باشد.
+
+\smallskip\hrule\smallskip
+{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۳۹.}
+در [۱]، عدد کنار \lr{Aban} با خوانش احتمالی ۲ آمده است.
+در [۲]، نویسه‌ی گردِ زیرنویسِ طول و عرض با خوانش احتمالی \(D\) آمده است.
+شکل‌های \(W\) و \(\omega\) طبق جای آن‌ها در رابطه حفظ شده‌اند.\par}
+
+\end{document}
