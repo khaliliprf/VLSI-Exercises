@@ -1,0 +1,824 @@
+% !TeX root = ../lecture-notes.tex
+\chapter{ساختار و اندازه‌گذاری گیت‌های ترکیبی}
+\label{chap:lecture-combinational}
+
+\section{گیت‌های ترکیبی و مقایسه‌ی پیاده‌سازی‌ها}
+\label{sec:lecture-compound-gates}
+\LecturePages{صفحات فیزیکی ۹۳ تا ۹۴ دست‌نویس}
+
+% Physical scan page 93.
+\label{scan:lecture-93}
+
+\par\nopagebreak[3]
+از چپ به راست، معکوس‌کننده‌ی مرجع، \lr{AOI21}، \lr{AOI22} و گیت \lr{AOI} پیچیده مشخص‌اند (شکل \ref{fig:weste-9-4-class-93}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=140mm]{handwritten-notes/compiled/figures/weste-9-4.png}}{ساختار گیت‌های ترکیبی، عرض‌ها و تلاش منطقی ورودی‌ها. شکل \secnum{۹.۴} کتاب \cite[صفحه‌ی چاپی ۳۳۰]{weste}.}{fig:weste-9-4-class-93}
+
+\lr{Compound gates}
+
+گزینه‌ی ۳. گیت‌های مرکب: براساس نیاز، یک چیدمانی از گیت‌ها را از پیش تعریف می‌کنیم و به عنوان یک المان آماده استفاده می‌کنیم.
+
+\lr{AND-OR-Inverted 2:1 : AOI21}
+
+\(\overline{AB+C}\)؛ دوتا را باهم \lr{AND} می‌کند و با یکی \lr{OR} می‌کند. در نهایت اینورت.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (a) at (.54,.42) {andgate};
+\pic (o) at (1.42,.25) {orgate};
+\draw (a-a)--(.15,.55) node[left] {$A$} (a-b)--(.15,.29) node[left] {$B$};
+\draw (a-y)-|(1.33,.38)--(o-a) (o-b)--(.15,.12) node[left] {$C$};
+\draw (1.42+.78,.25) circle (.07) (1.42+.85,.25)--(2.48,.25) node[right] {$Y$};
+\end{scope}
+\pic (pa) at (5,1.3) {mos};
+\pic at (5,1.3) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt,font=\scriptsize] at (pa-s) {$4$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (pb) at (6.25,1.3) {mos};
+\pic at (6.25,1.3) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$4$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.11,0) node[left,inner sep=1pt,font=\scriptsize] {$B$};
+\pic (pc) at (5.65,0.43) {mos};
+\pic at (5.65,0.43) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$4$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+
+\pic (na) at (5,-0.51) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (5,-1.34) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (nc) at (6.25,-0.92) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$1$};
+\draw (nc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b) (pc-t)--(5.65,.91);
+\draw (pc-b)--(5.65,-.12) (na-t)--(6.6,-.12) node[right] {$Y$} (nc-t)--(6.25,-.12);
+\draw (na-b)--(nb-t) (nb-b)--(6.25,-1.73)--(nc-b);
+\node[anchor=west] at (7.8,0) {$\begin{aligned}
+ g_A&=\frac{6}{3}\\g_B&=\frac{6}{3}\\g_C&=\frac{5}{3}\\p&=\frac{7}{3}
+\end{aligned}$};
+
+\end{tikzpicture}
+}{شبکه‌های بالاکش و پایین‌کش و تلاش ورودی‌ها در مثال اول \cite[صفحه‌ی فیزیکی ۹۳]{class-notes}.}{fig:class-compound-gates-93-1}
+\end{center}
+
+تأخیری که \(C\) می‌بیند کمتر از \(A\) و \(B\) است، چون خازن کوچک‌تری می‌بیند.
+
+\lr{AND-OR-Inverted 2:2 : AOI22}\qquad \(\overline{AB+CD}\)
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (a) at (.5,.61) {andgate};\pic (c) at (.5,.03) {andgate};\pic (o) at (1.38,.32) {orgate};
+\draw (a-a)--(.13,.74) node[left] {$A$} (a-b)--(.13,.48) node[left] {$B$};
+\draw (c-a)--(.13,.16) node[left] {$C$} (c-b)--(.13,-.10) node[left] {$D$};
+\draw (a-y)-|(1.21,.45)--(o-a) (c-y)-|(1.21,.19)--(o-b);
+\draw (2.16,.32) circle (.07) (2.23,.32)--(2.5,.32) node[right] {$Y$};
+\end{scope}
+\pic (pa) at (5,1.25) {mos};
+\pic at (5,1.25) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$4$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (pb) at (6.6,1.25) {mos};
+\pic at (6.6,1.25) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$4$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (pc) at (5,0.44) {mos};
+\pic at (5,0.44) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$4$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (pd) at (6.6,0.44) {mos};
+\pic at (6.6,0.44) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pd-s) {$4$};
+\draw ([xshift=-1.42mm]pd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+
+\pic (na) at (5,-0.44) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (5,-1.25) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (nc) at (6.6,-0.44) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$2$};
+\draw (nc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (nd) at (6.6,-1.25) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nd-s) {$2$};
+\draw (nd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b)--(pd-t) (pa-b)--(pc-t) (pc-b)--(pd-b)--(nd-t |- na-t) (pc-b)--(na-t) (pd-b)--(7.23,.05) node[right] {$Y$};
+\draw (na-b)--(nb-t) (nc-b)--(nd-t) (nb-b)--(nd-b);
+\node[anchor=west] at (7.89,0) {$\begin{aligned}
+ g_A&=\frac{6}{3}\\g_B&=\frac{6}{3}\\g_C&=\frac{6}{3}\\g_D&=\frac{6}{3}\\p&=\frac{12}{3}
+\end{aligned}$};
+
+\end{tikzpicture}
+}{شبکه‌های بالاکش و پایین‌کش در مثال دوم \cite[صفحه‌ی فیزیکی ۹۳]{class-notes}.}{fig:class-compound-gates-93-2}
+\end{center}
+
+\lr{AOI Complex}\qquad \(Y=\overline{A(B+C)+DE}\)
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\begin{scope}[y=1.08cm,every node/.style={font=\scriptsize}]
+\pic (bc) at (.47,-.55) {orgate};
+\pic (de) at (1.4,.51) {andgate};\pic (a) at (1.4,-.17) {andgate};\pic (o) at (2.27,.17) {orgate};
+\draw (de-a)--(.10,.64) node[left] {$D$} (de-b)--(.10,.38) node[left] {$E$};
+\draw (a-a)--(.10,-.04) node[left] {$A$};
+\draw (bc-a)--(.10,-.42) node[left] {$B$} (bc-b)--(.10,-.68) node[left] {$C$};
+\draw (bc-y)-|(1.3,-.3)--(a-b) (de-y)-|(2.12,.30)--(o-a)
+  (a-y)-|(2.12,.04)--(o-b);
+\draw (3.05,.17) circle (.07) (3.12,.17)--(3.43,.17) node[right] {$Y$};
+\end{scope}
+\pic (pb) at (5.15,1.62) {mos};
+\pic at (5.15,1.62) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$6$};
+\draw ([xshift=-1.42mm]pb-g)--++(-.22,0) node[left,inner sep=1pt] {$B$};
+\pic (pc) at (5.15,0.82) {mos};
+\pic at (5.15,0.82) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pc-s) {$6$};
+\draw ([xshift=-1.42mm]pc-g)--++(-.22,0) node[left,inner sep=1pt] {$C$};
+\pic (pa) at (6.72,0.82) {mos};
+\pic at (6.72,0.82) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$3$};
+\draw ([xshift=-1.42mm]pa-g)--++(-.12,0) node[left,inner sep=1pt] {$A$};
+\pic (pd) at (5.15,0.02) {mos};
+\pic at (5.15,0.02) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pd-s) {$6$};
+\draw ([xshift=-1.42mm]pd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+\pic (pe) at (6.72,0.02) {mos};
+\pic at (6.72,0.02) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pe-s) {$6$};
+\draw ([xshift=-1.42mm]pe-g)--++(-.22,0) node[left,inner sep=1pt] {$E$};
+
+\pic (ne) at (5.15,-0.88) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (ne-s) {$2$};
+\draw (ne-g)--++(-.22,0) node[left,inner sep=1pt] {$E$};
+\pic (nd) at (5.15,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nd-s) {$2$};
+\draw (nd-g)--++(-.22,0) node[left,inner sep=1pt] {$D$};
+\pic (na) at (6.72,-0.88) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\draw (na-g)--++(-.22,0) node[left,inner sep=1pt] {$A$};
+\pic (nb) at (6.2,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+\draw (nb-g)--++(-.12,0) node[left,inner sep=1pt,font=\scriptsize] {$B$};
+\pic (nc) at (7.46,-1.68) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nc-s) {$2$};
+\draw (nc-g)--++(-.12,0) node[left,inner sep=1pt,font=\scriptsize] {$C$};
+
+\draw (pb-t)--(6.72,2.01)--(pa-t) (pb-b)--(pc-t);
+\draw (pc-b)--(pa-b) (pc-b)--(pd-t) (pa-b)--(pe-t);
+\draw (pd-b)--(pe-b)--(7.43,-.37) node[right] {$Y$};
+\draw (pd-b)--(ne-t) (pe-b)--(na-t) (ne-b)--(nd-t);
+\draw (nb-t)--(nc-t) (na-b)--(6.72,-1.29) (nd-b)--(nc-b) (6.2,-2.07)--(6.2,-2.18) node[ground]{};
+\node[anchor=west] at (-2.47,.5) (data) {$\begin{aligned}
+ g_A&=\frac{5}{3}\\g_B&=\frac{8}{3}\\g_C&=\frac{8}{3}\\g_D&=\frac{8}{3}\\g_E&=\frac{8}{3}\\p&=\frac{16}{3}
+\end{aligned}$};
+\draw[->] (4.38,.96) .. controls (3.77,2.1) and (1.43,2.13) .. ([yshift=1.2mm]data.north east);
+
+\end{tikzpicture}
+}{ساختار گیت و ظرفیت ورودی‌ها در مثال پایانی \cite[صفحه‌ی فیزیکی ۹۳]{class-notes}.}{fig:class-compound-gates-93-3}
+\end{center}
+
+\LectureReview{%
+برای مدار \lr{AOI21}، \(g_C=\frac{5}{3}\) و \(g_A=g_B=\frac{6}{3}\) است. در مدل \lr{Logical Effort} کاهش تلاش ورودی با شرایط بارِ قابل مقایسه، سهم تأخیرِ تلاش را کم می‌کند. در مدار آخر، ورودی \(E\) دو عرض \(6\) و \(2\) را می‌بیند، پس \(g_E=\frac{8}{3}\) است. خروجی، متمم تابع رسانایی شبکه‌ی پایین‌کش است
+\cite[\lr{sec. 9.2.1.2, fig. 9.4}]{weste}.
+}
+
+% Physical scan page 94.
+\label{scan:lecture-94}
+مقایسه از منظر \lr{delay}
+
+مثال \lr{Mux} با \lr{NAND} و یا \lr{Compound gate}:
+
+با محاسبه به این نتیجه می‌رسیم که تأخیر \lr{Compound gate} بیشتر است.
+
+پس اگر فقط معیار تأخیر باشد، مدار \lr{NAND} بهتر است.
+\begin{center}
+\LectureDiagram{\includegraphics[width=0.81\linewidth]{handwritten-notes/compiled/figures/slide-comb-7.png}}{دو پیاده‌سازی مالتی‌پلکسر. اسلاید ۷ \cite{comb-slides}.}{fig:source-slide-comb-7}
+\end{center}
+
+مقایسه از منظر \lr{area}
+
+هر ورودی می‌خواهیم ۱۶ ببینیم. در خروجی ۱۶۰.
+\begin{center}
+\LectureDiagram{\includegraphics[width=0.85\linewidth]{handwritten-notes/compiled/figures/slide-comb-8.png}}{اندازه‌ی ترانزیستورهای دو پیاده‌سازی مالتی‌پلکسر. اسلاید ۸ \cite{comb-slides}.}{fig:source-slide-comb-8}
+\end{center}
+{\centering
+\begin{latin}
+\centering
+\(\mathrm{area}=8\times8+4\times25=164\)
+\qquad
+\(\mathrm{area}=4\times10+4\times6+24+12=100\)\quad\rl{؟}
+\end{latin}
+}
+
+گیت \lr{Compound} از نظر \lr{area} خیلی بهتر شد.
+
+یعنی \lr{NAND only} حدود \(11\%\) سریع‌تر هست ولی \(64\%\) \lr{area} بیشتری دارد.
+
+به همین دلیل در عمل از \lr{AOI} استفاده می‌شود.
+
+\LectureSupplement{%
+این مقایسه برای بار \(160\) و سقف ظرفیت ورودی \(16\) در مثال اسلاید است. اندازه‌ها به مدل مقاومت برابر و برآورد مساحت از مجموع عرض ترانزیستورها متکی‌اند
+\cite[\lr{sec. 9.2.1.2}]{weste}\cite[اسلاید ۷ تا ۹]{comb-slides}.
+}
+
+\section{اثر ترتیب ورودی‌ها بر تأخیر}
+\label{sec:lecture-input-order}
+\LecturePages{صفحه‌ی فیزیکی ۹۵ دست‌نویس}
+
+% Physical scan page 95.
+\label{scan:lecture-95}
+
+\par\nopagebreak[3]
+ترتیب تغییر \(A\) و \(B\) تعیین می‌کند گره \(x\) پیش از گذارِ خروجی باردار باشد یا تخلیه شده باشد (شکل \ref{fig:weste-9-6-class-95}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=56mm]{handwritten-notes/compiled/figures/weste-9-6.png}}{گیت نند دوورودی و ظرفیت گره داخلی. شکل \secnum{۹.۶} کتاب \cite[صفحه‌ی چاپی ۳۳۱]{weste}.}{fig:weste-9-6-class-95}
+
+\lr{Input order}
+
+یک \lr{2 Input NAND}:
+
+می‌خواهیم \lr{parasitic delay} روی \(Y\) در مسیر \lr{Falling Edge} را حساب کنیم.
+\begin{center}
+\begin{circuitikz}[x=1.12cm,y=.85cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (pa) at (0,1.12) {mos};
+\pic at (0,1.12) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$2$};
+\pic (pb) at (1.37,1.12) {mos};
+\pic at (1.37,1.12) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$2$};
+\pic (na) at (1.37,0) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (na-s) {$2$};
+\pic (nb) at (1.37,-0.95) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (nb-s) {$2$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b)--(na-t) (na-b)--(nb-t) (nb-b)--(1.37,-1.49) node[ground]{};
+\draw (-1.44,.0) node[left] {$A$}--(na-g)
+  (.63,0) |- ([xshift=-1.47mm]pb-g);
+\draw (-1.44,-.95) node[left] {$B$}--(nb-g)
+  (-.77,-.95) |- ([xshift=-1.47mm]pa-g);
+\fill (.63,0) circle (.028) (-.77,-.95) circle (.028);
+\draw (pb-b)--(4.15,.73) node[above] {$Y$};
+\draw (4,.73) to[C,l=$6C$] (4,-.23) node[ground]{};
+\draw (1.37,-.48)--(2.52,-.48) to[C,l=$2C$] (2.52,-1.47) node[ground]{};
+\node[above right] at (1.59,-.48) {$X$};
+\end{circuitikz}
+\end{center}
+
+الف) سناریو اول: \(B\) از قبل ۱ بوده و \(A\) از صفر به ۱ می‌رود. وقتی \(B\) از قبل ۱ بوده یعنی خازن \(2C\) دشارژ است.
+
+پس با گذار \(A\) از صفر به ۱، در خروجی فقط خازن \(6C\) را داریم.
+\begin{equation}
+  \mathrm{Delay}=2RC=2\tau
+  \label{eq:class-input-order-95-1}
+\end{equation}
+ب) سناریو دوم: \(A\) از قبل ۱ بوده و \(B\) از صفر به ۱ می‌رود. در این حالت ولتاژ \(X=V_{\mathrm{DD}}-V_t\) است \(\longleftarrow\) یک خازن \(2C\) داریم که به اندازه \(V_{\mathrm{DD}}-V_t\) شارژ شده است.
+
+حالا وقتی \(B\) هم ۱ می‌شود، هم خازن \(6C\) و هم خازن \(2C\) باید دشارژ شود.
+
+در این حالت چون بار بیشتری ذخیره شده، فرایند \lr{Falling} (صفر شدن خروجی) کندتر خواهد شد.
+
+برای به دست آوردن مقدار عددی، تقریب می‌زنیم \(V_{\mathrm{DD}}-V_t\approx V_{\mathrm{DD}}\). بعد با یک تقریب \lr{Elmore} می‌توان به دست آورد.
+
+در این مدار ترتیب اینکه کدام اول ۱ می‌باشد، روی تأخیر ۱ به صفر خروجی تأثیر دارد.
+
+ترتیب ورودی‌ها می‌تواند تعیین‌کننده باشد.
+
+\lr{Inner \& outer Inputs}
+
+\lr{Inner input} \(=\) ورودی‌هایی که به خروجی متصل‌اند.
+
+\lr{outer input} \(=\) ورودی‌هایی که به \(V_{\mathrm{DD}}\) یا \lr{GND} متصل‌اند.
+
+به طور کلی اگر ترتیب آمدن دیتا را می‌دانیم، باید آنکه دیرتر اتفاق میفتد به \lr{Inner Input} متصل کنیم.
+
+و آنکه زودتر (مقدم) است به \lr{outer input} وصل کنیم.
+
+\LectureSupplement{%
+در سناریوی اول و تقریب کتاب، سهم \(6C\) خروجی با مقاومت مسیر \(R\) برابر \(6RC=2\tau\) برای \(\tau=3RC\) است. در سناریوی دوم، بار اولیه‌ی گره‌ی داخلی نیز در گذار نزولی نقش دارد
+\cite[\lr{sec. 9.2.1.3}]{weste}.
+}
+
+\section{ورودی‌های نامتقارن و بازگرداندن تقارن}
+\label{sec:lecture-asymmetric}
+\LecturePages{صفحات فیزیکی ۹۶ تا ۹۷ دست‌نویس}
+
+% Physical scan page 96.
+\label{scan:lecture-96}
+
+\par\nopagebreak[3]
+در بخش \lr{(b)}، عرض‌های نامساوی \(A\) و \lr{Reset} روی دو ترانزیستور سری نوشته شده‌اند (شکل \ref{fig:weste-9-7-class-96}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=49mm]{handwritten-notes/compiled/figures/weste-9-7.png}}{ساختار بازنشانی‌پذیر با اولویت ورودی داده. شکل \secnum{۹.۷} کتاب \cite[صفحه‌ی چاپی ۳۳۲]{weste}.}{fig:weste-9-7-class-96}
+
+\lr{Asymmetric Gates}
+
+ممکن است لازم باشد طراحی نامتقارن داشته باشیم. مثلاً:
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.1cm,y=1.43cm,every node/.style={font=\small}]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (a) at (0,0) {andgate};
+\draw (a-a)--(-.4,.13) node[left] {$A$} (a-b)--(-.4,-.13) node[left] {\lr{Reset}};
+\draw (.67,0) circle (.07) (.74,0)--(1.34,0) (1.41,0) circle (.07);
+\draw (1.48,-.22)--(1.48,.22)--(1.97,0)--cycle (1.97,0)--(2.34,0) node[right] {$Y$};
+\end{tikzpicture}
+}{تلاش ورودی و هزینه‌ی اولویت دادن به یک ورودی \cite[صفحه‌ی فیزیکی ۹۶]{class-notes}.}{fig:class-asymmetric-96-1}
+\end{center}
+در حالت معمول ورودی \lr{Reset} خیلی کم استفاده می‌شود. پس می‌توان مسیر \lr{Reset} را کند کرد ولی در عوض \(A\) را سریع‌تر کرد. یعنی \(A\) را نسبت به \lr{Reset} \lr{Favor} کنیم.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);}
+}
+\pic (r) at (0,1.14) {mos};
+\pic at (0,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (r-s) {$2$};
+\pic (a) at (1.25,1.14) {mos};
+\pic at (1.25,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$2$};
+\pic (b) at (1.25,0.04) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$\frac{4}{3}$};
+\pic (c) at (1.25,-0.81) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$4$};
+
+\draw (r-t)--(a-t) (r-b)--(a-b)--(b-t) (b-b)--(c-t) (c-b) node[ground]{};
+\draw (a-b)--(1.82,.75) node[right] {$Y$};
+\draw (-1.45,.04) node[left] {$A$}--(b-g) (.56,.04) |- ([xshift=-1.42mm]a-g);
+\draw (-1.45,-.81) node[left] {$\overline{\mathrm{Reset}}$}--(c-g) (-.83,-.81) |- ([xshift=-1.42mm]r-g);
+\fill (.56,.04) circle (.027) (-.83,-.81) circle (.027);
+\end{tikzpicture}
+}{مسیر حساس و مسیر بازنشانی در مثال کلاس \cite[صفحه‌ی فیزیکی ۹۶]{class-notes}.}{fig:class-asymmetric-96-2}
+\end{center}
+
+پس سایز ترانزیستور متصل به \(A\) را از ۲ به \(\frac{4}{3}=1.3\) (که کمتر از ۲ است) می‌بریم.
+
+کلیت مدار متقارن است \(\longleftarrow\) \(\frac{4}{3+1}=1\). پس نسبت \(2:1\) برقرار ماند، ولی \lr{balance} را بین ورودی‌ها به هم زدیم. در اینجا بحث و تمرکز روی ورودی است.
+\begin{equation}
+  \left.\begin{aligned}
+   g_A&=\frac{\frac{4}{3}+2}{3}=\frac{10}{9}=1.1\\
+   g_{\mathrm{reset}}&=\frac{4+2}{3}=2
+ \end{aligned}\right\}
+ \quad
+ \begin{aligned}
+   g_{\mathrm{total}}&=g_A+g_{\mathrm{reset}}=\frac{28}{9}\\
+   g_{\mathrm{Average}}&=\mathrm{avg}(g_A,g_{\mathrm{res}})=\frac{14}{9}
+ \end{aligned}
+  \label{eq:class-asymmetric-96-1}
+\end{equation}
+پس در این طراحی می‌توان \lr{Logical effort} را برای مسیر بحرانی \(A\)، از حالت نرمال \(g=\frac{4}{3}=1.3\) به سمت ۱ میل دهیم.
+
+در حالت کلی \lr{Logical effort} از \(\frac{4}{3}\) شده \(\frac{14}{9}\) که بدتر شده است.
+
+در مثال کلاس برای حل این مشکل \,\lr{pMOS} را کوچک‌تر می‌کنیم.
+
+\LectureSupplement{%
+برای زنجیره‌ی دو \lr{nMOS} با عرض‌های \(\frac{4}{3}\) و \(4\)، مقاومت نرمال‌شده‌ی مسیر \(\frac{3}{4}+\frac{1}{4}=1\) است. اولویت دادن به \(A\) تلاش آن را کم می‌کند و هزینه‌ی آن با \(g_{\mathrm{reset}}\) و تأخیر مسیر \lr{Reset} مشخص می‌شود
+\cite[\lr{sec. 9.2.1.4}]{weste}.
+}
+
+% Physical scan page 97.
+\label{scan:lecture-97}
+
+\par\nopagebreak[3]
+در شکل \ref{fig:weste-9-8-class-97}، جابه‌جایی \(A\) و \(B\) دو مسیر متناظر را جابه‌جا می‌کند.
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=48mm]{handwritten-notes/compiled/figures/weste-9-8.png}}{نند متقارن با دو مسیر موازی. شکل \secnum{۹.۸} کتاب \cite[صفحه‌ی چاپی ۳۳۲]{weste}.}{fig:weste-9-8-class-97}
+
+\lr{Asymmetric gates (Cont’d)}
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);}
+}
+\pic (r) at (0,1.14) {mos};
+\pic at (0,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (r-s) {$1$};
+\pic (a) at (1.25,1.14) {mos};
+\pic at (1.25,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$2$};
+\pic (b) at (1.25,0.04) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$\frac{4}{3}$};
+\pic (c) at (1.25,-0.81) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$4$};
+
+\draw (r-t)--(a-t) (r-b)--(a-b)--(b-t) (b-b)--(c-t) (c-b) node[ground]{};
+\draw (a-b)--(1.82,.75) node[right] {$Y$};
+\draw (-1.45,.04) node[left] {$A$}--(b-g) (.56,.04) |- ([xshift=-1.42mm]a-g);
+\draw (-1.45,-.81) node[left] {$\overline{\mathrm{reset}}$}--(c-g) (-.83,-.81) |- ([xshift=-1.42mm]r-g);
+\fill (.56,.04) circle (.027) (-.83,-.81) circle (.027);
+\end{tikzpicture}
+}{ساختار گیت در بحث عدم تقارن \cite[صفحه‌ی فیزیکی ۹۷]{class-notes}.}{fig:class-asymmetric-97-1}
+\end{center}
+سایز \lr{pMOS} مسیر \lr{Reset} را ۱ می‌کنیم که باعث کند شدن مسیر \lr{pullup} در \lr{Reset} \(=1\) می‌شود.
+
+ولی کل مدار، \lr{logical effort} و \lr{parasitic delay} بهتر شده. در عوض پاسخ به \lr{reset} کندتر شده است.
+
+پس مسیری که ترجیح می‌دهیم سریع‌تر باشد (\(A\)) را کمتر از ۲ می‌کنیم \(\longleftarrow\) \(\frac{4}{3}\) (خازن بار کاهش پیدا کرده).
+
+ولی چون می‌خواهیم \lr{logical effort} کلی را نهایتاً یکسان و ثابت نگه داریم، مسیر \lr{Reset} را ۴ می‌کنیم.
+\begin{equation}
+  g_A=\frac{2+\frac{4}{3}}{3}=\frac{10}{9}
+  \label{eq:class-asymmetric-97-1}
+\end{equation}
+\lr{Asymmetric} بودن در اینجا روی ورودی است.
+
+با ۱ کردن \lr{pMOS}، سرعت \lr{pullup} هنگام \lr{Reset} کمتر می‌شود، ولی \lr{logical eff} کلی را کم کردیم + کاهش پارازیتیک \lr{delay}.
+
+\lr{Symmetric Gates}
+
+اگر سیگنال‌های ورودی هیچ ترجیحی به هم نداشته باشند ولی کماکان بخواهیم مدار غیرمتقارن باشد، به مدار مقابل می‌رسیم.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=.76cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (pa) at (0,1.16) {mos};
+\pic at (0,1.16) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pa-s) {$2$};
+\pic (pb) at (1.76,1.16) {mos};
+\pic at (1.76,1.16) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (pb-s) {$2$};
+
+\pic (a) at (0,0.08) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$1$};
+\pic (b) at (0,-0.8) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$1$};
+\pic (c) at (1.76,0.08) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$1$};
+\pic (d) at (1.76,-0.8) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (d-s) {$1$};
+
+\draw (pa-t)--(pb-t) (pa-b)--(pb-b)--(2.08,.77) node[right] {$Y$} (pa-b)--(a-t) (pb-b)--(c-t);
+\draw (a-b)--(b-t) (c-b)--(d-t) (b-b)--(d-b);
+\draw (.88,-1.19)--(.88,-1.33) node[ground]{};
+\draw (-1.06,.08) node[left] {$A$}--(a-g) (-.65,.08) |- ([xshift=-1.43mm]pa-g);
+\draw (-1.06,-.8) node[left] {$B$}--(b-g);
+\draw (-.51,.08)--(-.51,-.26)--(-.1,-.26)
+  arc[start angle=180,end angle=0,radius=.1]--(.47,-.26)--(1.17,-.8)--(d-g);
+\draw (-.65,-.8)--(-.65,-.48)--(-.1,-.48)
+  arc[start angle=180,end angle=0,radius=.1]--(.47,-.48)--(1.04,.08)--(c-g)
+  (1.04,.08) |- ([xshift=-1.43mm]pb-g);
+\fill (-.51,.08) circle (.025) (-.65,-.8) circle (.025) (1.04,.08) circle (.025);
+\end{tikzpicture}
+}{مسیرهای موازی در پیاده‌سازی متقارن \cite[صفحه‌ی فیزیکی ۹۷]{class-notes}.}{fig:class-asymmetric-97-2}
+\end{center}
+موارد مورد استفاده: مدار آربیتر (در مدار واقعی از درس‌های مختلف درخواست \lr{Interrupt} داریم که همه به یک اندازه اولویت دارند ولی در عین حال بار کلی کاهش پیدا می‌کند).
+
+\LectureSupplement{%
+در نمونه‌ی \lr{Arbiter}، تعویض اولویتِ ورودی‌ها نباید تأخیر را تغییر دهد. پیاده‌سازی متقارن با مسیرهای موازی، برابریِ رفتار دو ورودی را برقرار می‌کند. اثر آن بر بار کل را باید با جمع ظرفیت‌های مدار مشخص سنجید
+\cite[\lr{sec. 9.2.1.4, fig. 9.8}]{weste}.
+}
+
+\section{اولویت گذار صعودی یا نزولی در اندازه‌گذاری}
+\label{sec:lecture-skewed}
+\LecturePages{صفحات فیزیکی ۹۸ تا ۹۹ دست‌نویس}
+
+% Physical scan page 98.
+\label{scan:lecture-98}
+\lr{Skewed gates}
+
+در این بحث، گذارهای بالارونده و پایین‌رونده‌ی خروجی را مقایسه می‌کنیم. تقدم و تأخر ورودی‌ها، گیت نامتقارن، و گیت \lr{Skewed} سه مسئله‌ی جداگانه‌اند.
+
+در بعضی کاربردها گذار صفر به یک باید سریع‌تر از گذار یک به صفر باشد. از گیت \lr{Skewed} استفاده می‌کنیم تا یک گذار سریع‌تر شود. در مقابل، گذار دیگر کندتر می‌شود.
+
+مثلاً اگر در یک مداری خروجی \lr{Rising} ترجیح بیشتری دارد، پس باید مسیر \lr{pMOS} را تقویت کنیم (نسبت به \lr{nMOS}).
+
+پس خازن پایین‌بر را کوچک می‌کنیم. بالابر را با همان سرعت قبلی حفظ کردیم ولی سرعت پایین‌بر را کم کردیم.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=.95cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (p) at (0,0.6) {mos};
+\pic at (0,0.6) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (p-s) {$2$};
+\pic (n) at (0,-0.6) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (n-s) {$\frac{1}{2}$};
+
+\draw (p-b)--(n-t) (0,0)--(.69,0) node[right] {$Y$};
+\draw (-1.38,0) node[left] {$A$}--(-.85,0)|-([xshift=-1.42mm]p-g)
+  (-.85,0)|-(n-g);
+\draw (p-t)--(0,1.14) (-.21,1.14)--(.21,1.14) (n-b)--(0,-1.13) node[ground]{};
+\end{tikzpicture}
+}{اندازه‌گذاری گیت با اولویت یکی از جهت‌های گذار \cite[صفحه‌ی فیزیکی ۹۸]{class-notes}.}{fig:class-skewed-98-1}
+\end{center}
+
+برای محاسبه‌ی \lr{logical effort}، مبنای مقایسه می‌شود \lr{unskewed Inverter} با همان جریان (برای \lr{Rise} بالابرها باهم و برای \lr{Fall} پایین‌برها باهم مقایسه می‌شوند).
+
+در \lr{Skewed}، \(g_u\) (بالابر) با \(g_d\) (پایین‌بر) فرق می‌کند.
+
+در گیت‌های \lr{Skewed}، سایز ترانزیستورهایی که \lr{Critical} نیست کاهش پیدا می‌کند.
+\begin{equation}
+  \left.\begin{array}{l}
+  \text{\rl{\lr{HI Skew}: بهبود \lr{Rising} \(\longleftarrow\) کوچک کردن \lr{nMOS}}}\\
+  \text{\rl{\lr{Low Skew}: بهبود \lr{Falling} \(\longleftarrow\) کوچک کردن \lr{pMOS}}}
+ \end{array}\right\}
+  \label{eq:class-skewed-98-1}
+\end{equation}
+\lr{Logical effort} برای لبه‌ای که ترجیح داده شده، پایین می‌آید ولی برای لبه‌ی دیگر زیاد می‌شود.
+
+\(g\) کلی می‌شود \(\mathrm{Avg}(g_u,g_d)\).
+
+نکته مهم اسلاید ۱۷: برای \lr{2 input NOR} که \lr{Low skew} است، از \lr{unskew NOR} بهتر عمل می‌کند. پس بهتر است کلاً از \lr{Low skew} استفاده کنیم که \lr{area} کمتری هم دارد.
+
+\LectureReview{%
+مناسب بودن \lr{LO-skew} به اهمیت نسبیِ گذارهای خروجی و محدودیت بار و زمان بستگی دارد. \(g_u\) و \(g_d\) هرکدام نسبت به اینورتر مرجعِ هم‌قدرت برای همان جهت گذار محاسبه می‌شوند
+\cite[\lr{sec. 9.2.1.5}]{weste}.
+}
+
+% Physical scan page 99.
+\label{scan:lecture-99}
+\lr{Asymmetric skew}
+
+ترکیب \lr{Asymmetric} برای ورودی‌ها (ترجیح یک ورودی بر دیگری).
+
+\(+\) \lr{skewed} برای گذار (ترجیح یک گذار خروجی بر دیگری).
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=1.44cm,every node/.style={font=\small}]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);},
+  andgate/.pic={
+    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
+    \coordinate (-a) at (0,.13);
+    \coordinate (-b) at (0,-.13);
+    \coordinate (-y) at (.6,0);
+  },
+  orgate/.pic={
+    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
+      .. controls (.57,.15) and (.30,.24)..(0,.25)
+      .. controls (.15,.08) and (.15,-.08)..cycle;
+    \coordinate (-a) at (.08,.13);
+    \coordinate (-b) at (.08,-.13);
+    \coordinate (-y) at (.71,0);
+  }
+}
+\pic (a) at (0,0) {andgate};
+\draw (a-a)--(-.4,.13) node[left] {$A$} (a-b)--(-.4,-.13) node[left] {$\overline{\mathrm{Reset}}$};
+\draw (.67,0) circle (.07) (.74,0)--(1.34,0) (1.41,0) circle (.07);
+\draw (1.48,-.22)--(1.48,.22)--(1.97,0)--cycle (1.97,0)--(2.34,0) node[right] {$Y$};
+\end{tikzpicture}
+}{تغییر تأخیر با نسبت اندازه‌ی ترانزیستورها \cite[صفحه‌ی فیزیکی ۹۹]{class-notes}.}{fig:class-skewed-99-1}
+\qquad
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.05cm,y=.83cm]
+\tikzset{
+  mos/.pic={
+    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
+    \draw (-.27,-.23)--(-.27,.23);
+    \coordinate (-t) at (0,.39);
+    \coordinate (-b) at (0,-.39);
+    \coordinate (-g) at (-.27,0);
+    \coordinate (-s) at (.13,0);
+  },
+  invbubble/.pic={\draw (-.34,0) circle (.07);}
+}
+\pic (r) at (0,1.14) {mos};
+\pic at (0,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (r-s) {$1$};
+\pic (a) at (1.25,1.14) {mos};
+\pic at (1.25,1.14) {invbubble};
+\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$2$};
+\pic (b) at (1.25,0.04) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$\frac{4}{3}$};
+\pic (c) at (1.25,-0.81) {mos};
+\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$4$};
+
+\draw (r-t)--(a-t) (r-b)--(a-b)--(b-t) (b-b)--(c-t) (c-b) node[ground]{};
+\draw (a-b)--(1.82,.75) node[right] {$Y$};
+\draw (-1.45,.04) node[left] {$A$}--(b-g) (.56,.04) |- ([xshift=-1.42mm]a-g);
+\draw (-1.45,-.81) node[left] {$\mathrm{Re}$}--(c-g) (-.83,-.81) |- ([xshift=-1.42mm]r-g);
+\fill (.56,.04) circle (.027) (-.83,-.81) circle (.027);
+\end{tikzpicture}
+}{اندازه‌گذاری گیت نامتقارن برای گذار منتخب \cite[صفحه‌ی فیزیکی ۹۹]{class-notes}.}{fig:class-skewed-99-2}
+\end{center}
+در این مدار علاوه بر ترجیح ورودی \(A\) به \lr{Reset}، به لبه‌ها هم ترجیح داده.
+
+لبه‌ی پایین‌بر همان ۱ را می‌دهد ولی لبه‌ی بالابر در ازای \lr{Reset} کند شده است. (\(A\) کماکان همان سرعت قبلی را دارد ولی \lr{Reset} کندتره.)
+
+\lr{P/N Ratios}
+
+تا الان نسبت ترانزیستور \lr{P/N} را بر اساس \(\mu\) تنظیم می‌کردیم.
+
+
+\LectureQuestion{نسبت ایدئال \lr{P/N} برای کمترین تأخیر چقدر است؟}
+
+
+\lr{min delay} را وقتی می‌گیریم که نسبت \(\sqrt{K}\) باشد (\(K=\frac{\mu_n}{\mu_p}\)).
+
+یعنی \(\sqrt{2}=1.4\) برای \lr{Inverter} خوب جواب می‌دهد و یک مقدار \(g\) را کم می‌کند.
+
+از منظر \lr{Avg delay} خیلی کم بهبود داریم ولی از منظر \lr{area} و \lr{Power} تفاوت قابل ملاحظه‌ای دارد.
+
+(برای \lr{NAND2} و \lr{NOR2} همان نسبت‌های قبلی‌ست.)
+
+چالش کار: ضرب \(\lambda\) در \num{1.4} یک عدد صحیح نمی‌دهد. پس ناچاریم در عمل به عدد ۲ تقریب بزنیم. ولی از لحاظ تئوریک \num{1.4} ایده‌آل است.
+
+برای اثبات: \(K=\frac{\mu_n}{\mu_p}\)، نسبت بهینه را \(x\) در نظر گرفته، با \(x\)، تابع تأخیر را که برحسب \(x\) است حل کرده و کمینه می‌کنیم، به مقدار \(x\) که همان \(\sqrt{K}\) است می‌رسیم.
+
+\LectureSupplement{%
+\(\frac{W_p}{W_n}=\sqrt{K}\) برای کمینه کردن تأخیر متوسط در مدل ساده‌ی اینورتر و با فرض‌های مشخصِ بار و مقاومت به دست می‌آید. نسبت مناسب برای گیت‌های چندورودی و گزینه‌های قابل ساخت، به اندازه‌گذاری و قیود همان گیت وابسته است
+\cite[\lr{sec. 9.2.1.6}]{weste}.
+}

@@ -1,0 +1,231 @@
+% !TeX root = ../lecture-notes.tex
+\chapter{مشخصه‌ی انتقال و حاشیه‌ی نویز}
+\label{chap:lecture-dc}
+
+\section{پاسخ ماندگار معکوس‌کننده}
+\label{sec:lecture-inverter-transfer}
+\LecturePages{صفحات فیزیکی ۴۰ تا ۴۲ دست‌نویس}
+
+% Physical scan page 40.
+\label{scan:lecture-40}
+
+\par\nopagebreak[3]
+در شکل \ref{fig:weste-2-25-class-40}، قطعه‌ی بالاکش به \(V_{DD}\)، قطعه‌ی پایین‌کش به زمین و درین هر دو به خروجی وصل است.
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=48mm]{handwritten-notes/compiled/figures/weste-2-25.png}}{معکوس‌کننده‌ی مکمل و جهت قراردادی جریان در شاخه‌ها. شکل \secnum{۲.۲۵} کتاب \cite[صفحه‌ی چاپی ۸۸]{weste}.}{fig:weste-2-25-class-40}
+
+\noindent\fbox{\rl{\mbox{\beginL ۲.۵\endL} کتاب}}
+
+\textbf{\lr{DC Response}} رفتار خروجی نسبت به ورودی را در حالت ماندگار مشخص می‌کند. ابتدا جهت جریان را در هر شاخه تعیین می‌کنیم.
+
+\LectureQuestion{جهت جریان در هر شاخه چیست؟}
+
+در \lr{nMOS}، \lr{Source} را زمین می‌کنیم. جریان به سمت زمین می‌رود و در مدل کلید، خروجی به زمین وصل می‌شود. در نتیجه وقتی \(V_{\mathrm{in}}=V_{DD}\) است، \(V_{\mathrm{out}}=0\) می‌شود. برای ساخت \lr{Inverter} به یک \lr{pMOS} هم نیاز داریم.
+
+\LectureQuestion{آیا جهت قراردادی جریان در شاخه‌ی \lr{pMOS} از \lr{Source} به \lr{Drain} است؟}
+در \lr{pMOS}، \lr{Source} پایه‌ای است که به \(V_{DD}\) وصل شده است. وقتی
+\lr{pMOS} روشن است، انگار خروجی اتصال کوتاه شده به \(V_{DD}\).
+در این حالت، وقتی \(V_{\mathrm{in}}=0\) است، \(V_{\mathrm{out}}=V_{DD}\) می‌شود.
+
+\textbf{\lr{DC Response}:} یعنی ولتاژ خروجی را به ازای ولتاژ ورودی در حالت ماندگار در نظر بگیریم.
+
+ولی اینکه در حالت گذار از \(1\leftarrow0\) و برعکس چه اتفاقی می‌افتد هم مهم است. مبنا هم
+برای این تحلیل این است که: \qquad \(\mathrm{d}\xrightarrow[\ I\ ]{}\mathrm{s}\)
+
+در تحلیل کلاس، معکوس‌کننده بی‌بار است. در گام اول، از قانون جریان کیرشهف در گره خروجی استفاده می‌کنیم.
+\begin{equation}
+  I_{dsn}=\lvert I_{dsp}\rvert.
+  \label{eq:class-inverter-transfer-40-1}
+\end{equation}
+در گام دوم، ناحیه‌ی کاری هر ترانزیستور را تعیین می‌کنیم.
+
+جریان به ناحیه‌ی کاری هر قطعه وابسته است.
+\LectureQuestion{با تغییر ورودی و خروجی، وضعیت \lr{nMOS} و \lr{pMOS} چگونه تغییر می‌کند؟}
+
+\noindent \textbf{\lr{nMOS operation}:}
+\(\text{\lr{nMOS}}\:
+  \left\{\begin{aligned}
+    V_{gsn}&=V_{\mathrm{in}}\\
+    V_{dsn}&=V_{\mathrm{out}}
+  \end{aligned}\right.\)
+
+\LectureSupplement{%
+عبارت تراز صفر یا یک منطقی در اسکن با توجه به مثال‌های همان صفحه به صفر و یک منطقی خوانده می‌شود. در مدل \lr{CMOS} این دو ترازِ ورودی \(0\) و \(V_{DD}\) هستند. جریان قراردادیِ قطعه‌ی روشن از \lr{Drain} به \lr{Source} برای \lr{nMOS} و از \lr{Source} به \lr{Drain} برای \lr{pMOS} است. در حالت بی‌باری، \(I_{dsn}=-I_{dsp}\) با قرارداد جهت جریان \lr{Drain-to-Source} برقرار است
+\cite[\lr{sec. 2.5.1, fig. 2.25, table 2.2}]{weste}.
+}
+
+% Physical scan page 41.
+\label{scan:lecture-41}
+\textbf{\lr{pMOS operation}}
+
+\noindent\(\begin{aligned}
+ I_{\mathrm{sat}-p}&=\frac{k_p}{2}(\lvert V_{gs}\rvert-\lvert V_{tp}\rvert)^2\\
+ &=\frac{k_p}{2}\,(V_{DD}-V_{\mathrm{in}}-V_t)\quad(V_{tp}=V_{tn})
+\end{aligned}\)
+
+\begin{equation}
+  \begin{array}{ccc}
+\text{\lr{\textbf{Cutoff}}} & \text{\lr{\textbf{Linear}}} & \text{\lr{\textbf{Saturated}}}\\
+\hline
+V_{gsp}>V_{tp} & V_{gsp}<V_{tp} & V_{gsp}<V_{tp}\\
+V_{\mathrm{in}}>V_{DD}+V_{tp} &
+V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
+ & V_{dsp}>V_{gsp}-V_{tp} & V_{dsp}<V_{gsp}-V_{tp}\\
+ & V_{\mathrm{out}}>V_{\mathrm{in}}-V_{tp} &
+ V_{\mathrm{out}}<V_{\mathrm{in}}-V_{tp}
+\end{array}
+  \label{eq:class-inverter-transfer-41-1}
+\end{equation}
+\begin{equation}
+  \text{\lr{pMOS}}\quad\left\{
+  \begin{aligned}
+    V_{gsp}&=V_{\mathrm{in}}-V_{DD}, & V_{tp}&<0\\
+    V_{dsp}&=V_{\mathrm{out}}-V_{DD}
+  \end{aligned}\right.
+  \label{eq:class-inverter-transfer-41-2}
+\end{equation}
+برای \lr{pMOS} با قدرمطلق مثل \lr{nMOS} می‌شود، از روی
+\(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\).
+
+\textbf{\lr{(VTC) Voltage Transfer characteristics}}
+منحنی \fbox{\rl{\(V_{\mathrm{out}}\) نسبت به \(V_{\mathrm{in}}\)}}
+به ازای \(V_{\mathrm{in}}=0\): \lr{nMOS} قطع و \lr{pMOS} خطی
+\(\Leftarrow\) \(V_{\mathrm{out}}=V_{DD}\).\\
+\(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\)
+
+\begin{minipage}[c]{0.54\linewidth}
+\centering\small
+\(\begin{array}{c|c|c}
+      \mathrm{Region}&\mathrm{nMOS}&\mathrm{pMOS}\\ \hline
+      \mathrm{A}&\mathrm{Cutoff}&\mathrm{Linear}\\
+      \mathrm{B}&\mathrm{Saturat}&\mathrm{Linear}\\
+      \mathrm{C}&\mathrm{Saturation}&\mathrm{Saturation}\\
+      \mathrm{D}&\mathrm{Linear}&\mathrm{Saturation}\\
+      \mathrm{E}&\mathrm{Linear}&\mathrm{Cutoff}
+    \end{array}\)
+
+\lr{A}\quad \(\left\{\begin{smallmatrix}
+        V_{gs}=V_{DD}\\
+        (V_{gs}-V_t)>V_{ds}=0
+      \end{smallmatrix}\right.\)
+\end{minipage}
+\begin{minipage}[c]{0.43\linewidth}
+\centering
+\LectureDiagram{\includegraphics[width=\linewidth]{handwritten-notes/compiled/figures/weste-2-26-c.png}}{مشخصه‌ی انتقال و ناحیه‌های کاری معکوس‌کننده. بخش \lr{(c)} شکل \secnum{۲.۲۶} کتاب \cite[صفحه‌ی چاپی ۸۹]{weste}.}{fig:source-weste-2-26-c}
+\end{minipage}\par
+
+\textbf{توجه)} در ناحیه‌ی \lr{C} که داریم \(V_{\mathrm{in}}=\frac{V_{DD}}{2}\)، یعنی به ازای \(V_{\mathrm{in}}\) ثابت،
+هر ولتاژی در خروجی می‌توان دید. یعنی به ازای یک \(V_{\mathrm{in}}\) مشخص، نمی‌دانیم
+\(V_{\mathrm{out}}\) چیست \(\Leftarrow\) هیچ کنترلی روی \lr{device} نداریم \(\Leftarrow\) \lr{Inverter} ناپایدار.
+
+\LectureReview{%
+سطر دوم یادآوری باید توان دوم داشته باشد. با \(\lvert V_{tp}\rvert=V_{tn}=V_t\)، قدرمطلق جریان اشباع \lr{pMOS} برابر \(\frac{k_p}{2}(V_{DD}-V_{\mathrm{in}}-V_t)^2\) است. در ناحیه‌ی \lr{C}، همان‌طور که در شکل دیده می‌شود، خط عمودی نتیجه‌ی فرض جریان اشباع مستقل از \(V_{ds}\) است. با مدولاسیون طول کانال، شیب بزرگ و محدود می‌شود
+\cite[\lr{secs. 2.2, 2.5.1, figs. 2.26(c), 2.27}]{weste}.
+}
+
+% Physical scan page 42.
+\label{scan:lecture-42}
+
+\par\nopagebreak[3]
+برای دنبال‌کردن تغییر آستانه‌ی سوئیچینگ، گذار منحنی‌های برچسب‌خورده با \(\frac{\beta_p}{\beta_n}\) را مقایسه کنید (شکل \ref{fig:weste-2-28-class-42}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=64mm]{handwritten-notes/compiled/figures/weste-2-28.png}}{مشخصه‌ی انتقال معکوس‌کننده برای نسبت‌های متفاوت ضریب جریان. شکل \secnum{۲.۲۸} کتاب \cite[صفحه‌ی چاپی ۹۰]{weste}.}{fig:weste-2-28-class-42}
+
+در مدل متقارن کلاس، اگر \(k_n=k_p\) باشد، \(V_{\mathrm{in}}=\frac{V_{DD}}{2}\) است. در دست‌نویس برای این نقطه آمده که «به ازای ولتاژ ثابت، هر جریانی می‌توان گرفت».
+
+باید تلاش کنیم که روی \(V_{\mathrm{in}}=\frac{V_{DD}}{2}\) نماند. (نقطه‌ی ناپایدار)
+
+\(V_{DD}-V_{\mathrm{out}}=V_{DS-p}\)
+
+\textbf{نکته)} در حالت واقعی و در نظر گرفتن تأثیر مدولاسیون طول کانال، خط کاملاً
+عمودی نیست و کمی شیب دارد.\\
+\textbf{نکته)} مدار تعیین می‌کند قطعه در کدام‌یک از سه ناحیه‌ی قطع، خطی یا اشباع کار کند. ترتیب عبور از ناحیه‌ها به مسیر تغییر ولتاژ پایانه‌ها وابسته است.
+
+\textbf{تأثیر \(k_p\) و \(k_n\):} اگر \(\frac{k_p}{k_n}=1\)
+شکل صفحه‌ی قبل.
+
+اگر \(\frac{k_p}{k_n}\ne1\) باشد، منحنی متناسب با مقدار این نسبت به راست یا چپ جابه‌جا می‌شود.
+
+\noindent\LectureDiagram{%
+\begin{tikzpicture}[semithick]
+  \node[anchor=east,inner sep=0pt] at (11.5,0.62) {\rl{\(\frac{k_p}{k_n}>1\): شیفت به راست}};
+  \node[anchor=east,inner sep=0pt] at (11.5,-0.25) {\rl{\(\frac{k_p}{k_n}<1\): شیفت به چپ}};
+  \node[anchor=west] at (12.68,0.62) {\rl{برای}};
+  \draw[->] (12.58,0.62)--(11.62,0.62);
+  \draw[->] (12.30,0.62)--(12.30,-0.25)--(11.62,-0.25);
+\end{tikzpicture}
+}{ناحیه‌های مشخصه‌ی انتقال در یادداشت کلاس \cite[صفحه‌ی فیزیکی ۴۲]{class-notes}.}{fig:class-inverter-transfer-42-1}
+
+در حالت معمول، مطلوب است که \lr{Inverter} متقارن باشد یعنی
+\(\frac{k_p}{k_n}=1\)\\
+\(\Leftarrow\) \(W_p=2W_n\)
+اگر غیر این باشد می‌گوییم \lr{Skewed gate}.
+
+\textbf{\lr{Noise Margins}}
+یکی از امتیازات مدارات دیجیتال، تحمل‌پذیری بیشتر آن در مقابل اختلال است.
+
+اگر فرض کنیم که دو گیت \lr{Inverter} را پشت سر هم داریم:
+\LectureDiagram{%
+\begin{tikzpicture}[baseline=-0.05cm,semithick]
+  \draw (0,0)--(0.65,0) (0.65,-0.22)--(0.65,0.22)--(1.05,0)--cycle;
+  \draw (1.13,0) circle[radius=0.075];
+  \draw (1.205,0)--(1.98,0) (1.98,-0.22)--(1.98,0.22)--(2.38,0)--cycle;
+  \draw (2.46,0) circle[radius=0.075];
+  \draw (2.535,0)--(3.12,0);
+\end{tikzpicture}
+}{نقطه‌ی میانی در مدل معکوس‌کننده‌ی متقارن \cite[صفحه‌ی فیزیکی ۴۲]{class-notes}.}{fig:class-inverter-transfer-42-2}
+حداکثر خروجی‌ای که گیت اول بالقوه می‌تواند تولید کند \(V_{DD}\) است.
+اما در عمل ولتاژ کمی کمتر است.\\
+\(V_{\mathrm{OH}}\) را کمترین ولتاژ خروجی گیت اول در نظر می‌گیریم به عنوان ۱ منطقی.\\
+\(V_{\mathrm{OL}}\) را بالاترین ولتاژ خروجی گیت اول در نظر می‌گیریم به عنوان ۰ منطقی.\\
+\(V_{\mathrm{IH}}\) را کمترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۱ منطقی.\\
+\(V_{\mathrm{IL}}\) را بیشترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۰ منطقی.
+
+\LectureReview{%
+با قرارداد \(V_{dsp}=V_{\mathrm{out}}-V_{DD}\)، عبارت \(V_{DD}-V_{\mathrm{out}}\) برابر \(\lvert V_{dsp}\rvert\) است. نقطه‌ی میانی \(\frac{V_{DD}}{2}\) در مدل متقارن علاوه بر برابریِ \(k_n,k_p\)، به برابری قدرمطلق آستانه‌ها نیاز دارد. افزایش \(\frac{k_p}{k_n}\) آستانه‌ی سوئیچینگ را بالا می‌برد. \(W_p=2W_n\) تقریبِ نسبت تحرک دو به یک است
+\cite[\lr{secs. 2.5.1–2.5.3, figs. 2.26–2.29}]{weste}.
+}
+
+\LectureRoom{125pt}
+\section{سطح‌های منطقی و حاشیه‌ی نویز}
+\label{sec:lecture-noise-margins}
+\LecturePages{صفحه‌ی فیزیکی ۴۳ دست‌نویس}
+
+% Physical scan page 43.
+\label{scan:lecture-43}
+
+\par\nopagebreak[3]
+ناحیه‌ی نامعین میان \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\) در ستون ورودی است. دو پیکان عمودی، فاصله‌ی بین حدود فرستنده و گیرنده را نشان می‌دهند (شکل \ref{fig:weste-2-29-class-43}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=105mm]{handwritten-notes/compiled/figures/weste-2-29.png}}{دامنه‌ی ترازهای منطقی و تعریف حاشیه‌های نویز. شکل \secnum{۲.۲۹} کتاب \cite[صفحه‌ی چاپی ۹۱]{weste}.}{fig:weste-2-29-class-43}
+
+\textbf{\lr{Noise Margins}}
+بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\) را \lr{Indeterminate Region} (ناحیه‌ی نامشخص)
+می‌گیریم.
+
+\(V_{\mathrm{IH}}-V_{\mathrm{OH}}=NM_{\mathrm{H}}\)
+\quad : حاشیه (بودجه) تحمل نویز در \lr{High}\\
+\(V_{\mathrm{IL}}-V_{\mathrm{OL}}=NM_{\mathrm{L}}\)
+\quad : حاشیه (بودجه) تحمل نویز در \lr{Low}
+
+\LectureQuestion{اگر حاشیه نویزها را زیاد کنیم، چه مشکلی ایجاد می‌شود؟}
+
+خوب نیست. چون با کوچک‌ترین تغییر، منطق عوض می‌شود.
+وقتی فاصله‌ی \lr{undefined} داشته باشیم، اگر ولتاژ به دلیل نویز در این فضا
+بیفتد، گیت دوم اعلام نامشخص می‌کند و خروجی دوباره ارسال می‌شود.
+ولی اگر این فاصله نباشد، با اندک نویزی از ۰ به ۱ (و برعکس) می‌رود.
+
+پس در یک طراحی خوب باید:
+
+۱) \(NM_{\mathrm{L}}=NM_{\mathrm{H}}\): چون در غیر این صورت، اگر حاشیه نویزها برابر نباشد
+به این معنی است که در یک خروجی، بیشتر از دیگری خطاپذیره.
+
+۲) \lr{Inverter} متقارن است.
+
+۳. تعریف فاصله‌ی معقول بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)
+(\lr{undefined Region} مناسب).
+
+\LectureReview{%
+در سطر \lr{High} ترتیب تفریق وارونه است. طبق کتاب، \(NM_{\mathrm{H}}=V_{\mathrm{OH}}-V_{\mathrm{IH}}\) و \(NM_{\mathrm{L}}=V_{\mathrm{IL}}-V_{\mathrm{OL}}\). حاشیه‌ی بزرگ‌تر، تحمل نویز بیشتر می‌دهد. در ناحیه‌ی بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)، تفسیر منطقی خروجی تضمین‌شده نیست. بازفرستادن سیگنال به وجود مدار یا پروتکل جداگانه نیاز دارد
+\cite[\lr{sec. 2.5.3, eqs. (2.58)–(2.59)}]{weste}.
+}

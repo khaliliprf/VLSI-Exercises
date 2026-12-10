@@ -1,0 +1,260 @@
+% !TeX root = ../lecture-notes.tex
+\chapter{رفتار الکتریکی ترانزیستورهای \lr{MOS}}
+\label{chap:lecture-nmos}
+
+\input{handwritten-notes/compiled/mosfet-foundations}
+
+\clearpage
+\section{تشکیل کانال و آغاز اشباع}
+\label{sec:lecture-pinch-off}
+% Physical scan page 7.
+\label{scan:lecture-7}
+\LecturePages{جلسه‌ی چهارم، صفحه‌ی فیزیکی ۷ دست‌نویس}
+
+در مدل مرتبه‌ی اول \lr{Shockley}، رابطه‌ی جریان با
+\(V_{gs}\)، \(V_{ds}\) و \(V_t\) خطی نیست و جمله‌های درجه‌ی دو دارد.
+ولتاژهای \(V_{gs}\) و \(V_{ds}\) را خودمان اعمال می‌کنیم.
+در بیان کلاس، ولتاژ آستانه‌ی \(V_t\) تابع تحرک حامل‌ها \(\mu\)،
+ظرفیت اکسید در واحد سطح \(C_{\mathrm{ox}}\) و ضخامت اکسید
+\(t_{\mathrm{ox}}\) است. پس برای تعیین \(V_t\) تا اندازه‌ای دستمان باز است.
+
+\LectureReview{در مدل کتاب، \(\mu\) در ضریب جریان \(\beta\) وارد می‌شود.
+مدل آستانه، ظرفیت اکسید و بایاس بدنه را در نظر می‌گیرد و \(\mu\) در آن
+رابطه وارد نمی‌شود. به همین دلیل، تغییر \(\mu\) به‌تنهایی در این مدل
+مرز روشن‌شدن را جابه‌جا نمی‌کند و مقدار جریان را تغییر می‌دهد
+\cite[صفحات ۶۶ و ۷۹، روابط \secnum{۲.۶}، \secnum{۲.۳۵} و \secnum{۲.۳۷}]{weste}.}
+
+استاد \(\beta\) را با نماد هم‌نام در \lr{BJT} مقایسه می‌کند.
+در \lr{BJT}، بهره‌ی جریان بی‌بعد است. در این مدل \lr{nMOS}،
+ضریب \(\beta\) کمیتی با واحد \unit{\ampere\per\volt\squared} است.
+در نمادگذاری کتاب، \(W\) عرض و \(L\) طول کانال است و ضریب جریان
+با رابطه‌ی زیر تعریف می‌شود \cite[صفحه‌ی ۶۶، رابطه‌ی \secnum{۲.۶}]{weste}.
+\begin{equation}
+  \beta=\mu C_{\mathrm{ox}}\frac{W}{L}.
+  \label{eq:lecture-mos-beta}
+\end{equation}
+
+دست‌نویس بحث \lr{Saturation} را با این بیان شروع می‌کند که اگر \(V_{gs}\)
+به اندازه‌ی کافی بزرگ باشد، \lr{Pinch-off} رخ می‌دهد و جریان از آن نقطه
+به بعد ثابت می‌ماند. استاد \(V_{\mathrm{dsat}}\) را ولتاژ \lr{Drain} در
+نقطه‌ی ورود به اشباع می‌نامد. رابطه‌ی \eqref{eq:lecture-vdsat} آن را با
+مرجع \lr{Source} مشخص می‌کند.
+
+\LectureReview{بزرگ‌بودن \(V_{gs}\) به‌تنهایی وقوع \lr{Pinch-off} را
+تعیین نمی‌کند. برای قطعه‌ی روشن، شرط اشباع در مدل کتاب عبور \(V_{ds}\)
+از \(V_{\mathrm{dsat}}\) است. در \(V_{ds}\) ثابت، افزایش \(V_{gs}\)
+این مرز را بالا می‌برد و حتی می‌تواند قطعه را به ناحیه‌ی خطی برگرداند
+\cite[صفحه‌ی ۶۶، پس از رابطه‌ی \secnum{۲.۷}]{weste}\cite[اسلاید ۱۸]{mos-slides}.}
+
+\newpage
+در سمت چپ کانال، کنار \lr{Source}، اثر ولتاژ \lr{Drain} بر اختلاف
+ولتاژ موضعی تقریباً صفر است و \(V_{gs}\) را در نظر می‌گیریم. در سمت راست،
+کنار \lr{Drain}، این اختلاف \(V_{gd}\) است. دست‌نویس می‌گوید برای تشکیل
+کانال باید \(V_{gd}<V_t\) باشد و در جمله‌ی بعد می‌گوید با \(V_t>V_{gd}\)
+کانال در سمت \lr{Drain} از دست می‌رود و در سمت \lr{Source} برقرار می‌ماند.
+
+\LectureReview{در سر \lr{Drain}، شرط برقراری کانال \(V_{gd}>V_t\) است.
+در \(V_{gd}=V_t\) به مرز \lr{Pinch-off} می‌رسیم. اگر \(V_{gd}<V_t\)
+و \(V_{gs}>V_t\) باشد، کانال در سمت \lr{Source} برقرار می‌ماند و به
+\lr{Drain} نمی‌رسد. نامساوی جمله‌ی اول، تشخیص ناحیه‌ی کاری را وارونه می‌کند
+\cite[صفحه‌ی ۶۳، شکل \secnum{۲.۳}]{weste}\cite[اسلاید ۱۸]{mos-slides}.}
+
+\LectureQuestion{چرا کانال شکل ذوزنقه پیدا می‌کند و چرا سمت \lr{Source}
+برقرار می‌ماند؟}
+استاد به تحلیل میدان افقی و عمودی جلسه‌ی پیش ارجاع می‌دهد. در توضیح
+ولتاژی، با ثابت‌ماندن \(V_{gs}\)، بالا رفتن پتانسیل \lr{Drain}، یعنی
+\(V_d\)، به همان اندازه \(V_{gd}\) را پایین می‌آورد. در شکل
+\ref{fig:lecture-pinch-off}، به کانال زیر \lr{Gate} نگاه کنید.
+در بخش \lr{(b)}، دو انتهای کانال بایاس یکسان دارند. در بخش \lr{(c)}،
+کانال در سمت \lr{Drain} باریک‌تر است. در بخش \lr{(d)}، کانال پیش از
+\lr{Drain} به انتها می‌رسد. دست‌نویس این مرحله را رسیدن کانال به
+«حداقل طول» تعبیر می‌کند.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[height=77mm]{handwritten-notes/compiled/figures/weste-2-3-b-d.png}
+  \caption{تشکیل کانال، باریک‌شدن آن در سمت \lr{Drain} و ورود به اشباع.
+    بخش‌های \lr{(b)--(d)} شکل \secnum{۲.۳} کتاب \cite[صفحه‌ی چاپی ۶۳]{weste}.}
+  \label{fig:lecture-pinch-off}
+\end{figure}
+
+\LectureReview{شکل کتاب جداشدن کانال از سر \lr{Drain} را نشان می‌دهد.
+در مدل \lr{Channel Length Modulation}، طول مؤثر پس از ورود به اشباع
+هم با افزایش \(V_{ds}\) کم می‌شود. بنابراین تعبیر «حداقل طول» را نمی‌توان
+به‌عنوان حد ثابتی در کل ناحیه‌ی اشباع در محاسبه به کار برد
+\cite[صفحه‌ی ۷۸، شکل \secnum{۲.۱۸} و رابطه‌ی \secnum{۲.۳۳}]{weste}.}
+
+\clearpage
+\section{جریان در مرز خطی و اشباع}
+\label{sec:lecture-mos-regions}
+% Physical scan page 8.
+\label{scan:lecture-8}
+\LecturePages{صفحه‌ی فیزیکی ۸ دست‌نویس}
+
+برای مشخص‌کردن مرز، دست‌نویس ابتدا ولتاژ \lr{Gate} نسبت به \lr{Drain}
+را با مرجع \lr{Source} می‌نویسد.
+\begin{equation}
+  V_{gd}=V_{gs}-V_{ds}.
+  \label{eq:lecture-vgd}
+\end{equation}
+در مرز اشباعِ قطعه‌ی روشن، با گذاشتن \(V_{gd}=V_t\) در رابطه‌ی
+\eqref{eq:lecture-vgd}، ولتاژ مرزی به دست می‌آید.
+\begin{equation}
+  V_{\mathrm{dsat}}=V_{gs}-V_t.
+  \label{eq:lecture-vdsat}
+\end{equation}
+کتاب برای عبارت سمت راست از نماد \(V_{GT}\) استفاده می‌کند.
+اگر \(V_{ds}\) از \eqref{eq:lecture-vdsat} بیشتر شود و
+\(V_{gs}>V_t\) باشد، قطعه در اشباع قرار می‌گیرد
+\cite[صفحات ۶۶ و ۶۷، روابط \secnum{۲.۶} و \secnum{۲.۱۰}]{weste}.
+
+\LectureQuestion{آیا در مرز ناحیه‌ی خطی و اشباع، جریان ناپیوسته است و جهش دارد؟}
+پاسخ کلاس «خیر» است. با جای‌گذاری \(V_{\mathrm{dsat}}\) در رابطه‌ی
+جریان ناحیه‌ی خطی، جریان اشباع \(I_{\mathrm{sat}}\) به دست می‌آید.
+\begin{equation}
+  I_{\mathrm{sat}}=\frac{\beta}{2}(V_{gs}-V_t)^2.
+  \label{eq:lecture-isat-ideal}
+\end{equation}
+از این نقطه به بعد در مدل ایدئال، جریان به \(V_{ds}\) وابسته نیست
+و انتظار داریم بخش اشباع مشخصه‌ی جریان و ولتاژ خطی افقی باشد
+\cite[صفحه‌ی ۶۶، رابطه‌ی \secnum{۲.۸}]{weste}.
+
+دست‌نویس \(I_{ds}\)، یعنی جریان \lr{Drain} به \lr{Source}،
+را در سه شاخه نشان می‌دهد. جمع‌بندی آن برای \(V_{ds}\geq 0\)
+در رابطه‌ی \eqref{eq:lecture-ids-cases} آمده است
+\cite[صفحه‌ی ۶۷، رابطه‌ی \secnum{۲.۱۰}]{weste}\cite[اسلاید ۱۹]{mos-slides}.
+\begin{equation}
+  I_{ds} = \left\{
+  \begin{array}{@{}lll@{}}
+    0 & V_{gs}<V_t & \mathrm{Cutoff}\\[5pt]
+    \displaystyle\beta\left(V_{gs}-V_t-\frac{V_{ds}}{2}\right)V_{ds}
+      & V_{ds}<V_{\mathrm{dsat}} & \mathrm{Linear}\\[6pt]
+    \displaystyle\frac{\beta}{2}(V_{gs}-V_t)^2
+      & V_{ds}>V_{\mathrm{dsat}} & \mathrm{Saturation}
+  \end{array}
+  \right.
+  \label{eq:lecture-ids-cases}
+\end{equation}
+
+\LectureSupplement{دو سطر خطی و اشباع در رابطه‌ی \eqref{eq:lecture-ids-cases}
+شرط مشترک \(V_{gs}>V_t\) دارند. برای همین حالت، در
+\(V_{ds}=V_{\mathrm{dsat}}\) دو شاخه به مقدار
+\eqref{eq:lecture-isat-ideal} می‌رسند. در مرز روشن‌شدن، \(V_{gs}=V_t\)،
+جریان در مدل ایدئال به صفر می‌رسد
+\cite[صفحات ۶۵ تا ۶۷، روابط \secnum{۲.۵} تا \secnum{۲.۱۰}]{weste}.}
+
+\clearpage
+\section{خواندن نمودار و معنای ناحیه‌ی خطی}
+\label{sec:lecture-linear-region}
+% Physical scan page 9.
+\label{scan:lecture-9}
+\LecturePages{صفحه‌ی فیزیکی ۹ دست‌نویس}
+
+برای رسم مشخصه‌ی \(I_{ds}\) برحسب \(V_{ds}\)، استاد چند مقدار ثابت
+برای \(V_{gs}\) انتخاب می‌کند و برای هر مقدار یک منحنی می‌کشد.
+شکل \ref{fig:lecture-ideal-iv} همین خانواده‌ی منحنی‌ها را در مثال کتاب
+نشان می‌دهد. روی منحنی بالایی، از مبدأ تا حوالی \(V_{ds}=\qty{0.7}{\volt}\)
+شاخه‌ی سهمی دیده می‌شود. این مقدار مرز اشباع برای منحنی
+\(V_{gs}=\qty{1.0}{\volt}\) و آستانه‌ی \qty{0.3}{\volt} در مثال کتاب است.
+پس از مرز، شیب منحنی صفر می‌شود و \(I_{ds}\) ثابت می‌ماند.
+
+\begin{figure}[!ht]
+  \centering
+  \includegraphics[width=78mm]{handwritten-notes/compiled/figures/weste-2-7-a.png}
+  \caption{مشخصه‌ی جریان و ولتاژ \lr{nMOS} ایدئال، بخش \lr{(a)} شکل
+    \secnum{۲.۷} کتاب \cite[صفحه‌ی چاپی ۶۸]{weste}.
+    اسلاید ۲۰ خانواده‌ی همین مدل را با پارامترهای مثال دیگری رسم می‌کند
+    \cite{mos-slides}.}
+  \label{fig:lecture-ideal-iv}
+\end{figure}
+
+\LectureQuestion{وقتی نمودار در این ناحیه سهمی است، چرا آن را «خطی» می‌نامیم؟}
+در روایت کلاس، در اوایل دهه‌ی ۱۹۵۰ میلادی کاربردهای آنالوگ مبنای
+این توضیح‌اند. استاد می‌گوید مهندسان ترانزیستور را طوری بایاس می‌کردند
+که \(V_{ds}\) آن‌قدر پایین بماند که بخش تقریباً مستقیم منحنی را از
+دست ندهند. در این قسمت، ترانزیستور مانند یک مقاومت خطی رفتار می‌کند
+و در تحلیل \lr{Amplifier} می‌توان منحنی را با خط راست تقریب زد.
+
+\LectureSupplement{در ابتدای هر منحنی شکل \ref{fig:lecture-ideal-iv}،
+برای \(V_{ds}\ll V_{gs}-V_t\)، سهم \(\frac{V_{ds}}{2}\) در پرانتز
+شاخه‌ی خطیِ \eqref{eq:lecture-ids-cases} کوچک است. در این بازه، جریان
+با \(V_{ds}\) تقریباً تناسب دارد. کتاب علت نام «خطی» را با همین تقریب
+توضیح می‌دهد. روایت تاریخیِ همراه آن از دست‌نویس کلاس آمده است
+\cite[صفحه‌ی ۶۶، بحث پس از رابطه‌ی \secnum{۲.۶}]{weste}.}
+
+\clearpage
+\section{فرض کانال بلند و شیب جریان در اشباع}
+\label{sec:lecture-channel-length-modulation}
+% Physical scan page 10.
+\label{scan:lecture-10}
+\LecturePages{پایان صفحه‌ی فیزیکی ۹ و صفحه‌ی ۱۰ دست‌نویس}
+
+\LectureQuestion{چرا در معادله‌ی مرتبه‌ی اول \lr{Shockley}، طول کانال
+را بسیار بزرگ‌تر از ضخامت اکسید فرض کردیم؟}
+استاد از دو میدان شروع می‌کند. میدان عمودی ناشی از ولتاژ \lr{Gate} است
+و به علت نازکی اکسید بزرگ است. میدان افقی ناشی از \(V_{ds}\) است و در
+این تقریب، با فرض بلندبودن کانال، کوچک در نظر گرفته می‌شود. در ادامه‌ی
+همین استدلال، دست‌نویس می‌گوید با پیشرفت فناوری، طول کانال بیش از ضخامت
+اکسید کوچک شده و این دو اندازه قابل مقایسه می‌شوند. رفتارهای تازه‌ای
+ظاهر می‌شوند و رابطه‌ی قبلی در همان صورت اعتبار خود را از دست می‌دهد.
+
+\LectureSupplement{کتاب اعتبار مدل را به کوچک‌بودن میدان جانبی مربوط
+می‌داند. برآورد \(\frac{V_{ds}}{L}\) برای این میدان نشان می‌دهد که
+باید بایاس و طول کانال را با هم سنجید
+\cite[صفحات ۶۵ و ۶۶، بخش \secnum{۲.۲} و رابطه‌ی \secnum{۲.۴}]{weste}.}
+
+\begin{samepage}
+طبق رابطه‌ی \eqref{eq:lecture-isat-ideal}، جریان اشباع باید ثابت باشد.
+استاد می‌گوید در آزمایشگاه با افزایش \(V_{ds}\) هنوز تغییر کوچکی در
+جریان دیده می‌شود. بنابراین برای بازنمایی این شیب، ضریبی به رابطه
+اضافه می‌کند. در دست‌نویس پس از عبارت «شیب»، کسر
+\(\frac{1}{\rule[0.4ex]{1.1em}{0.45pt}}\) آمده و جای مخرج خالی است.
+رابطه‌ی ثبت‌شده در همان صفحه چنین است.
+\begin{equation}
+  I_{\mathrm{sat}}=
+    \frac{\beta}{2}(V_{gs}-V_t)^2(1+\lambda V_{ds}).
+  \label{eq:lecture-isat-clm}
+\end{equation}
+\end{samepage}
+پارامتر \(\lambda\) ضریب \lr{Channel Length Modulation} است، با
+نماد هم‌نام \lr{Feature Size} فرق دارد و واحد آن \unit{\per\volt} است.
+در بیان کلاس مقدار آن از انطباق آزمایشی با مشخصه‌ی جریان و ولتاژ
+به دست می‌آید \cite[اسلایدهای ۱۳ و ۱۴]{nonideal-slides}.
+
+در شکل \ref{fig:lecture-clm-slope}، خط افقی رابطه‌ی ایدئال
+\eqref{eq:lecture-isat-ideal} و خط شیب‌دار رابطه‌ی
+\eqref{eq:lecture-isat-clm} را در اشباع و در \(V_{gs}\) ثابت نشان می‌دهد.
+
+\begin{figure}[!ht]
+  \centering
+  \lr{\PersianMathDigits
+  \begin{tikzpicture}[x=1.05cm,y=0.68cm,font=\small]
+    \draw[->] (0,0) -- (6.6,0) node[right] {\(V_{ds}\)};
+    \draw[->] (0,0) -- (0,2.3) node[above] {\(I_{ds}\)};
+    \draw[densely dotted] (1.45,0) node[below] {\(V_{\mathrm{dsat}}\)} -- (1.45,1.35);
+    \draw[semithick,densely dashed] (1.45,0.82) -- (6,0.82)
+      node[right] {\(\lambda=0\)};
+    \draw[semithick,blue!60!black] (1.45,1.08) -- (6,1.8)
+      node[right] {\(\lambda>0\)};
+  \end{tikzpicture}}
+  \caption{مقایسه‌ی کیفی شیب جریان اشباع در \(V_{gs}\) ثابت.
+    ترسیم بر پایه‌ی رابطه‌ی \secnum{۲.۳۴} کتاب
+    \cite[صفحه‌ی چاپی ۷۸]{weste} و اسلاید ۱۴ \cite{nonideal-slides}.}
+  \label{fig:lecture-clm-slope}
+\end{figure}
+
+\LectureSupplement{در کتاب \(V_A\) ولتاژ \lr{Early} است و در
+\eqref{eq:lecture-isat-clm} داریم \(\lambda=\frac{1}{V_A}\).
+اگر \(I_{\mathrm{sat},0}\) جریان ایدئالِ \eqref{eq:lecture-isat-ideal}
+باشد، شیب \(g_{ds}\) از مشتق جریان در \(V_{gs}\) ثابت به دست می‌آید.
+\begin{equation}
+  g_{ds}=\left.\frac{\partial I_{\mathrm{sat}}}{\partial V_{ds}}
+    \right|_{V_{gs}}=\lambda I_{\mathrm{sat},0}.
+  \label{eq:lecture-clm-slope}
+\end{equation}
+شیبِ رابطه‌ی \eqref{eq:lecture-clm-slope} در شکل
+\ref{fig:lecture-clm-slope} برای \(\lambda>0\) مثبت و واحدش
+\unit{\ampere\per\volt} است
+\cite[صفحه‌ی ۷۸، رابطه‌ی \secnum{۲.۳۴}]{weste}.}
+
+\input{handwritten-notes/compiled/mosfet-pmos}

@@ -1,0 +1,222 @@
+% !TeX root = ../lecture-notes.tex
+\chapter{مقیاس‌گذاری و هزینه‌ی تراشه}
+\label{chap:lecture-scaling}
+
+\section{مقیاس‌گذاری ایدئال و رفتار فرایند واقعی}
+\label{sec:lecture-transistor-scaling}
+\LecturePages{صفحات فیزیکی ۸۸ تا ۸۹ دست‌نویس}
+
+% Physical scan page 88.
+\label{scan:lecture-88}
+\lr{Scaling} (\(\num{7.4}\))
+
+طبق قانون مور، تعداد ترانزیستورها در یک مقیاس لگاریتمی، به صورت خط راست جلو می‌رود.
+
+با افزایش ترانزیستورها روی \lr{die}:
+
+\begin{itemize}
+  \item سرعت بیشتر
+  \item \lr{IPC} بیشتر
+  \item \lr{delay} کمتر
+\end{itemize}
+
+سیم‌های اتصال به همان نسبتِ ترانزیستورها کوچک نمی‌شوند و به گلوگاه تبدیل می‌شوند.
+
+به طور معمول، \lr{Scale} هست: \(S=\sqrt{2}\)، یعنی به نسبت \(\frac{1}{\sqrt{2}}\) سایز کوچک‌تر می‌شود.
+
+\lr{Dennard Scaling}
+
+اگر پارامترهای زیر:
+\begin{equation}
+  \begin{array}{ll}
+  \frac{1}{S} & \text{\rl{ابعاد (\(w\) و \(L\) و \(t_{\mathrm{ox}}\))}}\\
+  \frac{1}{S} & \text{\rl{ولتاژ \(V_{\mathrm{DD}}\) و \(V_t\)}}\\
+  S & \text{\rl{سطح ناخالصی}}
+\end{array}
+  \label{eq:class-transistor-scaling-88-1}
+\end{equation}
+را با مقیاس \(S\) تغییر بدهیم، تأثیرش در جدول اسلاید ۷.
+\begin{align}
+  \beta&=\frac{W}{Lt_{\mathrm{ox}}} \label{eq:class-transistor-scaling-88-2}\\
+  C&=\frac{WL}{t_{\mathrm{ox}}} \label{eq:class-capacitance-scaling-88}
+\end{align}
+خود جریان \(\frac{1}{S}\) شده ولی چگالی جریان \(S\) برابر شده است (بد).
+
+توان استاتیک با کاهش \lr{Feature Siz}، خیلی بیشتر شده است (\(60\%\,P_{\mathrm{total}}\)).
+
+افزایش چگالی جریان مشکل مهاجرت الکتریکی و فرسودگی را تشدید می‌کند.
+
+روی سرعت \lr{aging} تأثیر می‌گذارد.
+
+\LectureReview{%
+در روابطِ مقیاس‌گذاری، \(\beta\propto \frac{W}{Lt_{\mathrm{ox}}}\) و \(C_g\propto \frac{WL}{t_{\mathrm{ox}}}\) با فرض ثابت بودن عوامل مادی‌اند. برای مقدار مطلق، \(\beta=\mu\varepsilon_{\mathrm{ox}}\frac{W}{Lt_{\mathrm{ox}}}\) و \(C_g=\varepsilon_{\mathrm{ox}}\frac{WL}{t_{\mathrm{ox}}}\) است. درصد توان نشتی به فرایند و کاربری وابسته است
+\cite[\lr{secs. 2.2, 2.3, 7.4.1}]{weste}.
+}
+
+% Physical scan page 89.
+\label{scan:lecture-89}
+
+\par\nopagebreak[3]
+منحنی نمونه‌ی تاریخچه‌ی مقیاس‌گذاری در کتاب برای مقایسه‌ی کاهش ابعاد و ولتاژ تغذیه آمده است (شکل \ref{fig:weste-7-14-class-89}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=66mm]{handwritten-notes/compiled/figures/weste-7-14.png}}{تغییر تاریخی ولتاژ تغذیه با اندازه‌ی مشخصه‌ی فرایند. شکل \secnum{۷.۱۴} کتاب \cite[صفحه‌ی چاپی ۲۵۵]{weste}.}{fig:weste-7-14-class-89}
+
+\lr{Real Scaling}
+
+در دنارد همه‌ی نسبت‌ها برحسب \(S\) بود که تا \(65\,\mathrm{nm}\) هم جواب می‌دهد. ولی در کمتر از \(65\,\mathrm{nm}\) محدودیت داریم از جمله:
+
+ـ \(t_{\mathrm{ox}}\) دیگر نمی‌تواند \(\frac{1}{S}\) کوچک‌تر شود (چون خاصیت نارسانایی‌اش را از دست می‌دهد). راه‌حل \(\longleftarrow\) استفاده از \lr{High-k} ضریبی که برای عایق بودن می‌خورد. مثلاً برای \lr{I/O pads} از این می‌توان استفاده کرد. (به اندازه ۴ لایه اتم است و جریان گیت تونل محدود می‌کند.)
+
+ـ \(V_{\mathrm{DD}}\) هم محدود شده است. چون زیر \(1\,\mathrm{V}\) که کمتر کنیم، \lr{SRAM cell} دیگر پایدار نیست.
+
+دنارد می‌گفت سرعت، هزینه و توان هم بهبود دارند. ولی در واقعیت کمتر از \(65\,\mathrm{nm}\) باید ۲ مورد از ۳ تا را انتخاب کرد، برحسب اپلیکیشن.
+
+\lr{wire Scaling}
+
+سه بُعد داریم:
+\begin{equation}
+  \underset{\substack{\downarrow\\\text{\rl{عرض مسیر}}}}{w}
+  \qquad
+  \underset{\substack{\downarrow\\\text{\rl{فاصله بین مسیرها}}}}{s}
+  \qquad
+  \underset{\substack{\downarrow\\\text{\rl{ضخامت}}}}{t}
+  \label{eq:class-transistor-scaling-89-1}
+\end{equation}
+در اینجا \(L\) دیگر در نظر گرفته نمی‌شود.
+
+طول سیم:
+
+\lr{Local InterCnt}: درون تراشه، ماژول‌هایی که نزدیک به هم هستند، به هم وصل می‌کنند. داخل \lr{Functional unit} هستند که با \lr{Feature Size}، \lr{Scale} می‌شوند.
+
+\lr{Semi global}: بین ماژول‌ها (\lr{Functional unit}) هستند که لزوماً کنار هم نیستند ولی خیلی دور نیستند. این دسته هم \(S\) می‌شوند.
+
+\lr{Global}: مثل خط \lr{Clk} که باید در تمام تراشه باشد. اینا طولانی‌تر می‌شوند چون \lr{area} ثابت ولی ابعاد ترانزیستور کم شده \(\longleftarrow\) مسیرها طولانی شده.
+
+\LectureReview{%
+جنس عایقِ \lr{High-k} به دستیابی به ظرفیت زیاد با ضخامت فیزیکی بیشتر کمک می‌کند. حد پایین \(V_{\mathrm{DD}}\) برای \lr{SRAM} به سلول، فرایند و معیار پایداری وابسته است. تغییر ضخامت و طول سیم هم با لایه و رده‌ی سیم تعیین می‌شود
+\cite[\lr{secs. 7.4.1–7.4.2, 12.2}]{weste}.
+}
+
+\section{مقیاس‌گذاری تراشه و محدوده‌ی پیمایش سیگنال}
+\label{sec:lecture-wire-scaling}
+\LecturePages{صفحات فیزیکی ۹۰ تا ۹۱ دست‌نویس}
+
+% Physical scan page 90.
+\label{scan:lecture-90}
+\lr{Die Size Scaling}: \(D_c\approx 1.1\)
+
+جمع‌بندی \lr{wire}
+
+ـ برای یک گیت، تقریباً \(\frac{1}{5}\) خازنی که می‌بینیم مربوط به \lr{Interconnect} است.
+
+ـ سیم‌های \lr{Local}، سریع‌تر می‌شوند ولی نه به نسبت افزایش سرعت خود ترانزیستورها (ولی در اینجا گلوگاه نیست).
+
+ـ سیم‌های \lr{global} کندتر می‌شوند (گلوگاه). طوری که ممکن است دیگر نتوان با یک پریود کلاک، سیگنال از یک گوشه‌ی قطری \lr{die} به گوشه‌ی دیگر رساند. هرچه طول مسیر بیشتر، سرعت روی مسیر به واسطه‌ی خازن کمتر می‌شود، از طرفی فرکانس را بالا می‌بریم \(\longleftarrow\) آنقدر \lr{Skew} زیاد می‌شود که با پریود کلاک قابل مقایسه می‌شود.
+
+\LectureSupplement{%
+خوانش \(\frac{1}{5}\) حفظ شد. سهم \(C_{\mathrm{wire}}\) از ظرفیتِ بار به هندسه، لایه، طول مسیر و بار گیت بعدی وابسته است. در مدل مقیاس‌گذاری سیم، \(S\) ضریب تغییر ابعاد است
+\cite[\lr{secs. 6.2–6.3, 7.4.2}]{weste}.
+}
+
+% Physical scan page 91.
+\label{scan:lecture-91}
+\lr{Scaling}
+
+\lr{Reachable Radius}
+
+\LectureQuestion{اگر سیگنال را در مرکز یک \lr{die} تولید کنیم، تا چه شعاعی می‌تواند پیش برود؟}
+
+با کوچک‌تر شدن تکنولوژی، شعاع دسترسی کوچک‌تر شده است.
+
+\LectureQuestion{چرا شعاع را با مربع نشان دادیم؟}
+ چون مسیر مورب نداریم، بلکه مسیرها منهتن است (چهارراه‌بندی).
+
+\lr{Productivity}
+
+در دنارد \lr{Scaling} همه چیز در نظر گرفته شده به جز بهره‌وری. یعنی آدم‌ها فارغ از بحث الکترونیک چقدر توانایی دارند.
+
+با \lr{Scaling} تعداد گیت‌های روی تراشه و پیچیدگی مدار بیشتر می‌شود. در نتیجه، به مهندسان بیشتری نیاز داریم و هزینه و فشار کاری بالا می‌رود.
+
+ـ راهکار:
+\begin{equation}
+  \left.\begin{array}{l}
+  \text{\rl{سنتزهای اتوماتیک (\lr{High Level})}}\\
+  \text{\rl{\(+\) \lr{IP block}: بلاک‌هایی که قبلاً طراحی شده و کار می‌کند،}}\\
+  \text{\rl{دوباره استفاده کنیم.}}\\
+  \text{\rl{\(+\) مدیران مناسب}}
+ \end{array}\right\}
+  \label{eq:class-wire-scaling-91-1}
+\end{equation}
+\lr{VLSI Economics}
+
+میزان سودآوری:
+\begin{equation}
+  S_{\mathrm{total}}=\frac{C_{\mathrm{total}}}{1-m}
+ \qquad
+ \left.\begin{array}{ll}
+ \text{\rl{قیمت فروش}}&S_{\mathrm{total}}\\
+ \text{\rl{هزینه‌ی کل}}&C_{\mathrm{total}}\\
+ \text{\rl{حاشیه‌ی سود}}&m
+ \end{array}\right\}
+  \label{eq:class-wire-scaling-91-2}
+\end{equation}
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\node[right] at (5.84,0) {\lr{total Cost}};
+\draw (5.87,0)--(5.58,0) (5.58,.72)--(5.58,-.72);
+\draw[->] (5.58,.72)--(5.14,.72) node[left] {\rl{\lr{NRE}: هزینه‌هایی که تکرار نمی‌شوند (مثل طراحی، \lr{mask set})}};
+\draw[->] (5.58,0)--(5.14,0) node[left] {\rl{\lr{Recurring Cost}: هزینه‌هایی که تکرار می‌شوند (مثل تعداد ویفر)}};
+\draw[->] (5.58,-.72)--(5.14,-.72) node[left] {\rl{\lr{Fixed Cost}: بریدن \lr{die}، \lr{packing}}};
+\end{tikzpicture}
+}{محدوده‌ی پیمایش سیگنال در بودجه‌ی زمانی ثابت \cite[صفحه‌ی فیزیکی ۹۱]{class-notes}.}{fig:class-wire-scaling-91-1}
+\end{center}
+
+\LectureSupplement{%
+شعاع دسترسی تعدادِ فاصله‌های قابل پیمایش در بودجه‌ی زمانی مشخص است. شکلِ دسترسی به مدل سیم، تکرارکننده و مسیرهای مجاز وابسته است. در رابطه‌ی قیمت فروش، \(m\) سهم سود از خودِ قیمت فروش است
+\cite[\lr{secs. 7.4.2, 7.4.4, 14.5}]{weste}.
+}
+
+\section{هزینه‌های طراحی و شروع منطق مکمل}
+\label{sec:lecture-nre}
+\LecturePages{صفحه‌ی فیزیکی ۹۲ دست‌نویس}
+
+% Physical scan page 92.
+\label{scan:lecture-92}
+\lr{NRE}
+\begin{itemize}
+ \item مهندسی: طراح، بیمه، آموزش، کامپیوتر و ابزارهای \lr{CAD}.
+ \item \lr{prototype}: \lr{Mask set} و \lr{package + test fixture}.
+\end{itemize}
+
+\lr{Fixed cost}
+
+هزینه‌ها: \lr{data sheet}، \lr{Marketing} و \lr{Yield}.
+
+\begin{center}
+\lr{Chap 9: Combinational design}
+\end{center}
+
+\lr{Static CMOS}: مداری است که:
+
+به تعداد ورودی‌هایش ترانزیستور \lr{nMOS} دارد و \lr{pMOS} دارد.
+\begin{equation}
+  \text{\rl{تعداد \lr{Input}}}=\text{\rl{تعداد \lr{pMOS}}}=\text{\rl{تعداد \lr{nMOS}}}\quad\Longleftarrow
+  \label{eq:class-nre-92-1}
+\end{equation}
+شبکه‌ی \lr{pulldown} فقط متشکل از \lr{nMOS}ها و شبکه‌ی \lr{pullup} فقط تشکیل می‌شود از \lr{pMOS}ها.
+
+شبکه‌ی \lr{pulldown} و \lr{pullup} همواره دوگان هم هستند.
+
+می‌خواهیم در چارچوب \lr{Static CMOS} جلو برویم. سه گزینه داریم:
+
+گزینه‌ی ۱. استفاده از مدارات \lr{AND} و \lr{OR} به طور مستقیم.
+
+گزینه‌ی ۲. استفاده از \lr{NAND} و \lr{NOR} و \lr{NOT}.
+
+به واسطه‌ی ماهیت ترانزیستورهایی که داریم، \lr{Inverting logic} می‌توانیم راحت بسازیم. \lr{Non-Inverting} مستقیم قابل ساخت نیستند.
+
+\LectureReview{%
+در \lr{Static CMOS} مکمل، شبکه‌های بالاکش و پایین‌کش دوگان‌اند. یک ورودی می‌تواند چند ترانزیستور را کنترل کند، بنابراین تعداد ترانزیستورهای هر شبکه به توپولوژی و تکرار متغیرها هم وابسته است. تقسیم هزینه‌ها در کتاب بر پایه‌ی مدل اقتصادیِ ساخت و طراحی است
+\cite[\lr{secs. 9.2.1, 14.5}]{weste}.
+}

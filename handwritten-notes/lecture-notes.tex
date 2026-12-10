@@ -1,0 +1,46 @@
+% !TeX program = xelatex
+% Build from the project root with build.ps1 -Document handwritten-notes/lecture-notes.tex.
+\documentclass[12pt,a4paper,oneside,openany]{report}
+\input{notes/common/settings}
+\input{handwritten-notes/compiled/format}
+
+\hypersetup{
+  pdftitle={جزوه درس VLSI، تدوین یادداشت‌های کلاس},
+  pdfauthor={محمد خلیلی اصل},
+  bookmarksnumbered=true
+}
+\AssignmentNumber{جزوه‌ی درس \lr{VLSI}}
+\AssignmentDate{تدوین یادداشت‌های کلاس}
+
+\begin{document}
+\MakeAssignmentCover
+
+\chapter*{مقدمه}
+این جزوه برای مرور شیوه‌ی تدریس درس طراحی مدارهای مجتمع پرتراکم پیشرفته
+از روی دست‌نوشته‌های کلاس تدوین شده است. متن هر مبحث با حفظ مسیر توضیح،
+پرسش‌ها و مثال‌های ثبت‌شده، برای مطالعه‌ی پیوسته تنظیم شده است.
+شماره‌هایی که کنار مبحث‌ها می‌آیند، صفحه‌های فیزیکی اسکن‌اند و از نخستین
+صفحه‌ی فایل اسکن شمرده می‌شوند. جزوه از رفتار ترانزیستور آغاز می‌شود
+و در ادامه پاسخ معکوس‌کننده، تأخیر، توان، قابلیت اطمینان، مقیاس‌گذاری
+و مدارهای ترکیبی و ترتیبی را بررسی می‌کند
+\cite[صفحات فیزیکی ۱ تا ۱۰۴]{class-notes}.
+
+عنوان «نیازمند بررسی» کنار عبارت‌هایی می‌آید که با رابطه یا فرض مرجع
+اختلاف دارند. در کادر «نکتۀ تکمیلی»، توضیح یا محاسبه‌ی افزوده همراه با
+مأخذ آن مشخص شده است. شماره‌ی رابطه‌های جزوه از فصل، بخش و شماره‌ی رابطه
+در همان بخش تشکیل می‌شود. در ارجاع به کتاب یا اسلاید، شماره‌ی چاپ‌شده‌ی
+همان منبع آمده است.
+
+\LectureContents
+
+\input{handwritten-notes/compiled/mosfet}
+\input{handwritten-notes/compiled/nonideal}
+\input{handwritten-notes/compiled/dc}
+\input{handwritten-notes/compiled/delay}
+\input{handwritten-notes/compiled/power}
+\input{handwritten-notes/compiled/reliability}
+\input{handwritten-notes/compiled/scaling}
+\input{handwritten-notes/compiled/combinational}
+\input{handwritten-notes/compiled/sequential}
+\input{handwritten-notes/compiled/sources}
+\end{document}

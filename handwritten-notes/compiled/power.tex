@@ -1,0 +1,624 @@
+% !TeX root = ../lecture-notes.tex
+\chapter{توان و راه‌های کاهش مصرف}
+\label{chap:lecture-power}
+
+\section{توان لحظه‌ای و انرژی شارژ و تخلیه}
+\label{sec:lecture-power-energy}
+\LecturePages{صفحات فیزیکی ۶۴ تا ۶۶ دست‌نویس}
+
+% Physical scan page 64.
+\label{scan:lecture-64}
+\lr{power}
+
+توان را از پایه‌های \(V_{\mathrm{DD}}\) تراشه می‌گیریم. (تراشه‌های امروزی چون جریان زیادی می‌خواهند، چند پایه \(V_{\mathrm{DD}}\) دارند.)
+
+\lr{Instantaneous power} (توان لحظه‌ای)
+\begin{equation}
+  p(t)=\text{\rl{جریان لحظه‌ای}}\times\text{\rl{ولتاژ لحظه‌ای}}
+  \label{eq:class-power-energy-64-1}
+\end{equation}
+\lr{Energy}: انرژی لحظه‌ای نیست بلکه در یک بازه‌ی زمانی محاسبه می‌شود.
+اگر \(T\) پریود مدار باشد:
+\begin{equation}
+  E=\int_0^T p(t)\,dt
+  \label{eq:class-power-energy-64-2}
+\end{equation}
+\lr{Average power}: توان متوسط
+\begin{equation}
+  P_{\mathrm{Avg}}=\frac{E}{T}
+  \label{eq:class-power-energy-64-3}
+\end{equation}
+
+\lr{power in circuit elements}
+
+توانی که منبع تأمین می‌کند:
+\begin{center}
+\begin{circuitikz}[x=1cm,y=.85cm]
+\draw (0,0) circle (.32) (0,-.32)--(0,-.64) (0,.32)--(0,.64);
+\node at (0,.14) {$+$};
+\node at (0,-.13) {$-$};
+\draw[red,->] (.46,-.25)--(.46,.29) node[right,midway] {$I_{\mathrm{DD}}$};
+\node[left,align=center] at (-.7,0) {$P_{\mathrm{VDD}}(t)=I_{\mathrm{DD}}(t)\cdot V_{\mathrm{DD}}$};
+\node[left] at (-7.15,0) {\rl{توان تغذیه}};
+\draw (0,-2.35) to[R] (0,-1.15);
+\node at (-.5,-1.75) {$V_R$};
+\node[red] at (-.5,-1.3) {$+$};
+\node[red] at (-.5,-2.23) {$-$};
+\draw[red,->] (.43,-1.46)--(.43,-2.01) node[right,midway] {$I_R$};
+\node[left] at (-.95,-1.75) {$P_R(t)=\frac{V_R^2(t)}{R}=I_R^2(t)\cdot R$};
+\node[left] at (-7.15,-1.75) {\rl{توان مقاومت}};
+\draw (0,-4.12) to[C] (0,-2.88);
+\node at (-.5,-3.5) {$V_C$};
+\node[red] at (-.5,-3.05) {$+$};
+\node[red] at (-.5,-3.98) {$-$};
+\draw[red,->] (.43,-3.21)--(.43,-3.76) node[right,midway] {$I_C=C\frac{dv}{dt}$};
+\node[left] at (-.95,-3.5) {$E_C=\displaystyle\int_0^\infty I(t)\cdot V(t)\,dt=\frac{1}{2}CV_C^2$};
+\node[left] at (-7.15,-3.5) {\rl{توان خازن}};
+\end{circuitikz}
+\end{center}
+
+\LectureSupplement{%
+میانگین توان در بازه‌ی \(T\)، \(\frac{1}{T}\int_0^T p(t)\,\mathrm dt=\frac{E}{T}\) است. روابط منبع و مقاومت با جهت جریانِ شکل سازگارند. برای خازن، \(\frac{1}{2} CV_C^2\) انرژی شارژ از ولتاژ اولیه‌ی صفر تا \(V_C\) است
+\cite[\lr{secs. 5.1.1–5.1.2, figs. 5.1–5.3}]{weste}.
+}
+
+% Physical scan page 65.
+\label{scan:lecture-65}
+
+\par\nopagebreak[3]
+در شکل \ref{fig:weste-5-4-class-65}، \(I_p\) و \(I_n\) جریان شاخه‌های بالاکش و پایین‌کش و \(C_L\) ظرفیت بار است.
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=48mm]{handwritten-notes/compiled/figures/weste-5-4.png}}{شارژ و دشارژ ظرفیت بار معکوس‌کننده. شکل \secnum{۵.۴} کتاب \cite[صفحه‌ی چاپی ۱۸۳]{weste}.}{fig:weste-5-4-class-65}
+
+\lr{Charging a Capacitor}
+
+یک \lr{Inverter} داریم که در خروجی آن، خازن \(C_L\) قرار گرفته است.
+
+خروجی از صفر شروع می‌کند و با شارژ خازن به یک می‌رسد.
+
+\begin{center}
+\begin{circuitikz}[x=1cm,y=.9cm]
+\draw (-1.6,0) node[left] {$V_{\mathrm{in}}$}--(-1.16,0)--(-1.16,.83)--(-.48,.83);
+\draw (-1.16,0)--(-1.16,-.86)--(-.18,-.86);
+\draw (-.23,.83) circle (.1) (-.13,.83)--(-.08,.83) (-.08,.56)--(-.08,1.12)
+  (.02,.57)--(.02,1.11) (.02,1.09)--(.31,1.09)--(.31,1.42)
+  (.1,1.42)--(.52,1.42) node[above left] {$V_{\mathrm{DD}}$}
+  (.02,.58)--(.31,.58)--(.31,-.6)--(.02,-.6)
+  (-.18,-1.1)--(-.18,-.6) (.02,-1.11)--(.02,-.57)
+  (.02,-1.08)--(.31,-1.08)--(.31,-1.42) node[ground]{}
+  (-.33,.83)--(-.48,.83);
+\draw (.31,-.03)--(2.42,-.03) node[above] {$V_{\mathrm{out}}$};
+\draw (2.31,-.03) to[C,l=$C_L$] (2.31,-1.37)--(.31,-1.37);
+\draw[->,red] (.52,1.03)--(.52,.56) node[right,midway] {$I_P$};
+\draw[->,red] (.52,-.65)--(.52,-1.11) node[right,midway] {$I_n$};
+\draw[->,red] (1.86,-.65)--(1.86,-1.11) node[left,midway] {$I_C$};
+\end{circuitikz}
+\end{center}
+
+\lr{Swing} به اندازه‌ی \(V_{\mathrm{DD}}\) است. در روند صفر به ۱، به اندازه‌ی \(E_C=\frac{1}{2} C_LV_{\mathrm{DD}}^2\) انرژی در خازن ذخیره می‌شود.
+
+این انرژی از منبع تغذیه آمده است.
+
+\LectureQuestion{آیا منبع تغذیه، به جز \(E_C\)، انرژی دیگری تأمین نکرده؟}
+
+خود ترانزیستورها دارای مقاومت هستند. ترانزیستور \lr{PMOS} با جریان \(I_P\) مقداری انرژی کشیده است.
+\LectureQuestion{مقدار انرژی گرفته‌شده در \lr{pMOS} چقدر است؟}
+
+
+یک راه برای محاسبه، استفاده از فرمول زیر: (این روش توصیه نشده)
+\begin{equation}
+  E=\int_0^T I(t)\,V(t)\,dt=
+  \label{eq:class-power-energy-65-1}
+\end{equation}
+
+راه بهتر:
+
+در نیم‌سیکل اول (خروجی از صفر به ۱)، انرژی کشیده‌شده از منبع تغذیه می‌شود:
+\begin{equation}
+  E=\frac{1}{2} C_LV_{\mathrm{DD}}^2+(\text{\rl{انرژی تلف‌شده در \lr{PMOS}}})
+  \label{eq:class-power-energy-65-2}
+\end{equation}
+
+در نیم‌سیکل دوم (خروجی از ۱ به صفر)، خازن شارژ و \lr{PMOS} روشن است. \lr{NMOS} می‌خواهد روشن شود، و خروجی می‌خواهد صفر شود \(\longleftarrow\) تخلیه‌ی خازن.
+
+در این حالت انرژی ذخیره‌شده در خازن از طریق \lr{nMOS} تخلیه می‌شود \(\Longleftarrow\)
+یعنی اتلاف آن انرژی توسط \lr{nMOS}.
+
+انرژی تلف‌شده در \lr{nMOS} (از ۱ به صفر):
+\begin{equation}
+  E=\frac{1}{2} C_L V_{\mathrm{DD}}^2
+  \label{eq:class-power-energy-65-3}
+\end{equation}
+
+\LectureReview{%
+در مدل خازنی ایده‌آل و گذار \(0\) به \(V_{\mathrm{DD}}\)، منبع \(C_LV_{\mathrm{DD}}^2\) انرژی می‌دهد و نصف آن در خازن ذخیره می‌شود. در گذار خروجیِ نزولی \(pMOS\) قطع و \(nMOS\) روشن می‌شود. سهم جریانِ اتصال کوتاه با مدل جداگانه بررسی می‌شود
+\cite[\lr{secs. 5.2, 5.2.5}]{weste}.
+}
+
+% Physical scan page 66.
+\label{scan:lecture-66}
+اگر \lr{Inverter}ها متقارن باشند، انرژی تلف‌شده در \lr{nMOS} و \lr{pMOS} باهم برابر است.
+
+انرژی کشیده‌شده از منبع:
+\begin{equation}
+  E=\frac{1}{2} C_LV_{\mathrm{DD}}^2+\frac{1}{2} C_LV_{\mathrm{DD}}^2=C_LV_{\mathrm{DD}}^2
+  \label{eq:class-power-energy-66-1}
+\end{equation}
+در نیم‌سیکل اول \(C_LV_{\mathrm{DD}}^2\) انرژی از منبع می‌کشیم، که نصفش را در خازن ذخیره کرده و نصف دیگرش را در \lr{pMOS} تلف کردیم.
+
+در نیم‌سیکل دوم، از منبع انرژی نمی‌کشیم، بلکه انرژی‌ای که در خازن ذخیره شده بود را در \lr{nMOS} تخلیه می‌کنیم.
+
+سه نوع مصرف توان داریم:
+
+ـ بیشترین و مهم‌ترین ناشی از \lr{Switching} است.
+
+\lr{Switching power}
+\begin{equation}
+\begin{aligned}
+  P_{\mathrm{switching}}&=\frac{1}{T}\int_0^T i_{\mathrm{DD}}(t)V_{\mathrm{DD}}\,dt \\
+  &=\boxed{CV_{\mathrm{DD}}^2 f_{\mathrm{sw}}}
+\end{aligned}
+  \label{eq:class-power-energy-66-2}
+\end{equation}
+طبق این رابطه، توان مصرفی:
+
+ـ به طور مستقیم با ظرفیت خازن متناسب است.
+
+ـ به طور مستقیم با توان دوم \(V_{\mathrm{DD}}\) متناسب است.
+
+ـ به طور مستقیم با فرکانس \lr{Switch} رابطه دارد.
+
+اما در یک مدار، همه‌ی المان‌ها با این \lr{Rate} تغییر نمی‌کنند و باید تأثیر آن را در نظر بگیریم. چطور؟ با تعریف ضریب \lr{Activity Factor} (\(\alpha\)).
+
+\LectureReview{%
+در مدل شارژ و تخلیه‌ی کامل با منبع ثابت، نصف انرژی در مسیر شارژ و نصف در مسیر تخلیه تلف می‌شود. این تقسیم انرژی در تقریب خازنی از شرایط ابتدا و انتهای گذار به دست می‌آید. مقاومت‌های دو مسیر شکل زمانی و تأخیر گذار را تعیین می‌کنند
+\cite[\lr{sec. 5.2}]{weste}.
+}
+
+\section{ضریب فعالیت و مؤلفه‌های توان}
+\label{sec:lecture-activity}
+\LecturePages{صفحات فیزیکی ۶۷ تا ۶۸ دست‌نویس}
+
+% Physical scan page 67.
+\label{scan:lecture-67}
+
+\par\nopagebreak[3]
+بیشینه‌ی \(I_{DD}\) در بخش میانی رخ می‌دهد. برای دیدن ناحیه‌های متناظر، شکل مشخصه‌ی انتقال را در فصل پاسخ ماندگار دنبال کنید (شکل \ref{fig:weste-2-26-d-class-67}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=61mm]{handwritten-notes/compiled/figures/weste-2-26-d.png}}{جریان تغذیه هنگام عبور ورودی معکوس‌کننده از ناحیه‌ی میانی. شکل \secnum{۲.۲۶} کتاب، بخش \lr{(d)} \cite[صفحه‌ی چاپی ۸۹]{weste}.}{fig:weste-2-26-d-class-67}
+
+\lr{Activity Factor}
+
+اگر سیگنال \lr{Clock} را داشته باشیم (\(f\))، \(\alpha=1\) است.
+یعنی \(f_{\mathrm{sw}}=\alpha f\).
+
+اما اگر المان دیگری در مدار هست که با آن فرکانس تغییر نمی‌کند، \(\alpha\) را به صورت نسبت \lr{switching} واقعی به \(f\) تعریف می‌کنیم. \(\alpha\) برای نقاط مختلف مدار متفاوت است.
+
+پس رابطه‌ی توان دینامیک می‌شود:
+\begin{equation}
+  \boxed{P_{\mathrm{sw}}=\alpha CV_{\mathrm{DD}}^2 f}
+  \label{eq:class-activity-67-1}
+\end{equation}
+که \(f\) فرکانس کلاک است.
+
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.1cm,y=.8cm]
+\node[anchor=west,align=center] at (5.8,0) {\rl{انواع}\\\rl{توان}};
+\draw[->] (5.63,0)|-(5.27,.64);
+\draw[->] (5.63,0)|-(5.27,-.64);
+\node[anchor=east] at (5.19,.64) {\rl{استاتیک (ایستا)}};
+\node[anchor=east] at (5.19,-.64) {\rl{دینامیک (پویا)}};
+\draw[<-] (2.59,-.64)--(2.98,-.64)--(2.98,-1.27);
+\draw[->] (2.98,-1.27)--(2.59,-1.27);
+\node[anchor=east] at (2.51,-.64) {\rl{(بیشتر و مهم‌ترین)}\quad\lr{Switching}};
+\node[anchor=east] at (2.51,-1.27) {\lr{Short Circuit}};
+\end{tikzpicture}
+}{گذار محرک در تعریف ضریب فعالیت \cite[صفحه‌ی فیزیکی ۶۷]{class-notes}.}{fig:class-activity-67-1}
+\end{center}
+
+\lr{Short Circuit Current}
+
+در نمودار \lr{VTC} که پنج ناحیه داشتیم، سه ناحیه ترانزیستورها روشن بودند.
+در این نواحی از \(V_{\mathrm{DD}}\) به \lr{Ground} یک مسیر اتصال کوتاه داریم.
+
+کمتر از \(10\%\) توان دینامیک مربوط به \lr{Short Circuit} است.
+\begin{equation}
+  P_{\mathrm{total}}=P_{\mathrm{swt}}+P_{\mathrm{static}}
+  \label{eq:class-activity-67-2}
+\end{equation}
+\lr{Contention Current:}
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}
+\draw (.75,2.1)--(1.21,2.1) (.98,2.1)--(.98,1.52)--(.74,1.52)--(.74,1.24)--(.98,1.24)--(.98,.78)--(.74,.78)--(.74,.38)--(.98,.38)--(.98,.08) node[ground]{};
+\draw (.61,1.25)--(.61,1.5) (.61,1.38)--(.16,1.38)--(.16,1.91)--(.98,1.91);
+\draw (.61,.43)--(.61,.74) (.61,.575)--(-.24,.575) node[left] {$V_{\mathrm{in}}$};
+\draw (.98,1.01)--(1.95,1.01);
+\end{tikzpicture}
+}{شکل موج جریان هنگام گذار \cite[صفحه‌ی فیزیکی ۶۷]{class-notes}.}{fig:class-activity-67-2}
+\end{center}
+
+\LectureSupplement{%
+\(\alpha\) میانگین تعداد گذارهای شارژ \(0\to1\) در یک چرخه‌ی کلاک است. توان کل از جمع \(P_{\mathrm{sw}}+P_{\mathrm{sc}}+P_{\mathrm{static}}\) به دست می‌آید که \(P_{\mathrm{sc}}\) توان اتصال کوتاه حین گذار است. سهم اتصال کوتاه به شکل لبه، بار و فرایند وابسته است
+\cite[\lr{secs. 5.1.3, 5.2.1, 5.2.5}]{weste}.
+}
+
+% Physical scan page 68.
+\label{scan:lecture-68}
+\lr{Power static}
+
+\lr{Contention Current:} بستگی دارد به فناوری. دو ترانزیستور که باهم رقابت می‌کنند. در \lr{CMOS} معمولی نداریم. مثلاً فناوری \lr{nMOS}، در \lr{pullup} به جای استفاده از \lr{pMOS}، از \lr{nMOS} همواره روشن استفاده می‌کنیم. برای حافظه استفاده می‌شود. در ورودی ۱، هر دو \lr{nMOS} روشن هستند. یکی را کوچک می‌گیریم آنقدر که خاموش شود.
+
+در حافظه، \lr{FF} و \lr{Latch}ها رقابت بین ترانزیستورها زیاد است.
+
+چرا استاتیک؟ چون وقتی \lr{Switch} نمی‌کنیم، هست.
+
+\(P_{\mathrm{dyn}}\) \lr{Example}
+
+تراشه‌های حافظه، به‌خاطر ماهیت مدارشان بیشتر هستند.
+
+عرض متوسط \lr{logic} بیشتر از حافظه است، چون بار زیادی را راه‌اندازی می‌کند.
+
+\(\alpha\) حافظه خیلی کم است. چون به طور معمول فقط به بخشی از حافظه \lr{access} داریم که آن هم دائم تغییر نمی‌دهیم.
+
+در مثال گفته شد، اگر \(f\) مطابق با فناوری‌های قدیمی بود، توان خیلی کم می‌شد.
+
+نرمال مصرف توان، چندصد \lr{mW} است.
+
+\lr{Dynamic P Reduction}
+
+راه‌های کاهش با توجه به رابطه‌ی \(P_{\mathrm{sw}}=\alpha fCV_{\mathrm{DD}}^2\)
+
+۱) \lr{Activity Factor}
+
+اگر \(P_i\) احتمال یک بودن گره \(i\) باشد، احتمال صفر بودن آن \(\bar{P}_i=1-P_i\) است.
+\begin{equation}
+  \Rightarrow\quad \alpha_i=\bar{P}_i\times P_i
+  \label{eq:class-activity-68-1}
+\end{equation}
+اگر گره گذار نکند و در یک وضعیت ثابت باشد، یکی از \(P_i\) یا \(\bar{P}_i\) یک و \(\alpha_i=0\) است.
+
+ولی غیر از این، \(\alpha_i\) میزان فعالیت را نشان می‌دهد.
+
+\(\alpha\) را برحسب گیت‌ها (\lr{AND}، \lr{OR}، \(\ldots\)) می‌بینیم.
+
+\LectureSupplement{%
+\(\alpha_i=P_i(1-P_i)\) با فرض استقلال دو نمونه‌ی پیاپی به دست می‌آید. در حالت کلی \(\alpha_i=\Pr(X_{k-1}=0,\ X_k=1)\) است. مقایسه‌ی منطق و حافظه در مثال کتاب به تعداد ترانزیستورها، بار و نرخ فعالیت مفروض در همان مثال وابسته است
+\cite[\lr{sec. 5.2.1, ex. 5.1}]{weste}.
+}
+
+\section{کاهش فعالیت و قطع کلاک}
+\label{sec:lecture-clock-gating}
+\LecturePages{صفحات فیزیکی ۶۹ تا ۷۰ دست‌نویس}
+
+% Physical scan page 69.
+\label{scan:lecture-69}
+
+\par\nopagebreak[3]
+لچِ فعال‌ساز پیش از گیت قطع کلاک قرار دارد (شکل \ref{fig:weste-5-7-class-69}).
+\nopagebreak[4]
+\LectureDiagram{\includegraphics[width=60mm]{handwritten-notes/compiled/figures/weste-5-7.png}}{ثابت نگه داشتن فعال‌ساز در مدار قطع کلاک. شکل \secnum{۵.۷} کتاب \cite[صفحه‌ی چاپی ۱۸۶]{weste}.}{fig:weste-5-7-class-69}
+
+\lr{Dynamic p Reduction}
+
+۱) \lr{Activity Factor}
+
+دیتاهایی که از گیت‌های \lr{AND} و \lr{OR} منتشر می‌شوند، \(\alpha\) پایینی دارند: \(\alpha=0.1\).
+
+\(\alpha\) زمانی \lr{max} می‌شود که \(P_i\) و \(\bar{P}_i\) به هم نزدیک باشند.
+
+پس یک راه کاهش \(P_{\mathrm{sw}}\)، کاهش \(\alpha\) با تغییر \lr{logic} است.
+
+ـ راه‌حل برای کاهش \(\alpha\): \lr{Clock gating}
+
+\(\alpha=0\) کنیم برای بخش‌هایی از تراشه که از آنها استفاده نمی‌کنیم.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.1cm,y=.83cm]
+\node[draw,rounded corners=10pt,align=center,minimum width=1.7cm,minimum height=.9cm,anchor=west] (en) at (0,0) {\lr{Enable}\\\lr{logic}};
+\draw[->] (-.7,0)--(en.west);
+\draw (en.east)--(2.07,0);
+\draw (2.07,-.57) rectangle (2.58,.57);
+\node[below,align=center] at (2.325,-.57) {\lr{EN}\\\lr{Latch}};
+\draw (2.325,.64) circle (.07);
+\draw (2.325,.71)--(2.325,1.37) node[above] {\lr{Clk}};
+\draw (2.325,.98)--(3.25,.98)--(3.25,.27)--(3.8,.27);
+\draw (2.58,0)--(3.8,0);
+\draw (3.8,-.25)--(3.8,.56)--(4.22,.56).. controls (4.9,.56) and (4.9,-.25) ..(4.22,-.25)--cycle;
+\node[above] at (4.48,.65) {\lr{clock gater}};
+\draw (4.71,.155)--(5.47,.155)--(5.47,-.37);
+\draw (5.25,-1.16) rectangle (5.69,-.37);
+\draw (5.25,-.37)--(5.47,-.62)--(5.69,-.37) (4.85,-.8)--(5.25,-.8) (5.69,-.8)--(6.09,-.8);
+\node[below] at (5.47,-1.16) {\lr{Reg}};
+\end{tikzpicture}
+}{ساختار قطع کلاک در دست‌نویس \cite[صفحه‌ی فیزیکی ۶۹]{class-notes}.}{fig:class-clock-gating-69-1}
+\end{center}
+همراه کلاک یک گیت \lr{AND} داریم. ورودی \lr{AND} \(=1\)، کلاک می‌رود. زمانی که ورودی \lr{AND} \(=0\)، هرچه کلاک بزند، آن طرف کلاک نمی‌بینیم.
+
+و مهم باید باشد که بفهمیم کی کلاک فعال و کی غیرفعال باشد \(\longleftarrow\) \lr{Enable logic}.
+
+برای \lr{EN logic}، یک هزینه‌ای بابت \lr{overhead} مساحت می‌دهیم.
+
+وقتی این روش خوب است که ماژول به اندازه‌ی کافی بزرگ باشد. بزرگ‌تر از \lr{overhead} باشد که بصرفه، + کم‌استفاده باشد.
+
+مثال:
+\begin{equation}
+  \begin{array}{ll}
+\text{\lr{En Logic:}} & \text{\lr{Error detection}}\\
+\text{\lr{Reg:}} & \text{\lr{Error Correction}}
+\end{array}
+\left.\vphantom{\begin{array}{c}a\\a\end{array}}\right\}
+\ \text{\lr{Viterbi Coder}}
+  \label{eq:class-clock-gating-69-1}
+\end{equation}
+کم‌استفاده باید باشد که زمان زیادی در \lr{power} صرفه‌جویی شده باشد.
+
+\LectureReview{%
+مقدار \(\alpha\) به توزیع و هم‌بستگی سیگنال‌ها وابسته است. مقدار نزدیک به \(0.1\) یک نمونه برای بعضی گره‌های منطقی است. در \lr{Clock Gating}، فعال‌ساز باید در فاز حساس ثابت بماند تا پالس ناقص ایجاد نشود
+\cite[\lr{sec. 5.2.1, fig. 5.7}]{weste}.
+}
+
+% Physical scan page 70.
+\label{scan:lecture-70}
+\lr{dynamic P Reduction}
+
+۱) \lr{Activity Factor}
+
+علاوه بر اینکه \lr{En logic} یک \lr{Area overhead} دارد، مشکل بعدی این است که اگر قرار باشد ماژول بزرگ باشد، \lr{Clock gater} باید \lr{Load} زیادی را راه‌اندازی کند.
+
+مشکل بعدی \lr{Clock Skew} است.
+
+\lr{Skew}: اگر دو \lr{FF} در دو گوشه‌ی یک تراشه داشته باشیم، زمانی که \lr{FF} نزدیک‌تر لبه‌ی کلاک می‌بیند، با زمانی که \lr{FF} دورتر لبه‌ی کلاک می‌بیند، یکی نیست.
+\begin{equation}
+  \mathrm{Skew}=\Delta t\bigl(\text{\rl{زودترین \lr{clk}}}-
+ \text{\rl{دیرترین \lr{clk}}}\bigr)
+  \label{eq:class-clock-gating-70-1}
+\end{equation}
+
+\lr{jitter}: پریود کلاک \(T_{\mathrm{clk}}\bigl(1\pm \frac{x}{100}\bigr)\) شود. تغییرات دما، زمان و تغییرات همه است که باعث شود پریود کلاک تغییر کند.
+
+در این مدار مشکل \lr{Clk Skew} داریم. چون در مسیر کلاک یک گیت قرار گرفت با \lr{Fanout} زیاد، در نتیجه یا باید گیت بزرگ باشد یا چندتا \lr{buffer} سر راهش بگذاریم \(\longleftarrow\) یک \lr{delay} در مسیر کلاک اضافه می‌کند.
+
+پس الان در زمان \(T_0+\Delta t\) لبه‌ی کلاک را می‌بیند.
+
+نقش \lr{Latch}: \lr{Setup T} و \lr{Hold T} تعریف شد که در لبه‌های کلاک، کلاک را ببینیم. پس سیگنال \lr{Enabler} نمی‌تواند هر زمانی بیاد و باید با کلاک سنکرون شود (که تغییرات وسط یک بودن کلاک اتفاق می‌افتد را کاور کند). تغییرات سیگنال فقط در لحظه‌ی صفر بودن \lr{Clk} اتفاق بیفتد. با کلاک سنکرون می‌کنم \(\Longleftarrow\) یک \lr{Latch} سنکرون با لبه‌ی پایین‌رونده‌ی کلاک \(\Longleftarrow\) \lr{Enabler} با لبه‌ی پایین‌رونده‌ی کلاک سنکرون می‌شود.
+
+\LectureReview{%
+نماد \(x\) درصدِ تغییر دوره است، پس تغییر زمانی برابر \(\frac{xT_{\mathrm{clk}}}{100}\) است. \lr{Skew} اختلاف زمان رسیدن لبه‌ی متناظر به دو گره و \lr{Jitter} تغییر زمانیِ لبه‌ها نسبت به زمان مرجع است. لچِ فعال در سطح پایین، سیگنال فعال‌ساز را در سطح بالای کلاک ثابت نگه می‌دارد
+\cite[\lr{secs. 5.2.1, 10.2.5}]{weste}.
+}
+
+\LectureRoom{100pt}
+\section{کاهش ظرفیت و تنظیم ولتاژ و فرکانس}
+\label{sec:lecture-dvfs}
+\LecturePages{صفحات فیزیکی ۷۱ تا ۷۲ دست‌نویس}
+
+% Physical scan page 71.
+\label{scan:lecture-71}
+\lr{Dynamic P Reduction}
+
+۲) \lr{Capacitance}
+
+بخشی از ظرفیت خازنی را فرایند ساخت تعیین می‌کند. در طراحی دو دسته راهکار داریم.
+\begin{description}
+  \item[ظرفیت گیت] تعداد طبقه‌های منطقی یا اندازه‌ی گیت را کم کنیم.
+  \item[ظرفیت سیم] با \lr{Floorplan} مناسب مسیرهای اتصال را کوتاه کنیم. برای راه‌اندازی مسیرهای طولانی از بافر یا معکوس‌کننده استفاده کنیم.
+\end{description}
+۳) \lr{Voltage / Frequency}
+
+ـ قسمت‌هایی از تراشه را ولتاژش را کم کنیم تا توان کم شود. (ناحیه‌بندی تراشه)
+
+ـ \lr{Voltage domain}: هر ناحیه‌ای که ولتاژ خاص خودش را دارد.
+
+مشکل: ارتباط ناحیه‌ها باهم. اگر با \(V\) پایین‌تر، ناحیه‌ای با \(V\) بالاتر را راه‌اندازی کنیم، خطا می‌خورد (\lr{Noise margine})، یا برعکس ولتاژ زیاد بدهیم.
+
+برای دیدن مسیرهای کشش به پایین و بالا در \lr{Level Converter}، دو گره \(X\) و \(Y\) را در شکل \ref{fig:source-weste-5-15} دنبال می‌کنیم.
+\nopagebreak[4]
+\begin{center}
+\LectureDiagram{\includegraphics[width=4.25cm]{handwritten-notes/compiled/figures/weste-5-15.png}}{مبدل سطح از ناحیه‌ی کم‌ولتاژ به پرولتاژ. شکل \secnum{۵.۱۵} کتاب \cite[صفحه‌ی چاپی ۱۹۰]{weste}.}{fig:source-weste-5-15}
+\end{center}
+\begin{enumerate}
+  \item اگر \(A=0\) باشد، \(N_1\) خاموش و \(N_2\) روشن است. \(N_2\) گره \(Y\) را پایین می‌کشد و \(P_1\) روشن می‌شود. در نتیجه \(X\) یک و \(Y\) صفر است.
+  \item اگر \(A=1\) باشد، \(N_1\) روشن می‌شود و \(X\) را به صفر می‌رساند. \(P_2\) روشن می‌شود و \(Y\) به \(V_{\mathrm{DDH}}\) می‌رسد. به تعبیر کلاس، یکِ ضعیفِ \(V_{\mathrm{DDL}}\) داده‌ایم و یکِ قویِ \(V_{\mathrm{DDH}}\) گرفته‌ایم.
+\end{enumerate}
+
+این مدار شش ترانزیستور سربار دارد. استفاده از مبدل سطح در گذار از ناحیه‌ی کم‌ولتاژ به پرولتاژ، از نظر مساحت و توان هزینه دارد.
+
+\LectureSupplement{%
+مبدلِ شکل، ورودیِ ناحیه‌ی کم‌ولتاژ را به خروجیِ ناحیه‌ی پُرولتاژ تبدیل می‌کند. در گذارِ معکوس میان ناحیه‌ها نیز باید تحمل ولتاژِ ورودی، سازگاری سطح منطقی و قیدهای زمانی گیرنده بررسی شوند
+\cite[\lr{sec. 5.2.3.1, figs. 5.14–5.15}]{weste}.
+}
+
+% Physical scan page 72.
+\label{scan:lecture-72}
+\lr{Dynamic P Reduction}
+
+۳) \lr{Voltage / frequency}
+
+ـ \lr{DVFS / DVS}:
+
+در بحث ناحیه‌بندیِ ولتاژ، \(V_{\mathrm{DD}}\) هر بلوک ثابت بود. اینجا ایده این است که ولتاژ را حین کار، با توجه به بارِ پردازشی تغییر دهیم. در شکل \ref{fig:source-weste-5-17}، مسیرهای \lr{Workload} و \lr{Temperature} به کنترل‌کننده و مسیرهای \lr{Voltage Control} و \lr{Freq Control} از کنترل‌کننده می‌روند.
+\nopagebreak[4]
+\begin{center}
+\LectureDiagram{\includegraphics[width=7.0cm]{handwritten-notes/compiled/figures/weste-5-17.png}}{مسیرهای تنظیم ولتاژ و فرکانس در سیستم \lr{DVS}. شکل \secnum{۵.۱۷} کتاب \cite[صفحه‌ی چاپی ۱۹۱]{weste}.}{fig:source-weste-5-17}
+\end{center}
+منطق اصلی \(V_{\mathrm{DD}}\) و فرمان فرکانس \(f\) را می‌گیرد. در دست‌نویس آمده که بر اساس شرایط سیستم یا فرمان کاربر، \(f\) و \(D\) تنظیم می‌شوند.
+
+\LectureReview{در جمله‌ی دست‌نویس \(D\) تعریف نشده است. در مدار همان صفحه و در شکل \ref{fig:source-weste-5-17}، کنترل‌کننده فرکانس و ولتاژ تغذیه را تعیین می‌کند. خواندن \(D\) به‌عنوان فرمانی مستقل، با سیگنال‌های نشان‌داده‌شده در شکل سازگار نیست \cite[صفحه‌ی چاپی ۱۹۱، بخش \secnum{۵.۲.۳.۲}]{weste}.}
+
+\lr{Switching Regu} یک مدار آنالوگ است و کارش این است که با \lr{pwm} یک ولتاژ ورودی می‌گیرد و یک \(V_{\mathrm{out}}\) فیکس می‌دهد. می‌توان آن را \lr{adjustable} کرد، یعنی سطح ولتاژ را کم و زیاد کنیم \(\longleftarrow\) کنترلر \lr{DVFS / DVS}.
+
+کنترلر برحسب \lr{Load}، تشخیص و فرمان می‌دهد به رگولاتور که \(V_{\mathrm{DD}}\) را کم یا زیاد کند.
+
+\lr{Temp} هم اگر زیاد باشد، مصرف توان زیاد بوده \(\Longleftarrow\) \(V\) و \(f\) را کاهش داد.
+
+\lr{Static power}
+
+جریان نشتی توان می‌بلعد در \lr{off devices}.
+
+\lr{High \(V_t\)}: مقدار \lr{Leakage} کمتر چون \(V_t\) بالاتری دارند. جاهایی که کمتر تغییرات داریم (\lr{Static power} عمده است) مثل حافظه‌ها، از \lr{H \(V_t\)} استفاده می‌کنیم.
+
+\LectureSupplement{%
+در شکل کتاب، کنترلر با اطلاعات بار کاری و دما فرکانس و ولتاژ مناسب را تعیین می‌کند. فرکانس از مسیر \lr{Freq Control} و ولتاژ از مسیر \lr{Voltage Control} به رگولاتور تنظیم می‌شود
+\cite[\lr{sec. 5.2.3.2, fig. 5.17}]{weste}.
+}
+
+\section{قطع تغذیه و هزینه‌های خاموش و روشن کردن}
+\label{sec:lecture-power-gating}
+\LecturePages{صفحات فیزیکی ۷۳ تا ۷۵ دست‌نویس}
+
+% Physical scan page 73.
+\label{scan:lecture-73}
+\lr{Static power}
+
+\lr{Power gating}
+
+قطع منبع تغذیه.
+
+مزیت اصلی این روش به \lr{Clock gating} این است که این \lr{Static power} ندارد.
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.35cm,y=1.12cm]
+\draw (-.65,2.46)--(4.1,2.46);
+\node[above] at (-.37,2.46) {$V_{\mathrm{DD}}$};
+\draw (-.05,1.37)--(3.55,1.37)--(3.55,1.6) (1.69,1.37)--(1.69,.99);
+\node[right] at (1.69,1.2) {$V_{\mathrm{DDV}}$};
+\foreach \x in {0,1.23,2.47,3.55}{
+  \begin{scope}[shift={(\x,0)}]
+  \draw (0,2.46)--(0,2.2)--(-.21,2.2)--(-.21,1.6)--(0,1.6)--(0,1.37);
+  \draw (-.32,1.6)--(-.32,2.07) (-.39,1.85) circle (.07);
+  \draw (-.46,1.85)--(-.57,1.85);
+  \end{scope}
+}
+\draw (-.57,1.85)--(-1.35,1.85) node[left] {\lr{sleep}};
+\draw (-.57,1.85)--(-.57,2.02)--(2.98,2.02)--(2.98,1.85);
+\foreach \x in {1.23,2.47}{\draw (\x-.57,2.02)--(\x-.57,1.85);}
+\draw[->] (4.1,2.46) to[out=-70,in=8] (3.77,2.18);
+\node[anchor=west,align=center] at (4.2,2.35) {\lr{header switch}\\\lr{Transistor}};
+\draw (.76,-.55) rectangle (2.65,.99);
+\node[align=center,font=\small] at (1.71,.21) {\lr{Power}\\\lr{gated}\\\lr{block}};
+\draw (1.71,-.55)--(1.71,-.81) node[ground]{};
+\draw (.04,.68)--(.76,.68) (.04,-.26)--(.76,-.26);
+\node at (.17,.23) {$\vdots$};
+\node[left] at (-.12,.23) {\lr{Inputs}};
+\draw (2.65,.67)--(3.71,.67) (2.65,-.27)--(3.71,-.27);
+\foreach \y in {.72,-.2}{
+  \begin{scope}[shift={(3.71,\y)}]
+  \draw (0,-.35)--(0,.35)--(.25,.35).. controls (.95,.35) and (.95,-.35)..(.25,-.35)--cycle;
+  \draw (.77,0)--(1.11,0);
+  \end{scope}
+}
+\draw (4.12,1.27)--(3.39,1.27)--(3.39,.89)--(3.71,.89)
+  (3.39,.89)--(3.39,-.02)--(3.71,-.02);
+\node[right] at (4.12,1.27) {$\overline{\text{\lr{sleep}}}$};
+\node at (4.74,.26) {$\vdots$};
+\node[right] at (4.91,.26) {\lr{outputs}};
+\node[below,align=center] at (4,-.6) {\lr{output}\\\lr{Isolation}};
+\end{tikzpicture}
+}{قطع تغذیه با ترانزیستور سری در مسیر تغذیه \cite[صفحه‌ی فیزیکی ۷۳]{class-notes}.}{fig:class-power-gating-73-1}
+\end{center}
+در \lr{Clk gating} توان استاتیک تغییری نمی‌کند. ولی در اینجا هم توان استاتیک و هم دینامیک را از بین بردیم.
+
+سر راه تغذیه‌ی \(V_{\mathrm{DD}}\) سوئیچ می‌گذاریم. برای سوئیچ می‌توان یک \lr{pMOS} خیلی بزرگ گذاشت که تمام جریان لازم را بدهد که سایز خیلی بزرگ می‌شود. یا راه‌حل منطقی‌تر: موازی کردن چند \lr{pMOS}.
+
+از ترانزیستور \lr{pMOS} باید استفاده کنیم به خاطر \lr{\(V_t\) drop} که ۱ را خوب عبور می‌دهد.
+
+یک مدار اضافه \lr{output Isolation} می‌گذاریم سر راه خروجی‌ها چون می‌خواهیم مطمئن شویم که زمانی خروجی را ببینیم که \lr{Valid} باشد.
+
+ممکن است خروجی نامعتبر بدهد چون زمانی که تغذیه وصل شد و مدار بالا آمد، لزوماً با \lr{Known State} بالا نمیاد.
+
+(در مدارات ترتیبی، علاوه بر ورودی به \lr{State} قبلی هم وابسته است. در اینجا نمی‌دانیم \lr{State} قبلی چیست مگر اینکه برای \lr{FF}ها یا \lr{Latch}ها ریست گذاشته باشیم که موقعی که بالا میاد، با \lr{State \(=0\)} بیاد که می‌گوییم \lr{Known State}) \(\longleftarrow\) هزینه داره.
+\begin{equation}
+  \begin{aligned}
+ \text{\lr{output}}=0 &\longleftarrow \text{\lr{Sleep}}=1\\
+ \text{\rl{انتقال خروجی}} &\longleftarrow \text{\lr{Sleep}}=0
+ \end{aligned}
+  \label{eq:class-power-gating-73-1}
+\end{equation}
+
+\LectureReview{%
+\lr{Power Gating} جریان نشتیِ بلوک خاموش را کاهش می‌دهد. کلید خاموش، منطقِ همیشه‌روشن و مدار نگهدارنده می‌توانند نشتی داشته باشند. \lr{Isolation} اعتبار مرز بلوک را در خاموشی برقرار می‌کند. حفظ وضعیت داخلی به \lr{Retention} یا مقداردهی دوباره نیاز دارد
+\cite[\lr{sec. 5.3.2}]{weste}.
+}
+
+% Physical scan page 74.
+\label{scan:lecture-74}
+\lr{Static power}
+
+\lr{power gating}
+
+چالش‌های روش:
+
+با وجودی که ترانزیستور \lr{pMOS} گذاشتیم، در دنیای واقعی \lr{drop} کاملاً صفر نیست و مقدار کمی \lr{Voltage drop} داریم \(\longleftarrow\) \(V_{\mathrm{DDV}}\ne V_{\mathrm{DD}}\).
+
+ترانزیستور روشن مقاومت \(R_{\mathrm{ON}}\) دارد. با افزایش جریان، افت روی این مقاومت بیشتر و ولتاژ تغذیه‌ی مؤثر بلوک کمتر می‌شود. کاهش ولتاژ، تأخیر را بیشتر و فرکانس قابل‌دستیابی را کمتر می‌کند.
+
+راه‌حل: استفاده از ترانزیستورهای عریض‌تر (ولی باز هم هزینه‌ی \lr{area}).
+
+\LectureQuestion{با چه نرخی می‌خواهیم بلوک را خاموش یا روشن کنیم؟}
+هر بار گذار میان حالت روشن و خاموش سهمی در توان دینامیک دارد.
+
+اگر برای کاهش افت ولتاژ، ترانزیستور عریض‌تری به کار ببریم، شارژ و دشارژ این ظرفیت‌ها هنگام روشن و خاموش شدن به توان سوئیچینگ می‌افزاید.
+
+سر راه خروجی‌ها یک \lr{delay} اضافه کردیم.
+
+
+\LectureQuestion{وقتی بلوک خاموش شده، ورودی‌های آن از کجا می‌آیند؟}
+ بقیه مدار که \lr{off} نیستند. پس می‌توان در ورودی ولتاژ داشت که می‌تواند به ترانزیستور آسیب بزند.
+
+اگر مداری که قراره خاموش بشه به اندازه کافی بزرگ باشد که نسبت \lr{overhead area} به نسبت \lr{area} کل پایین باشد، می‌ارزد.
+
+اگر مدار در مسیر بحرانی نباشد، \lr{delay} اضافه شده مهم نیست.
+
+اگر \lr{rate} خاموشی / روشن کم باشد، \(P_{\mathrm{dyn}}\) اندک است.
+
+\LectureSupplement{%
+افت ولتاژ روی کلید روشن تقریباً \(I R_{\mathrm{on}}\) است. بزرگ‌تر کردن کلید افت را کاهش می‌دهد و ظرفیت و مساحت را زیاد می‌کند. روشن‌کردن بلوک جریان شارژ شبکه‌ی مجازی ایجاد می‌کند و مدت خاموشی باید هزینه‌ی خاموش و روشن کردن را جبران کند
+\cite[\lr{sec. 5.3.2}]{weste}.
+}
+
+% Physical scan page 75.
+\label{scan:lecture-75}
+مقایسه‌ی \lr{Clk gating} و \lr{Power gating}:
+
+برای بخش‌های بیرونی مدار، \lr{power gating} بهتر جواب می‌دهد، مثل \lr{External GPU}.
+
+ولی درون تراشه‌ها کمتر از \lr{power gating} استفاده می‌شود.
+
+\medskip\hrule\medskip
+
+\lr{Chap7: process Variation}
+\begin{center}
+\LectureDiagram{%
+\begin{tikzpicture}[x=1.15cm,y=.85cm]
+\node[anchor=west] at (4.5,0) {\lr{Variation}};
+\draw (4.32,0)--(4.32,-3.54);
+\draw[->] (4.32,0)--(3.87,0);
+\draw[->] (4.32,-2.36)--(3.87,-2.36);
+\draw[->] (4.32,-3.54)--(3.87,-3.54);
+\node[anchor=east,align=center] at (3.8,-.05) {\lr{process}\\\rl{(فرآیند ساخت)}};
+\node[anchor=east] at (3.8,-2.36) {\rl{محیط}};
+\node[anchor=east] at (3.8,-3.54) {\lr{aging}\quad\rl{به واسطه‌ی گذار زمان}};
+\node[anchor=east,align=right] at (1.54,-.48) {$V_t$\\\rl{طول کانال}\\\rl{ابعاد \lr{Interconnect}}};
+\node at (1.76,-.48) {$\left.\vphantom{\begin{matrix}a\\a\\a\end{matrix}}\right\}$};
+\node[anchor=east,align=right] at (1.54,-2.52) {\lr{Voltage}\\\lr{Temp}};
+\node at (1.76,-2.5) {$\left.\vphantom{\begin{matrix}a\\a\end{matrix}}\right\}$};
+\end{tikzpicture}
+}{مقایسه‌ی محدوده‌ی اثر قطع کلاک و قطع تغذیه \cite[صفحه‌ی فیزیکی ۷۵]{class-notes}.}{fig:class-power-gating-75-1}
+\end{center}
+
+\lr{Process Variation}
+
+الف) \(V_t\): دلایل تغییر عبارتند از:
+
+ـ \lr{dopants}ها همه یکجا و ثابت نیستند و بعضی‌ها بیشتر یا کمتر است. انحراف معیار موقعیت \lr{dopants}ها نسبت عکس دارد با مساحت. هرچه مساحت کمتر می‌شود \(\longleftarrow\) \lr{Standard deviation} بزرگ‌تر می‌شود.
+
+ب) طول کانال: قرار بوده طول کانال یه مقدار مشخصی باشد ولی دقیق آن نیست.
+
+\lr{ACLV}: این سیستماتیک است. دستگاهی که قرار بوده لایه لایه بردارد، به جای ۷ مثلاً \num{7.1} بوده \(\longleftarrow\) برای همه‌ی تراشه این اتفاق میفتد.
+
+\LectureReview{%
+\lr{Power Gating} در داخل تراشه نیز برای بلوک‌های دارای زمان بیکاری به کار می‌رود. در مدل نوسان تصادفی آلایش، انحراف معیار تغییر آستانه تقریباً با \(\frac{1}{\sqrt{WL}}\) متناسب است. این وابستگی برای سازوکارهای دیگر باید جداگانه بررسی شود
+\cite[\lr{secs. 5.3.2, 7.5.2}]{weste}.
+}

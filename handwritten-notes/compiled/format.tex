@@ -1,0 +1,83 @@
+% !TeX root = ../lecture-notes.tex
+% Shared formatting for the lecture notes, after notes/common/settings.tex.
+\definecolor{LectureReview}{HTML}{A12626}
+\definecolor{LectureSupplementBackground}{HTML}{EDF6FC}
+\definecolor{LectureSupplementInk}{HTML}{152D3E}
+\definecolor{LectureSourceInk}{HTML}{4B5563}
+
+\newcommand{\LecturePages}[1]{%
+  \par\noindent{\small\textcolor{LectureSourceInk}{#1}}\par\nopagebreak[4]%
+}
+\newcommand{\LectureRoom}[1]{%
+  \par
+  \ifdim\pagegoal<\maxdimen
+    \ifdim\dimexpr\pagegoal-\pagetotal\relax<#1\relax
+      \newpage
+    \fi
+  \fi
+}
+\newcommand{\LectureQuestion}[1]{%
+  \par\medskip\noindent\textbf{پرسش کلاس}\enspace\textbf{#1}%
+  \par\nopagebreak[4]%
+}
+\newcommand{\LectureReview}[1]{%
+  \par\nopagebreak[4]\noindent%
+  \textcolor{LectureReview}{\textbf{نیازمند بررسی}}\enspace #1\par%
+}
+\newcommand{\LectureSupplement}[1]{%
+  \par\medskip\noindent
+  \begingroup
+  \setlength{\fboxsep}{9pt}%
+  \colorbox{LectureSupplementBackground}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \small\color{LectureSupplementInk}%
+      \textbf{نکتۀ تکمیلی}\par\smallskip #1%
+    }%
+  }%
+  \endgroup\par\medskip
+}
+
+% Match the complete study notes' localized counter values in PDF bookmarks.
+\makeatletter
+\newcommand{\LectureBookmarkCounter}[1]{%
+  \expandafter\LectureBookmarkDigits\number\value{#1}\@nil
+}
+\def\LectureBookmarkDigits#1{%
+  \ifx#1\@nil
+  \else
+    \ifcase#1۰\or۱\or۲\or۳\or۴\or۵\or۶\or۷\or۸\or۹\fi
+    \expandafter\LectureBookmarkDigits
+  \fi
+}
+\newcommand{\LectureContents}{%
+  \section*{\contentsname}%
+  \pdfbookmark[0]{\contentsname}{lecture-contents}%
+  \@starttoc{toc}%
+}
+\newsavebox{\LectureDiagramBox}
+\newcommand{\LectureDiagram}[3]{%
+  \par\medskip\noindent
+  \begin{minipage}{\linewidth}
+    \setRTL
+    \centering
+    \sbox{\LectureDiagramBox}{#1}%
+    \ifdim\wd\LectureDiagramBox>\linewidth
+      \resizebox{\linewidth}{!}{\usebox{\LectureDiagramBox}}%
+    \else
+      \usebox{\LectureDiagramBox}%
+    \fi
+    \setpersianfont
+    \def\@captype{figure}%
+    \caption{#2}%
+    \label{#3}%
+  \end{minipage}%
+  \par\medskip
+}
+\renewcommand{\@pnumwidth}{3em}
+\renewcommand{\@tocrmarg}{4em}
+\makeatother
+\renewcommand{\thechapter}{\texorpdfstring{\arabic{chapter}}{\LectureBookmarkCounter{chapter}}}
+\renewcommand{\thesection}{%
+  \texorpdfstring{\secnum{\arabic{chapter}.\arabic{section}}}%
+    {\LectureBookmarkCounter{chapter}.\LectureBookmarkCounter{section}}%
+}
