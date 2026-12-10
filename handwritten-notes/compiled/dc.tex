@@ -56,26 +56,29 @@
 
 % Physical scan page 41.
 \label{scan:lecture-41}
-\textbf{\lr{pMOS operation}}
+\subsection{ناحیه‌های کاری قطعه‌ی بالاکش}
 
 \noindent\(\begin{aligned}
  I_{\mathrm{sat}-p}&=\frac{k_p}{2}(\lvert V_{gs}\rvert-\lvert V_{tp}\rvert)^2\\
  &=\frac{k_p}{2}\,(V_{DD}-V_{\mathrm{in}}-V_t)\quad(V_{tp}=V_{tn})
 \end{aligned}\)
 
-\begin{equation}
-  \begin{array}{ccc}
-\text{\lr{\textbf{Cutoff}}} & \text{\lr{\textbf{Linear}}} & \text{\lr{\textbf{Saturated}}}\\
-\hline
-V_{gsp}>V_{tp} & V_{gsp}<V_{tp} & V_{gsp}<V_{tp}\\
-V_{\mathrm{in}}>V_{DD}+V_{tp} &
-V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
- & V_{dsp}>V_{gsp}-V_{tp} & V_{dsp}<V_{gsp}-V_{tp}\\
- & V_{\mathrm{out}}>V_{\mathrm{in}}-V_{tp} &
- V_{\mathrm{out}}<V_{\mathrm{in}}-V_{tp}
-\end{array}
-  \label{eq:class-inverter-transfer-41-1}
-\end{equation}
+شرط‌های سه ناحیه‌ی کاری از دست‌نویس در جدول \ref{tab:lecture-pmos-regions} آمده‌اند.
+\begin{table}[!ht]
+  \centering
+  \caption{شرط‌های ناحیه‌های کاری قطعه‌ی بالاکش در دست‌نویس \cite[صفحه‌ی فیزیکی ۴۱]{class-notes}.}
+  \label{tab:lecture-pmos-regions}
+  \begin{tabular}{@{}ccc@{}}
+    \toprule
+    \lr{Cutoff} & \lr{Linear} & \lr{Saturation}\\
+    \midrule
+    \(V_{gsp}>V_{tp}\) & \(V_{gsp}<V_{tp}\) & \(V_{gsp}<V_{tp}\)\\
+    \(V_{\mathrm{in}}>V_{DD}+V_{tp}\) & \(V_{\mathrm{in}}<V_{DD}+V_{tp}\) & \(V_{\mathrm{in}}<V_{DD}+V_{tp}\)\\
+     & \(V_{dsp}>V_{gsp}-V_{tp}\) & \(V_{dsp}<V_{gsp}-V_{tp}\)\\
+     & \(V_{\mathrm{out}}>V_{\mathrm{in}}-V_{tp}\) & \(V_{\mathrm{out}}<V_{\mathrm{in}}-V_{tp}\)\\
+    \bottomrule
+  \end{tabular}
+\end{table}
 \begin{equation}
   \text{\lr{pMOS}}\quad\left\{
   \begin{aligned}
@@ -87,22 +90,25 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 برای \lr{pMOS} با قدرمطلق مثل \lr{nMOS} می‌شود، از روی
 \(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\).
 
-\textbf{\lr{(VTC) Voltage Transfer characteristics}}
+\subsection{مشخصه‌ی انتقال و ناحیه‌های کاری}
 منحنی \fbox{\rl{\(V_{\mathrm{out}}\) نسبت به \(V_{\mathrm{in}}\)}}
 به ازای \(V_{\mathrm{in}}=0\): \lr{nMOS} قطع و \lr{pMOS} خطی
-\(\Leftarrow\) \(V_{\mathrm{out}}=V_{DD}\).\\
+است و \(V_{\mathrm{out}}=V_{DD}\) می‌شود.
 \(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\)
 
 \begin{minipage}[c]{0.54\linewidth}
 \centering\small
-\(\begin{array}{c|c|c}
-      \mathrm{Region}&\mathrm{nMOS}&\mathrm{pMOS}\\ \hline
-      \mathrm{A}&\mathrm{Cutoff}&\mathrm{Linear}\\
-      \mathrm{B}&\mathrm{Saturat}&\mathrm{Linear}\\
-      \mathrm{C}&\mathrm{Saturation}&\mathrm{Saturation}\\
-      \mathrm{D}&\mathrm{Linear}&\mathrm{Saturation}\\
-      \mathrm{E}&\mathrm{Linear}&\mathrm{Cutoff}
-    \end{array}\)
+\begin{tabular}{@{}cll@{}}
+  \toprule
+  ناحیه & \lr{nMOS} & \lr{pMOS}\\
+  \midrule
+  \lr{A} & \lr{Cutoff} & \lr{Linear}\\
+  \lr{B} & \lr{Saturation} & \lr{Linear}\\
+  \lr{C} & \lr{Saturation} & \lr{Saturation}\\
+  \lr{D} & \lr{Linear} & \lr{Saturation}\\
+  \lr{E} & \lr{Linear} & \lr{Cutoff}\\
+  \bottomrule
+\end{tabular}
 
 \lr{A}\quad \(\left\{\begin{smallmatrix}
         V_{gs}=V_{DD}\\
@@ -111,14 +117,14 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 \end{minipage}
 \begin{minipage}[c]{0.43\linewidth}
 \centering
-\LectureDiagram{\includegraphics[width=\linewidth]{handwritten-notes/compiled/figures/weste-2-26-c.png}}{مشخصه‌ی انتقال و ناحیه‌های کاری معکوس‌کننده. بخش \lr{(c)} شکل \secnum{۲.۲۶} کتاب \cite[صفحه‌ی چاپی ۸۹]{weste}.}{fig:source-weste-2-26-c}
+\LectureDiagram{\includegraphics[width=\linewidth]{handwritten-notes/compiled/figures/weste-2-26-c.png}}{ناحیه‌های کاری معکوس‌کننده. شکل \secnum{۲.۲۶}، بخش \lr{(c)} \cite[صفحه‌ی چاپی ۸۹]{weste}.}{fig:source-weste-2-26-c}
 \end{minipage}\par
 
 \textbf{توجه)} در ناحیه‌ی \lr{C} که داریم \(V_{\mathrm{in}}=\frac{V_{DD}}{2}\)، یعنی به ازای \(V_{\mathrm{in}}\) ثابت،
 هر ولتاژی در خروجی می‌توان دید. یعنی به ازای یک \(V_{\mathrm{in}}\) مشخص، نمی‌دانیم
-\(V_{\mathrm{out}}\) چیست \(\Leftarrow\) هیچ کنترلی روی \lr{device} نداریم \(\Leftarrow\) \lr{Inverter} ناپایدار.
+\(V_{\mathrm{out}}\) چیست. در تعبیر کلاس، خروجی قطعه در این وضعیت تعیین نمی‌شود و معکوس‌کننده ناپایدار است.
 
-\LectureReview{%
+\LectureReview[۴۱][توان دوم در جریان اشباع قطعه‌ی بالاکش]{%
 سطر دوم یادآوری باید توان دوم داشته باشد. با \(\lvert V_{tp}\rvert=V_{tn}=V_t\)، قدرمطلق جریان اشباع \lr{pMOS} برابر \(\frac{k_p}{2}(V_{DD}-V_{\mathrm{in}}-V_t)^2\) است. در ناحیه‌ی \lr{C}، همان‌طور که در شکل دیده می‌شود، خط عمودی نتیجه‌ی فرض جریان اشباع مستقل از \(V_{ds}\) است. با مدولاسیون طول کانال، شیب بزرگ و محدود می‌شود
 \cite[\lr{secs. 2.2, 2.5.1, figs. 2.26(c), 2.27}]{weste}.
 }
@@ -146,22 +152,18 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 
 اگر \(\frac{k_p}{k_n}\ne1\) باشد، منحنی متناسب با مقدار این نسبت به راست یا چپ جابه‌جا می‌شود.
 
-\noindent\LectureDiagram{%
-\begin{tikzpicture}[semithick]
-  \node[anchor=east,inner sep=0pt] at (11.5,0.62) {\rl{\(\frac{k_p}{k_n}>1\): شیفت به راست}};
-  \node[anchor=east,inner sep=0pt] at (11.5,-0.25) {\rl{\(\frac{k_p}{k_n}<1\): شیفت به چپ}};
-  \node[anchor=west] at (12.68,0.62) {\rl{برای}};
-  \draw[->] (12.58,0.62)--(11.62,0.62);
-  \draw[->] (12.30,0.62)--(12.30,-0.25)--(11.62,-0.25);
-\end{tikzpicture}
-}{ناحیه‌های مشخصه‌ی انتقال در یادداشت کلاس \cite[صفحه‌ی فیزیکی ۴۲]{class-notes}.}{fig:class-inverter-transfer-42-1}
+جهت جابه‌جایی منحنی در شکل \ref{fig:weste-2-28-class-42} را با این دو حالت دنبال می‌کنیم \cite[صفحه‌ی فیزیکی ۴۲]{class-notes}.
+\begin{description}
+  \item[\(\frac{k_p}{k_n}>1\)] منحنی به راست جابه‌جا می‌شود.
+  \item[\(\frac{k_p}{k_n}<1\)] منحنی به چپ جابه‌جا می‌شود.
+\end{description}
 
 در حالت معمول، مطلوب است که \lr{Inverter} متقارن باشد یعنی
 \(\frac{k_p}{k_n}=1\)\\
-\(\Leftarrow\) \(W_p=2W_n\)
+و \(W_p=2W_n\) است.
 اگر غیر این باشد می‌گوییم \lr{Skewed gate}.
 
-\textbf{\lr{Noise Margins}}
+\subsection{اتصال دو معکوس‌کننده و نویز}
 یکی از امتیازات مدارات دیجیتال، تحمل‌پذیری بیشتر آن در مقابل اختلال است.
 
 اگر فرض کنیم که دو گیت \lr{Inverter} را پشت سر هم داریم:
@@ -181,7 +183,7 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 \(V_{\mathrm{IH}}\) را کمترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۱ منطقی.\\
 \(V_{\mathrm{IL}}\) را بیشترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۰ منطقی.
 
-\LectureReview{%
+\LectureReview[۴۲][قرارداد علامت و نقطه‌ی میانی مشخصه]{%
 با قرارداد \(V_{dsp}=V_{\mathrm{out}}-V_{DD}\)، عبارت \(V_{DD}-V_{\mathrm{out}}\) برابر \(\lvert V_{dsp}\rvert\) است. نقطه‌ی میانی \(\frac{V_{DD}}{2}\) در مدل متقارن علاوه بر برابریِ \(k_n,k_p\)، به برابری قدرمطلق آستانه‌ها نیاز دارد. افزایش \(\frac{k_p}{k_n}\) آستانه‌ی سوئیچینگ را بالا می‌برد. \(W_p=2W_n\) تقریبِ نسبت تحرک دو به یک است
 \cite[\lr{secs. 2.5.1–2.5.3, figs. 2.26–2.29}]{weste}.
 }
@@ -199,7 +201,6 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 \nopagebreak[4]
 \LectureDiagram{\includegraphics[width=105mm]{handwritten-notes/compiled/figures/weste-2-29.png}}{دامنه‌ی ترازهای منطقی و تعریف حاشیه‌های نویز. شکل \secnum{۲.۲۹} کتاب \cite[صفحه‌ی چاپی ۹۱]{weste}.}{fig:weste-2-29-class-43}
 
-\textbf{\lr{Noise Margins}}
 بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\) را \lr{Indeterminate Region} (ناحیه‌ی نامشخص)
 می‌گیریم.
 
@@ -225,7 +226,7 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
 ۳. تعریف فاصله‌ی معقول بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)
 (\lr{undefined Region} مناسب).
 
-\LectureReview{%
+\LectureReview[۴۳][ترتیب تفریق در حاشیه‌ی نویز بالا]{%
 در سطر \lr{High} ترتیب تفریق وارونه است. طبق کتاب، \(NM_{\mathrm{H}}=V_{\mathrm{OH}}-V_{\mathrm{IH}}\) و \(NM_{\mathrm{L}}=V_{\mathrm{IL}}-V_{\mathrm{OL}}\). حاشیه‌ی بزرگ‌تر، تحمل نویز بیشتر می‌دهد. در ناحیه‌ی بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)، تفسیر منطقی خروجی تضمین‌شده نیست. بازفرستادن سیگنال به وجود مدار یا پروتکل جداگانه نیاز دارد
 \cite[\lr{sec. 2.5.3, eqs. (2.58)–(2.59)}]{weste}.
 }

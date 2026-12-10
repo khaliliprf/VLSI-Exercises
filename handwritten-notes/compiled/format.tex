@@ -20,10 +20,15 @@
   \par\medskip\noindent\textbf{پرسش کلاس}\enspace\textbf{#1}%
   \par\nopagebreak[4]%
 }
-\newcommand{\LectureReview}[1]{%
+\NewDocumentCommand{\LectureReview}{o o m}{%
   \par\nopagebreak[4]\noindent%
-  \textcolor{LectureReview}{\textbf{نیازمند بررسی}}\enspace #1\par%
+  \IfValueT{#2}{%
+    \phantomsection
+    \addcontentsline{lrv}{section}{#2\protect\LectureReviewScan{#1}}%
+  }%
+  \textcolor{LectureReview}{\textbf{نیازمند بررسی}}\enspace #3\par%
 }
+\newcommand{\LectureReviewScan}[1]{\enspace{\small\textcolor{LectureSourceInk}{(اسکن #1)}}}
 \newcommand{\LectureSupplement}[1]{%
   \par\medskip\noindent
   \begingroup
@@ -53,6 +58,13 @@
   \section*{\contentsname}%
   \pdfbookmark[0]{\contentsname}{lecture-contents}%
   \@starttoc{toc}%
+}
+\newcommand{\LectureReviewContents}{%
+  \clearpage
+  \section*{فهرست موارد نیازمند بررسی}%
+  \pdfbookmark[0]{فهرست موارد نیازمند بررسی}{lecture-review-contents}%
+  \noindent شماره‌ی کنار هر عنوان، صفحه‌ی فیزیکی اسکن است. شماره‌ی انتهای سطر، صفحه‌ی جزوه را نشان می‌دهد.\par
+  {\small\setlength{\baselineskip}{12pt}\@starttoc{lrv}}%
 }
 \newsavebox{\LectureDiagramBox}
 \newcommand{\LectureDiagram}[3]{%

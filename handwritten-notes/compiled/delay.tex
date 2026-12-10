@@ -8,7 +8,6 @@
 
 % Physical scan page 44.
 \label{scan:lecture-44}
-\textbf{\lr{Delay Estimation}}
 
 \lr{Step Response} که حل معادله دیفرانسیل (به ازای ورودی پله) برای محاسبه تأخیر
 است، فقط \lr{1\textsuperscript{st} order RC Res} را می‌دهد.
@@ -31,22 +30,20 @@
 به اینکه جریان و ولتاژ تغییر می‌کنند، \lr{Average} آنها را در نظر می‌گیریم.
 که \(R\) را محاسبه نمی‌کنیم و مقدارش را داریم.
 
-\noindent\begin{latin}
-\centering
-\LectureDiagram{%
-\begin{tikzpicture}[semithick]
-  \node[anchor=west] at (0,0) {For 65 nm};
-  \draw[->] (2.22,0) to[out=0,in=180] (2.52,0.28)
-    to[out=70,in=180] (2.91,0.64);
-  \draw[->] (2.22,0) to[out=0,in=180] (2.52,-0.28)
-    to[out=-70,in=180] (2.91,-0.64);
-  \node[anchor=west] at (3.12,0.64)
-    {\(C:\ 1\,\frac{\mathrm{fF}}{\mu}\mathrm{m}\;\rightarrow\) For \(\frac{W}{L}=1\)};
-  \node[anchor=west] at (3.12,-0.64)
-    {\(R:\ 1.25\,\mathrm{k\Omega}\cdot\mu\mathrm{m}\;\rightarrow\) For \(\frac{W}{L}=1\)};
-\end{tikzpicture}
-}{مقاومت مؤثر و ظرفیت پایانه‌ها در مدل تأخیر \cite[صفحه‌ی فیزیکی ۴۴]{class-notes}.}{fig:class-rc-delay-44-1}
-\end{latin}
+برای فرایندِ \qty{65}{\nano\metre} و \(\frac{W}{L}=1\)، مقادیر نمونه در جدول \ref{tab:lecture-rc-65nm} ثبت شده‌اند.
+\begin{table}[!ht]
+  \centering
+  \caption{ظرفیت و مقاومت مؤثر در نمونه‌ی فرایند \qty{65}{\nano\metre} \cite[صفحه‌ی فیزیکی ۴۴]{class-notes}.}
+  \label{tab:lecture-rc-65nm}
+  \begin{tabular}{@{}lc@{}}
+    \toprule
+    کمیت & مقدار نمونه \\
+    \midrule
+    ظرفیت \(C\) & \(1\,\frac{\mathrm{fF}}{\mu\mathrm m}\) \\
+    مقاومت \(R\) & \(1.25\,\mathrm{k\Omega}\cdot\mu\mathrm m\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
 
 در این مدل، ترانزیستور را مدل می‌کنیم به صورت ترکیبی از یک سوئیچ
 ایده‌آل \(+\) مقاومت و خازنی که به آن وصل شده است.
@@ -54,7 +51,7 @@
 می‌شود. پس \lr{Feature Size} مهم نیست.
 
 \LectureSupplement{%
-\(\frac{V_{ds}}{I_{ds}}\) نسبتِ یک نقطه‌ی بایاس است. \(R\) مؤثر در مدل تأخیر با رفتار جریان در طول گذار برآورد می‌شود. مقادیر \(\mathrm{\frac{fF}{\mu} m}\) و \(\mathrm{k\Omega\cdot\mu m}\) به ازای عرض نرمال شده‌اند و مقادیر نمونه به فرایند مربوط‌اند. برای تأخیر فیزیکی، \(R\) و \(C\) همان فرایند لازم است
+\(\frac{V_{ds}}{I_{ds}}\) نسبتِ یک نقطه‌ی بایاس است. \(R\) مؤثر در مدل تأخیر با رفتار جریان در طول گذار برآورد می‌شود. مقادیر \(\frac{\mathrm{fF}}{\mu\mathrm m}\) و \(\mathrm{k\Omega\cdot\mu m}\) به ازای عرض نرمال شده‌اند و مقادیر نمونه به فرایند مربوط‌اند. برای تأخیر فیزیکی، \(R\) و \(C\) همان فرایند لازم است
 \cite[\lr{secs. 4.3.1–4.3.4, ex. 4.6}]{weste}.
 }
 
@@ -128,7 +125,7 @@
 
 \LectureQuestion{چرا مقاومت با عکس \(k\) تغییر می‌کند؟}
  چون \(I_{ds}\propto W\)
-\(\Leftarrow\) \(\uparrow W:\uparrow I_{ds}\)\\
+پس با افزایش \(W\)، جریان \(I_{ds}\) بیشتر می‌شود.
 با ولتاژ ثابت \(\downarrow R\).)
 
 \textbf{توجه)} وقتی به ورودی ترانزیستور در مدل نگاه می‌کنیم، آن وقت فقط
@@ -153,7 +150,7 @@
 برای \lr{Source} علاوه بر خازن \(kC\)، مقاومت \(\frac{2R}{k}\) داریم. چرا
 \(2R\)؟ به خاطر اینکه \(\frac{1}{2}\mu_n=\mu_p\).
 
-\textbf{\lr{Inverter Delay Estimate}}
+\subsection{برآورد تأخیر معکوس‌کننده}
 
 \noindent\LectureDiagram{%
 \begin{tikzpicture}[semithick]
@@ -184,7 +181,7 @@
 در مجموع برای دوتا \lr{unit Inverter} سری:
 \quad \(d=6RC\).
 
-\textbf{\lr{3-input NAND Delay}}
+\subsection{مدل مقاومت و ظرفیت \lr{NAND} سه‌ورودی}
 
 \noindent\LectureDiagram{%
 \begin{tikzpicture}[x=1cm,y=1cm,semithick]
@@ -252,15 +249,15 @@
 با توجه به اینکه در هفت حالت، یکی، یا دوتا یا هر سه \lr{pMOS}
 روشن هستند، باید \lr{worst Case} را در نظر بگیریم. (از جهت سرعت
 \lr{pullup} کردن.) سه‌تا از دوتا، و دوتا از یکی \lr{pMOS} روشن
-سریع‌تر است. پس بدترین حالت \(\leftarrow\) یک \lr{pMOS} روشن.\\
+سریع‌تر است. پس در بدترین حالت، فقط یک \lr{pMOS} روشن است.
 (در ترانزیستورهای موازی، \(W\)ها جمع می‌شوند.)
 
 برای محاسبه‌ی تأخیر دو حالت \lr{Falling} (وقتی خروجی صفر می‌شود) را
-در نظر می‌گیریم \(\leftarrow\) مسیر \lr{pulldown}.
+در نظر می‌گیریم و مسیر \lr{Pulldown} را بررسی می‌کنیم.
 حالت بعدی \lr{Rising} (وقتی خروجی به سمت ۱ شدن می‌رود) را در
-نظر می‌گیریم \(\leftarrow\) مسیر \lr{pullup}.
+نظر می‌گیریم و مسیر \lr{Pullup} را بررسی می‌کنیم.
 
-\LectureReview{%
+\LectureReview[۴۷][فرض برابری مقاومت گیت سری و معکوس‌کننده]{%
 برابر کردن مقاومت سه \lr{nMOS} سری با مقاومت \(R\)، با عرض سه‌برابر برای هر \lr{nMOS} و در تقریب جمع مقاومت‌ها انجام می‌شود. این تنظیم الزاماً تأخیر صعود و نزول را یکسان نمی‌کند، چون ظرفیت گره‌های داخلی و وضعیت اولیه در دو گذار متفاوت‌اند
 \cite[\lr{secs. 4.3.3, 4.3.5, exs. 4.2, 4.7}]{weste}.
 }
@@ -274,13 +271,12 @@
 که دو ترانزیستور \lr{nMOS} بالایی روشن باشند و \lr{nMOS} پایینی خاموش باشد.
 چون در این حالت \(3C\) هر \lr{nMOS} با \(9C\) خروجی جمع می‌شود.
 
-در مدل \lr{RC}، فرض می‌گیرد \(C\)ها با هم موازی‌اند \(\leftarrow\) پس جمع
-می‌شوند و \(R\)ها هم با هم سری \(\leftarrow\) جمع.
+در مدل \lr{RC} این مثال، ظرفیت‌های موازی را با هم جمع می‌کنیم. مقاومت‌های سری در مسیر نیز با هم جمع می‌شوند.
 به \lr{node}ها کاری ندارد.
 برای هر ورودی \(5C\) و برای خروجی
 \(9C\) ظرفیت داریم. اگر دو خازنِ \(3C\) گره‌های داخلی را با ظرفیت خروجی موازی بگیریم، تخمین ساده‌ی بی‌بار \(15RC\) است.
 
-\textbf{\lr{Elmore Delay}}
+\subsection{تأخیر مسیر چندگرهی}
 
 در این روش، مدار را به صورت یک درخت مدل می‌کنیم. درختی که از منبع تغذیه
 شروع می‌شود و تعدادی شاخه دارد. (\lr{Loop} ندارد.)
@@ -315,13 +311,13 @@
 \cite[\lr{secs. 4.3.3, 4.3.5, exs. 4.2, 4.7}]{weste}.
 }
 
+\LectureRoom{110pt}
 \section{تأخیر المور و سهم گره‌های داخلی}
 \label{sec:lecture-elmore}
 \LecturePages{صفحات فیزیکی ۴۹ تا ۵۱ دست‌نویس}
 
 % Physical scan page 49.
 \label{scan:lecture-49}
-\textbf{\lr{Elmore Delay}}
 تأخیر محاسبه‌شده با \lr{Elmore} دقیق‌تر از مدل \lr{RC} است.
 
 \par\nopagebreak[3]
@@ -335,7 +331,7 @@
 
 ۲. کدام مقاومت‌ها در \lr{Steady state} سیستم، تأثیرگذارند.
 
-\textbf{\lr{3-input NAND Elmore}}
+\subsection{تأخیر نزولی \lr{NAND} سه‌ورودی}
 
 یک \lr{NAND} سه‌ورودی داریم که \(h\) تا \lr{NAND} مشابه خودش در خروجی قرار گرفتند.
 از منظر خروجی و ورودی، از نتایج \lr{RC delay} استفاده می‌کنم.
@@ -358,7 +354,7 @@
 اگر ترانزیستور قطع و سوئیچ باز باشد، باز هم خازنش را در نظر می‌گیریم.
 چون \lr{Charge} و \lr{Decharge} خازن فرقی ندارد و \lr{Transition} مهم است.
 
-\LectureReview{%
+\LectureReview[۴۹][سهم گره سوم در جمع تأخیر المور]{%
 در سطر \(n_3\) دست‌نوشته، \(12RC+5hRC\) ثبت شده است که نتیجه‌ی جمع سه سهم است. سهم‌های \(n_1,n_2,n_3\) به‌ترتیب \(RC\)، \(2RC\) و \((9+5h)RC\) هستند. در نتیجه \(t_{pdf}=RC+2RC+(9+5h)RC=(12+5h)RC\)
 \cite[\lr{sec. 4.3.5, ex. 4.7, fig. 4.15(a), p. 152}]{weste}.
 }
@@ -371,7 +367,7 @@
 \nopagebreak[4]
 \LectureDiagram{\includegraphics[width=80mm]{handwritten-notes/compiled/figures/weste-4-15.png}}{مسیر صعودی و مسیر مشترک در محاسبه‌ی تأخیر المور. شکل \secnum{۴.۱۵} کتاب \cite[صفحه‌ی چاپی ۱۵۲]{weste}.}{fig:weste-4-15-class-50}
 
-\textbf{\lr{3-input NAND Elmore}}
+\subsection{تأخیر صعودی \lr{NAND} سه‌ورودی}
 
 در \lr{Elmore delay}، \(R\) و \(C\)هایی را در نظر می‌گیرد که در حالت
 \lr{Steady state} مدار
@@ -401,12 +397,11 @@
 پس اختلاف پتانسیل دو سر مقاومت صفر است. (غیر این باشد جریان
 ایجاد می‌شود.)
 
-
 \LectureQuestion{برای رسیدن به \lr{Steady state}، مقاومت‌های \(\frac{R}{3}\) نقشی دارند؟}
  آنچه تأثیرگذار
 است در سرعت رسیدن به \(V_{DD}\) در حالت پایدار، \(R\) است.
 
-\LectureReview{%
+\LectureReview[۵۰][مقاومت مشترک مسیر صعودی]{%
 در شکل کتاب، هنگام صعود خروجی فقط \(R\) در مسیر مشترک از \(V_{DD}\) به گره خروجی و خازن‌های داخلی قرار دارد. ازاین‌رو وزن هر یک از دو خازن داخلی \(R\) است و \(t_{pdr}=(15+5h)RC\). مقاومت‌های شاخه‌ی داخلی روی گذرای خودِ گره‌های داخلی اثر می‌گذارند، هرچند در وزن \lr{Elmore} خروجی ظاهر نمی‌شوند. رسیدن گره‌های داخلی به \(V_{DD}\) نتیجه‌ی تقریب کلید و مقاومت است. در مدل عبور سطح بالا از \lr{nMOS}، ولتاژ شارژ به آستانه و بایاس بدنه نیز وابسته است
 \cite[\lr{secs. 2.5.4, 4.3.5, ex. 4.7, fig. 4.15(b), p. 152}]{weste}.
 }
@@ -418,16 +413,13 @@
 در \lr{Steady state} خیلی تأثیرگذار نیست.
 
 هرکدام از سه نگاه قبل (\lr{max} و \lr{min} و \lr{Elmore}) را که
-داشته باشیم، می‌بینیم که هرکدام از تأخیرها، دو جزء دارد:\\
-\(\mathord{-}\) یک جزء که به \lr{Load} ربطی ندارد: \(15RC\) (یا \(9RC\)، \(15RC\))
-و برای \lr{Rising} و \lr{Falling} هم متفاوت است. این جزء در ذات
-ترانزیستور (\lr{Parasitic delay}) است.\\
-\(\mathord{-}\) جزء دیگر به \lr{Load} وابسته است: \(5hRC\). هرچه \lr{Load}
-بیشتر باشد، مقدار این جزء هم بیشتر است. (\(h\) بیشتر باشد.)
-این بخش ناشی از \lr{Load}ای است که گیت بلند می‌کند (\lr{effort}ای
-که برای \lr{Load} می‌داریم).
+داشته باشیم، می‌بینیم که هرکدام از تأخیرها دو جزء دارد.
+\begin{itemize}
+  \item \textbf{تأخیر ذاتی.} از بار مستقل است. در حالت‌های بررسی‌شده، مقدارهایی مانند \(15RC\) و \(9RC\) دارد و برای گذار بالارونده و پایین‌رونده می‌تواند فرق کند.
+  \item \textbf{تأخیر وابسته به بار.} سهم \(5hRC\) با بزرگ‌تر شدن بار و افزایش \(h\) بیشتر می‌شود. در تعبیر کلاس، این سهم تلاش گیت برای راه‌اندازی بار است.
+\end{itemize}
 
-\textbf{\lr{Logical effort}}
+\subsection{گذار از مدل المور به تلاش منطقی}
 
 \lr{Logical effort} این امکان را می‌دهد که اول طراحی بتوان یک تخمین خوب
 داشت و مدل ساده‌ای از تأخیر به ما می‌دهد.
@@ -439,7 +431,7 @@
 (حتی در بی‌باری)، یه بخش وابسته به \lr{Load}.
 \(\mathrm{delay}=f+p\)
 
-\LectureReview{%
+\LectureReview[۵۱][تأخیر بی‌بار در مثال کتاب]{%
 فهرست مقادیرِ دست‌نوشته عیناً حفظ شده است. در مثال ۴.۷، با حذف بار خارجی، تأخیر \lr{Elmore} برای نزول \(12RC\) و برای صعودِ بدترین حالت \(15RC\) است. وزن هر خازن با مقاومت مسیر مشترک از منبع تا آن خازن و گره مقصد تعیین می‌شود
 \cite[\lr{secs. 4.3.5, 4.4; ex. 4.7}]{weste}.
 }
@@ -450,7 +442,6 @@
 
 % Physical scan page 52.
 \label{scan:lecture-52}
-\textbf{\lr{Logical effort}}
 
 یک \(f\) تعریف می‌کنیم به عنوان \lr{effort delay}:
 \(f=gh\)\\
@@ -465,7 +456,7 @@
 گیت‌های هم‌نوع را به هم وصل می‌کنیم، می‌شود \lr{fanout}. همان مقداری
 است که راه‌اندازی می‌کند. (در واقع باری که باید راه‌اندازی کند.)
 
-\LectureReview{%
+\LectureReview[۵۲][ترتیب ظرفیت‌ها در تعریف تلاش الکتریکی]{%
 نسبت نوشته‌شده در اسکن، وارون تعریف کتاب است. کتاب \(h=\frac{C_{\mathrm{out}}}{C_{\mathrm{in}}}\) را به کار می‌برد و \(C_{\mathrm{out}}\) ظرفیت بار خارجیِ خروجی طبقه است. با \(k\) بارِ همسان، تعریف کتاب \(h=k\) می‌دهد و نسبتِ نوشته‌شده در اسکن \(\frac{1}{k}\) به دست می‌دهد
 \cite[\lr{sec. 4.4}]{weste}.
 }
@@ -490,7 +481,7 @@
 \nopagebreak[4]
 \LectureDiagram{\includegraphics[width=60mm]{handwritten-notes/compiled/figures/weste-4-21.png}}{تأخیر نرمال‌شده بر حسب تلاش الکتریکی. شکل \secnum{۴.۲۱} کتاب \cite[صفحه‌ی چاپی ۱۵۵]{weste}.}{fig:weste-4-21-class-52}
 
-\LectureReview{اسلاید ۷ مجموعه‌ی بررسی‌شده جدول تلاش منطقی گیت‌ها را نشان می‌دهد. محورها، شیب و عرض از مبدأ مورد بحث با شکل \ref{fig:weste-4-21-class-52} تطبیق دارند. مثال دوورودی کلاس را باید با \(g=\frac{4}{3}\) و \(p=2\) حساب کرد \cite[اسلاید ۷]{delay-slides}\cite[صفحه‌ی ۱۵۵]{weste}.}
+\LectureReview[۵۲][تطبیق شماره‌ی اسلاید نمودار تأخیر]{اسلاید ۷ مجموعه‌ی بررسی‌شده جدول تلاش منطقی گیت‌ها را نشان می‌دهد. محورها، شیب و عرض از مبدأ مورد بحث با شکل \ref{fig:weste-4-21-class-52} تطبیق دارند. مثال دوورودی کلاس را باید با \(g=\frac{4}{3}\) و \(p=2\) حساب کرد \cite[اسلاید ۷]{delay-slides}\cite[صفحه‌ی ۱۵۵]{weste}.}
 % Physical scan page 53.
 \label{scan:lecture-53}
 \lr{Logical effort} \(=\) نسبت خازنی که در ورودی برای یک گیت می‌بینیم به
@@ -559,12 +550,12 @@
 مباحث در ادامه، کارایی \lr{logical effort} را نشان می‌دهد در انجام محاسباتی که
 می‌توانست پیچیده باشد، ولی به صورت ساده‌ای محاسبه می‌شود.
 
-\textbf{\lr{Ring oscillator}}
+\subsection{نوسان‌ساز حلقوی}
 
 اگر تعداد زوجی \lr{Inverter} را پشت سر هم داشته باشیم، یک المان
 حافظه ایجاد کردیم.
 اما اگر تعداد فرد \lr{Inverter} را پشت سر هم ببندیم، مدار نوسان‌ساز\\
-(\lr{oscillator}) خواهیم داشت \(\leftarrow\) تولید \lr{Clock}.
+(\lr{Oscillator}) خواهیم داشت که می‌تواند کلاک تولید کند.
 پس \lr{Ring oscillator}، تعداد فردی \lr{Inverter} سری است که به صورت
 حلقوی وصل شده است.
 
@@ -595,26 +586,24 @@
 محاسبه شود.
 اگر \(d\) را با \lr{logical effort} حساب کنیم می‌شود (برای هر طبقه):
 \begin{equation}
-  \hookrightarrow\quad d=gh+p=(1)(1)+1=2.
+  d=gh+p=(1)(1)+1=2.
   \label{eq:class-ring-fo4-55-1}
 \end{equation}
 با فرض اینورتر واحد، \(g=1\) است. \(h\) که معرف \lr{Load} است
-چون هرکدام به هم‌نوع خودش وصل شده \(\leftarrow\) \(h=1\).
+چون هر معکوس‌کننده فقط یک معکوس‌کننده‌ی هم‌اندازه را راه‌اندازی می‌کند، \(h=1\) است.
 کاربرد دیگر \lr{Ring Oscillator}، برای ارزیابی تراشه‌ی ساخته‌شده (در عمل
 با چه فرکانسی کار می‌کند).
 
-\LectureReview{%
+\LectureReview[۵۵][واحد تأخیر در دوره‌ی نوسان‌ساز]{%
 برای استفاده از \(T=2Nd\)، \(d\) باید تأخیر زمانیِ متوسط هر طبقه باشد. \(d=2\) در مدل \lr{Logical Effort} نرمال‌شده است و متناظر با \(2\tau\) است. نتیجه‌ی مربوط به تعداد زوج نیز برای زنجیره‌ی دارای بازخورد مطرح است
 \cite[\lr{secs. 4.3.4, 4.4.3}]{weste}.
 }
 
 % Physical scan page 56.
 \label{scan:lecture-56}
-\lr{FO4 Inverter}
+\subsection{بار مرجع چهار معکوس‌کننده}
 
-\lr{Fanout-of-4 Inverter:}
 \LectureQuestion{اگر یک معکوس‌کننده‌ی واحد، چهار معکوس‌کننده‌ی واحدِ موازی را هم‌زمان راه‌اندازی کند، تأخیر چقدر است؟}
-
 
 \begin{center}
 \LectureDiagram{%
@@ -638,7 +627,7 @@
 
 کاربرد: به عنوان یک مبنا برای مقایسه‌ی \lr{Process}ها.
 
-\lr{Multi Stage Logic Networks}
+\subsection{تلاش منطقی و الکتریکی مسیر}
 
 محاسبه‌ی تأخیر چند \lr{Stage} با \lr{Logical effort}
 
@@ -652,15 +641,16 @@
   H=\frac{C_{\mathrm{out\,path}}}{C_{\mathrm{in\,path}}}
   \label{eq:class-ring-fo4-56-2}
 \end{equation}
-\lr{path effort:}
+تلاش کل مسیر از حاصل‌ضرب تلاش طبقات به دست می‌آید.
 \begin{equation}
   F=\prod f_i=\prod g_i h_i
   \label{eq:class-ring-fo4-56-3}
 \end{equation}
 
-توجه) آیا \(H=\frac{C_{\mathrm{out\,path}}}{C_{\mathrm{in\,path}}}\) همواره درست است؟ خیر. در صورتی درست است که \lr{Branch} نداشته باشیم. اگر \lr{branch} داشتیم، رابطه درست نیست.
+\LectureQuestion{آیا \(H=\frac{C_{\mathrm{out\,path}}}{C_{\mathrm{in\,path}}}\) همواره درست است؟}
+پاسخ دست‌نویس این است که رابطه برای مسیر بی‌انشعاب درست است. در صورت وجود انشعاب، دست‌نویس آن را معتبر نمی‌داند.
 
-\LectureReview{%
+\LectureReview[۵۶][تلاش الکتریکی و شاخه‌های خارج از مسیر]{%
 تعریف \(H=\frac{C_{\mathrm{out,path}}}{C_{\mathrm{in,path}}}\) برای مسیر منشعب هم برقرار است. رابطه‌ی \(\prod h_i=H\) برای مسیر بی‌انشعاب و \(\prod h_i=BH\) برای مسیر منشعب به کار می‌رود
 \cite[\lr{sec. 4.5.1}]{weste}.
 }
@@ -671,11 +661,10 @@
 
 % Physical scan page 57.
 \label{scan:lecture-57}
-\lr{Paths that branch}
 
 در این مثال چون \lr{branch} داریم، استفاده از رابطه‌ی \(H\) صفحه‌ی قبل درست نیست.
 
-\lr{Branching Effort}
+\subsection{تلاش انشعاب}
 
 وقتی \lr{branch} داریم، برای اصلاح فرمول \(H\)، یک ضریب \(B\) را تعریف و اضافه می‌کنیم:
 \begin{equation}
@@ -691,26 +680,21 @@
 \end{aligned}
   \label{eq:class-branching-57-2}
 \end{equation}
-\begin{center}
-\begin{tikzpicture}[baseline=(equation.base)]
-\node (equation) [draw,dashed,inner sep=5pt] {$F=GBH$};
-\node[anchor=east,xshift=-3mm] at (equation.west) {$\Rightarrow$};
-\node[anchor=west,xshift=11mm] (branch) at (equation.east) {\lr{Branch effort}};
-\draw[->] (equation.east)--(branch.west);
-\end{tikzpicture}
-\end{center}
+با در نظر گرفتن سهم انشعاب \(B\)، تلاش مسیر به‌صورت زیر نوشته می‌شود.
+\begin{equation}
+  F=GBH.
+  \label{eq:lecture-path-effort-with-branching}
+\end{equation}
 
-\lr{Multi stage Delays}
+\subsection{تأخیر مسیر چندطبقه}
 
 یکی از کاربردهای \lr{Logical effort}، تأخیر \lr{Multistage} است. اگر چند \lr{Stage} پشت سر هم داشته باشیم، \lr{path delay} کلی می‌شود:
 \begin{equation}
-  \hookrightarrow\quad D=\sum d_i=D_F+p=\sum f_i+\sum p_i
+  D=\sum d_i=D_F+p=\sum f_i+\sum p_i
   \label{eq:class-branching-57-3}
 \end{equation}
 
-
 \LectureQuestion{اگر \(N\) طبقه داشته باشیم، کمترین تأخیر چقدر است؟ اگر \(N\) معلوم نباشد، چگونه آن را به دست می‌آوریم؟}
-
 
 \LectureSupplement{%
 برای هر طبقه، ظرفیت شاخه‌ی خارج از مسیر هم در بار همان طبقه سهم دارد. تأخیر پارازیتی مسیر با \(P=\sum_i p_i\) و کوشش مسیر با \(F=GBH\) بیان می‌شود
@@ -725,15 +709,14 @@
 \label{scan:lecture-58}
 مباحث تا اینجا، \(N\) (تعداد \lr{stage}) و \(D\) معلوم بود و تأخیر کل مدار را حساب می‌کردیم.
 
-اما اگر فرض کنیم \lr{delay} کلی را می‌دانیم (یا می‌خواهیم \lr{minimize} کنیم)، تأخیر هر طبقه را هم می‌دانیم. سؤال این است که چند طبقه بگذاریم تا تأخیر \lr{minimum} شود؟ (\(N\) مجهول)
-
-یا: \(N\) را می‌دانیم، سؤال این است که نسبت طبقات چی باشد؟ یعنی سایز اینورترها را چه ببینیم؟
-
-(بحث \lr{Buffering}؟)
+اگر تأخیر کل را بدانیم یا بخواهیم آن را کمینه کنیم، در طرح مسئله‌ی کلاس تأخیر هر طبقه را هم در نظر می‌گیریم. استاد دو حالت را مطرح می‌کند.
+\LectureQuestion{اگر \(N\) مجهول باشد، چند طبقه بگذاریم تا تأخیر کمینه شود؟}
+\LectureQuestion{اگر \(N\) معلوم باشد، نسبت اندازه‌ی طبقات و اندازه‌ی معکوس‌کننده‌ها چقدر باشد؟}
+دست‌نویس کنار این دو حالت، پرسش درباره‌ی \lr{Buffering} را هم مطرح می‌کند.
 
 عامل محدودکننده‌ی تأخیر در \lr{CMOS}: بار خازن.
 
-\lr{Designing Fast Circuit}
+\subsection{کمینه‌کردن تأخیر با تعداد طبقات ثابت}
 
 سناریو اول: مداری با \(N\) تا \lr{Stage} داریم که \(N\) معلوم است ولی نسبت‌ها معلوم نیست. \(N\) تا طبقه داریم که جمع تأخیر همه‌ی آنها می‌شود:
 \begin{equation}
@@ -742,7 +725,8 @@
 \end{equation}
 که \(D_F=\sum f_i\) است.
 
-(اگر \(N\) تا عدد داشته باشیم که حاصل‌ضرب آنها ثابت است، در چه حالتی جمع آنها \lr{min} است؟ زمانی که اعداد برابر باشند.)
+\LectureQuestion{اگر حاصل‌ضرب \(N\) عدد ثابت باشد، در چه حالتی مجموع آن‌ها کمینه است؟}
+پاسخِ به‌کاررفته در کلاس این است که عددها با هم برابر باشند.
 
 در اینجا \(N\) تا \lr{delay} (برای هر \lr{Stage}) داریم که حاصل‌ضرب آنها ثابت است. جمع آنها زمانی \lr{min} است که هرکدام خودشان \lr{min} باشند. (\(P\) و \(D_F\)، \lr{min} باشند.) که \(D_F\) برای \lr{min} شدن، باید \(f_i\)ها با هم برابر باشند.
 
@@ -755,7 +739,7 @@
 \label{scan:lecture-59}
 آن \(f\)ای که همه‌ی آنها با هم برابرند به نام \(\hat{f}\) معرفی می‌کنیم که می‌شود:
 \begin{equation}
-  \hookrightarrow\quad \hat{f}=g_i h_i=F^{\frac{1}{N}}
+  \hat{f}=g_i h_i=F^{\frac{1}{N}}
   \label{eq:class-gate-sizing-59-1}
 \end{equation}
 پس در اینجا \(N\) را می‌دانیم، برای اینکه به حالت بهینه برسیم و تأخیر \lr{min} شود، \(f_i\)ها باید با هم برابر و مساوی \(\hat{f}\) باشند.
@@ -773,7 +757,7 @@
 
 % Physical scan page 60.
 \label{scan:lecture-60}
-\lr{Gate Sizes}
+\subsection{اندازه‌گذاری گیت‌ها در مثال سه‌طبقه}
 
 اگر \(\hat{f}\) را به صورت زیر تعریف کنیم:
 \begin{equation}
@@ -786,11 +770,9 @@
   \label{eq:class-gate-sizing-60-2}
 \end{equation}
 
-\lr{Example: 3-stage path.} می‌خواهیم ببینیم که:
-
-۱. کمترین \lr{delay} چقدر است؟
-
-۲. نسبت‌های گیت‌ها چه باید باشند؟ در این سؤال \(N\) هم معلوم است. \(x\) (سایز \lr{NAND}) و \(y\) (سایز \lr{NOR}) که \lr{min} می‌کند \lr{delay} را، چیست؟
+در مثال مسیر سه‌طبقه، \(N\) معلوم است و \(x\) و \(y\) به‌ترتیب اندازه‌ی گیت‌های \lr{NAND} و \lr{NOR} هستند.
+\LectureQuestion{کمترین تأخیر مسیر چقدر است؟}
+\LectureQuestion{چه اندازه‌هایی برای \(x\) و \(y\) تأخیر را کمینه می‌کنند؟}
 
 برای محاسبه‌ی \(x\) و \(y\): \(g\) هر طبقه را به دست می‌آوریم. در \(h\) هر طبقه ضرب شده و \(f\) را می‌دهد. از آخر به اول می‌رویم. (از رابطه‌ی \(C_{\mathrm{in}i}\) بالای صفحه می‌توان استفاده کرد.)
 
@@ -807,7 +789,7 @@
 
 % Physical scan page 61.
 \label{scan:lecture-61}
-\lr{Best Number of Stages}
+\subsection{انتخاب تعداد طبقات}
 
 در اینجا \(N\) را نمی‌دانیم. یک \lr{Load} ثابت و یک ورودی اولیه‌ی ثابت داریم.
 
@@ -827,23 +809,15 @@
 
 \LectureQuestion{\(N\) بهینه را چطور به دست بیاوریم؟}
 
-\lr{Derivation}
-
 فرض کنیم مداری داریم که قرار است \lr{Load}ای را راه‌اندازی کند. (\lr{Logic block})
-\begin{equation}
-  \text{\lr{N - Stage}}\ \leftarrow\
-  \left\{\begin{array}{l}
-  \text{\rl{خود مدار \(n_1\) استیج دارد.}}\\
-  \text{\rl{ما هم \(N-n_1\) استیج به مدار اضافه می‌کنیم.}}
-  \end{array}\right.
-  \label{eq:class-stage-count-61-2}
-\end{equation}
+برای رسیدن به \(N\) طبقه، \(n_1\) طبقه‌ی موجود در بلوک منطقی را در نظر می‌گیریم و \(N-n_1\) طبقه به آن می‌افزاییم. برای این مسیر، تأخیر از رابطه‌ی \eqref{eq:class-stage-count-61-3} به دست می‌آید.
+
 \begin{equation}
   D=NF^{\frac{1}{N}}+\sum_{i=1}^{n_1}p_i+(N-n_1)p_{\mathrm{inv}}
   \label{eq:class-stage-count-61-3}
 \end{equation}
 
-\LectureReview{%
+\LectureReview[۶۱][ثابت‌بودن تلاش مسیر در مشتق تأخیر]{%
 در مشتق‌گیری از \(D\) نسبت به \(N\)، \(F\) برای مسیر و بار مشخص ثابت است. چون \(F=GBH\)، تقسیم بار نهایی بر ظرفیت ورودی فقط \(H\) را می‌دهد. مثالِ پله‌های \(1,4,16\) برای زنجیره‌ی اینورترهای هم‌نوع و بی‌انشعاب است
 \cite[\lr{secs. 4.5.1–4.5.2}]{weste}.
 }
@@ -877,7 +851,7 @@
 روند برای \(\rho\) کوچک‌تر آمده است. در پیاده‌سازی، تعداد صحیحِ نزدیک
 را بررسی می‌کنیم.
 
-\lr{Sensitivity Analysis}
+\subsection{حساسیت تأخیر به تعداد طبقات}
 
 نمودار \(D\) را برحسب \(N\)، به صورت \lr{normalize} نشان می‌دهد.
 
@@ -913,9 +887,11 @@
   \label{eq:class-stage-count-63-1}
 \end{equation}
 
-\lr{Summary}
+\subsection{روال طراحی مسیر بر پایه‌ی تلاش منطقی}
 \begin{latin}
+\small
 \begin{enumerate}
+  \setlength{\itemsep}{0pt}
 \item Compute path effort: \(\ F=GBH\)
 \item Estimate best number of stages: \(\ N=\log_4 F\)
 \item Sketch path with \(N\) stage:
