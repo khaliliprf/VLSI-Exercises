@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 مقایسه‌ی \lr{Clk gating} و \lr{Power gating}:
 
@@ -46,5 +42,11 @@
 ب) طول کانال: قرار بوده طول کانال یه مقدار مشخصی باشد ولی دقیق آن نیست.
 
 \lr{ACLV}: این سیستماتیک است. دستگاهی که قرار بوده لایه لایه بردارد، به جای ۷ مثلاً \num{7.1} بوده \(\longleftarrow\) برای همه‌ی تراشه این اتفاق میفتد.
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \lr{Power Gating} در داخل تراشه نیز برای بلوک‌های دارای زمان بیکاری به کار می‌رود. در مدل نوسان تصادفی آلایش، انحراف معیار تغییر آستانه تقریباً با \(1/\sqrt{WL}\) متناسب است. این وابستگی برای سازوکارهای دیگر باید جداگانه بررسی شود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 5.3.2, 7.5.2.}}}
 
 \end{document}

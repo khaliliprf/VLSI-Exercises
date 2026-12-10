@@ -3,29 +3,24 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\textbf{\lr{A VLSI}}\hfill جلسه‌ی چهارم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۲۳\endL} \lr{Date:}\par
-\hrule
-\medskip
+\textbf{\lr{A VLSI}}
 
 \(\ast\) در حالت \lr{Cut off}، جریان تقریباً صفر است، به خاطر جریان نشتی.
 
 \medskip
-\textbf{\(\ast\) معادلات شاکلی (\lr{Shockley})}\\
+\textbf{\(\ast\) معادلات شاکلی (\lr{Shockley})}
 \lr{page 66} کتاب
 
 \medskip
 \textbf{ناحیه‌ی خطی:}\quad
-\(\displaystyle I_{ds}=\mu C_{\mathrm{ox}}\frac{\omega}{L}
-  \left[V_{gs}-V_t-V_{ds}/2\right]V_{ds}\)\uncertainmark{۱}
+\(\displaystyle I_{ds}=\mu C_{\mathrm{ox}}\frac{W}{L}
+  \left[V_{gs}-V_t-V_{ds}/2\right]V_{ds}\)
 
 \medskip
-\(\mu\): تحرک \lr{Carrier}ها (برای \lr{nMOS}، الکترون‌ها) برای تعیین\\
+\(\mu\): تحرک \lr{Carrier}ها (برای \lr{nMOS}، الکترون‌ها) برای تعیین
 میزان تحرک \lr{Carrier}ها، چقدر راحت/سخت می‌توانند جابه‌جا شوند.\\
 هرچه \(\uparrow\mu\) \enspace : \enspace \(\uparrow I\)
 
@@ -35,28 +30,20 @@
 \textbf{چون هرچه \(C\) بزرگ‌تر باشد، مقدار بار الکتریکی بیشتر است. (\(Q=CV\))}
 
 \medskip
-\(\displaystyle\frac{\omega}{L}\):
-هرچه \(\uparrow\omega\) \enspace : \enspace \(\uparrow I\)\\
+\(\displaystyle\frac{W}{L}\):
+هرچه \(\uparrow W\) \enspace : \enspace \(\uparrow I\)\\
 \hspace*{2em}هرچه \(\uparrow L\) \enspace : \enspace \(\downarrow I\)\\
 چون هرچه سطح مقطع بیشتر شود، جریان عبوری هم افزایش می‌یابد.\\
 (مقاومت کمتر می‌شود.)
 
-سطح مقطع اینجا می‌شود: (ضخامت کانال \(\times\) \(\omega\))، ما پارامتری برای\\
-ضخامت کانال نداریم. پس هرچه \(\uparrow\omega\)
+سطح مقطع اینجا می‌شود: (ضخامت کانال \(\times\) \(W\))، ما پارامتری برای
+ضخامت کانال نداریم.
+\par هرچه \(\uparrow W\)
 \enspace : \enspace \(\downarrow R\) \enspace : \enspace \(\uparrow I\)\\
 هرچه \(\uparrow L\) \enspace : \enspace \(\uparrow R\) \enspace : \enspace \(\downarrow I\)
 
 \medskip
-\(\ast\) تا اینجا پارامترهایی عنوان شد که در فرایند ساخت ترانزیستور، باید\\
+\(\ast\) تا اینجا پارامترهایی عنوان شد که در فرایند ساخت ترانزیستور، باید
 در نظر بگیریم.
-
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۶.}
-در [۱]، نشانه‌ی عرض در این صفحه با \(\omega\) آمده است.
-خوانش \(w\) نیز ممکن است.\par
-}
 
 \end{document}

@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{power}
 
@@ -26,7 +22,7 @@
 \]
 \(\checkmark\) \lr{Average power}: توان متوسط
 \[
-  P_{\mathrm{Avg}}=\frac{E}{t}
+  P_{\mathrm{Avg}}=\frac{E}{T}
 \]
 
 \(\leftarrow\) \lr{power in circuit elements}
@@ -56,5 +52,11 @@
 \node[left] at (-7.15,-3.5) {\rl{توان خازن}};
 \end{circuitikz}
 \end{center}
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} میانگین توان در بازه‌ی \(T\)، \(\frac1T\int_0^T p(t)\,\mathrm dt=E/T\) است. روابط منبع و مقاومت با جهت جریانِ شکل سازگارند. برای خازن، \(\frac12 CV_C^2\) انرژی شارژ از ولتاژ اولیه‌ی صفر تا \(V_C\) است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 5.1.1--5.1.2, figs. 5.1--5.3.}}}
 
 \end{document}

@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی شانزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۷\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 از \(D\) به دست آمده، \(\partial D/\partial N=0\) را حساب می‌کنیم:
 \[
@@ -21,11 +17,11 @@
 \]
 برای حل این معادله تا یک حدی از تقریب استفاده می‌کنیم. به این صورت که فرض می‌کنیم:
 \[
-  \begin{aligned}
+  \left.\begin{aligned}
     \rho(1-\ln\rho)=0 &\quad\Leftarrow\quad p_{\mathrm{inv}}=0\\
     \hookrightarrow\quad \rho=2.718\ (e)&\quad\hookleftarrow\\
     \rho=3.59 &\quad\Leftarrow\quad p_{\mathrm{inv}}=1
-  \end{aligned}
+  \end{aligned}\right\}
   \qquad
   \underset{\substack{\downarrow\\\text{\rl{ایده‌آل}}}}{\hat N}
   =\log_{\rho} F
@@ -49,5 +45,11 @@
 (یعنی محور افقی \(N/\hat N\)، و محور عمودی نسبت \lr{delay} به ازای \(N\)، تقسیم بر \lr{delay} به ازای \(\hat N\).)
 
 که \(\hat N\) همان \(N\) ایده‌آل است.
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} با \(F\) ثابت، دو مقدار تقریبی \(\rho=e\) برای \(p_{\mathrm{inv}}=0\) و \(\rho\approx3.59\) برای \(p_{\mathrm{inv}}=1\) با معادله‌ی صفحه سازگارند. \(\hat N\) حاصلِ مدل پیوسته است. برای مدار واقعی، تأخیر تعداد طبقات صحیحِ نزدیک و سازگار با قطبیت را مقایسه کنید.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{sec. 4.5.2.}}}
 
 \end{document}

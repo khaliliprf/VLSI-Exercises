@@ -3,15 +3,10 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\textbf{\lr{VLSI}}\hfill جلسه‌ی پنجم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۳۰\endL} \lr{Date:}\par
-\hrule
-\medskip
+\textbf{\lr{VLSI}}
 
 \textbf{\(\ast\) \lr{pMOS}:}
 
@@ -21,10 +16,10 @@
 \(\displaystyle\beta_{\mathrm{BJT}}=\frac{I_C}{I_B}\)
 یک کمیت بی‌بُعد و گین جریان است.
 
-\(\displaystyle\beta_{\mathrm{MOS}}=\mu C_{\mathrm{ox}}\frac{\omega}{L}\)\uncertainmark{۱}
+\(\displaystyle\beta_{\mathrm{MOS}}=\mu C_{\mathrm{ox}}\frac{W}{L}\)
 معروف است \(k_n\) (و \(k_p\) برای \lr{pMOS}).
 
-یک پارامترهایی در \(k_n\) دست ما هست مثل \(\omega\) و \(L\)، ولی اگر
+یک پارامترهایی در \(k_n\) دست ما هست مثل \(W\) و \(L\)، ولی اگر
 \(k'_n=\mu C_{\mathrm{ox}}\)\\
 جدا کنیم، \(k'\) دست ما نیست و به جنس وابسته است.\\
 واحد \(k\) و \(k'\) با هم فرقی ندارد و برابر با
@@ -32,9 +27,9 @@
 
 \medskip
 \(\ast\) علت اتصال کوتاه کردن \lr{Source} و بدنه این است که
-\textbf{دیود \lr{S} و بدنه را}\\
+\textbf{دیود \lr{S} و بدنه را}
 \textbf{\lr{Reverse bias} کنیم تا روشن نشود و جریان نکشد.}
-(کمترین ولتاژ در \lr{nMOS}\\
+(کمترین ولتاژ در \lr{nMOS}
 و بیشترین ولتاژ در \lr{pMOS} معرف \lr{Source} است.)
 
 تا اینجا بخش \mbox{\beginL ۲-۲\endL} کتاب گفته شد و از اینجا به بعد بخش
@@ -49,13 +44,9 @@
 
 در ادامه به عواملی می‌پردازیم که باعث می‌شود این رفتار غیرایده‌آل بروز بدهد:
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۳.}
-در [۱]، نشانه‌ی عرض با \(\omega\) آمده است. خوانش \(w\) نیز ممکن است.
-در حاشیه‌ی چپِ نیمه‌ی پایین، خطی موج‌دار و کم‌رنگ دیده می‌شود که نوشته‌ی خوانایی ندارد.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} اتصال مستقیم \lr{Source} و بدنه، اختلاف پتانسیل پیوند آن دو را صفر می‌کند. پیوند دیگر، یعنی \lr{Drain--Body}، با قطبیت معمول در بایاس معکوس است. \(k'\) به تحرک و ظرفیت اکسید بر واحد سطح وابسته است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.2.1--2.2.2, eq. (2.6).}}}
 
 \end{document}

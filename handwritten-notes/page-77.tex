@@ -6,14 +6,10 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی هجدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۴\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{Noise}
 
-منابع نویز \(\longleftarrow\) منبع تغذیه: ولتاژ تغذیه که قرار بود مثلاً \(2\,\mathrm V\)\textsuperscript{[۱]} صاف باشد، \lr{Ripple} دارد (نویز \lr{50 Hz}).
+منابع نویز \(\longleftarrow\) منبع تغذیه: ولتاژ تغذیه که قرار بود مثلاً \(1\,\mathrm V\) صاف باشد، \lr{Ripple} دارد (نویز \lr{50 Hz}).
 
 \(\longleftarrow\) \lr{ground bounce}: چون سیم‌ها مقاومت دارند، افت ولتاژ داریم. در نتیجه به جای ولتاژ صفر، ولتاژ \(R_2i\) می‌بینیم. کف به جای صفر شده \(R_2i\) \(\longleftarrow\) \lr{ground bounce}.
 \begin{center}
@@ -70,8 +66,10 @@
 \end{tikzpicture}
 \end{center}
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۷۷.}
-در [۱]، رقم ولتاژ سطر نخست کم‌رنگ است. \(2\,\mathrm{V}\) خوانش حدسی است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} عدد تغذیه در سطر نخست یک مثال است. مقدار و فرکانس \lr{Ripple} به منبع و مدار وابسته‌اند. \lr{Ground Bounce} می‌تواند شامل مؤلفه‌های \(Ri\) و \(L\,\mathrm{d}i/\mathrm{d}t\) باشد. اندازه‌ی کوپل خازنی به ظرفیت کوپل و امپدانس گره‌ها بستگی دارد.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 7.2.1, 6.4; ch. 13.}}}
 
 \end{document}

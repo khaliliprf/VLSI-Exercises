@@ -3,52 +3,42 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی چهارم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۲۳\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \textbf{\(\ast\) \lr{nMOS}:}
 
-\textbf{و یک میدان افقی که ناشی از \(V_{ds}\) است} که میدان کوچکی است\\
+\textbf{و یک میدان افقی که ناشی از \(V_{ds}\) است} که میدان کوچکی است
 \textbf{چون فرض کردیم طول کانال بلند است.}
 
-ولی با پیشرفت تکنولوژی، نسبت \textbf{کوچک شدن طول کانال نسبت}\\
-\textbf{به کم شدن ضخامت لایه‌ی اکسید خیلی بیشتر است.} یعنی ضخامت\\
+ولی با پیشرفت تکنولوژی، نسبت \textbf{کوچک شدن طول کانال نسبت}
+\textbf{به کم شدن ضخامت لایه‌ی اکسید خیلی بیشتر است.} یعنی ضخامت
 لایه‌ی اکسید کمتر، کوچک شده \(\Leftarrow\)
-\textbf{طول کانال با ضخامت لایه‌ی}\\
-\textbf{اکسید قابل مقایسه می‌شود.} در این حالت \textbf{رفتارهای جدیدی}\\
-را می‌بینیم که باعث می‌شود رابطه‌ی شاکلی به این فرمی که گفته\\
+\textbf{طول کانال با ضخامت لایه‌ی}
+\textbf{اکسید قابل مقایسه می‌شود.} در این حالت \textbf{رفتارهای جدیدی}
+را می‌بینیم که باعث می‌شود رابطه‌ی شاکلی به این فرمی که گفته
 شد، صادق نباشد.
 
 \lr{Shockley 1\textsuperscript{st} order}: برای طول کانال بلند بوده است.
 
 \medskip
-\(\ast\) طبق تئوری، جریان اشباع باید ثابت باشد. اما در آزمایشگاه\\
-مشاهده شده که در ناحیه‌ی اشباع هم، باز هم کمی تغییرات \(I\)\\
-نسبت به تغییرات \(V_{ds}\) وجود دارد. (با شیب اندکی)\\
+\(\ast\) طبق تئوری، جریان اشباع باید ثابت باشد. اما در آزمایشگاه
+مشاهده شده که در ناحیه‌ی اشباع هم، باز هم کمی تغییرات \(I\)
+نسبت به تغییرات \(V_{ds}\) وجود دارد. (با شیب اندکی)
 پس در رابطه‌ی \(I_{\mathrm{sat}}\)، یک ضریب اضافه کردند که شیب
-\(1/\rule[0.5ex]{1.5em}{0.45pt}\)\uncertainmark{۱}\\
+\(1/\rule[0.5ex]{1.5em}{0.45pt}\)\\
 می‌دهد:
 \[
   I_{\mathrm{sat}}=\frac{\beta}{2}(V_{gs}-V_t)^2(1+\lambda V_{ds})
 \]
 
-این \(\lambda\) با اندازه‌ی \lr{Featur Size} فرق دارد. \(\lambda\) یک کمیت با بُعد\\
+این \(\lambda\) با اندازه‌ی \lr{Featur Size} فرق دارد. \(\lambda\) یک کمیت با بُعد
 است و مقدار عددی‌اش با آزمایش سعی و خطا به دست میاد.\\
 واحد \(\lambda\) هم \lr{1/volt} است.
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰.}
-در [۱]، پس از \(1/\) در سطر «شیب»، فقط یک خط افقی در دست‌نوشته دیده می‌شود.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} برای مخرجِ \(1/\) عدد خوانایی در اسکن دیده نمی‌شود. از رابطه‌ی صفحه، در \(V_{gs}\) ثابت، شیب جریان \(g_{ds}=\partial I_{\mathrm{sat}}/\partial V_{ds}=\lambda I_{\mathrm{sat},0}\) به واحد \(\mathrm{A/V}\) است که \(I_{\mathrm{sat},0}=\tfrac{\beta}{2}(V_{gs}-V_t)^2\) است. مقاومت خروجی \(r_o=1/g_{ds}\) و واحد \(\lambda\)، \(\mathrm{V^{-1}}\) است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.4.2, eq. (2.34).}}}
 
 \end{document}

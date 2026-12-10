@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{Reliability}
 
@@ -29,13 +25,15 @@
 
 باید بتوان مقادیر کمّی داد (\lr{Characterize})، با پارامترهایی از جمله:
 \[
+\begin{gathered}
  \frac{\text{\rl{تعداد \lr{device}ها}}\times\text{\rl{ساعت عملکرد}}}
       {\text{\rl{تعداد خرابی}}}=\mathrm{MTBF}
- \qquad
+ \\[6pt]
  \left(\frac{\text{\rl{تعداد خرابی‌ها}}}{\text{\rl{زمان}}}\right)
  \Big/\!
  \begin{array}{c}\text{\rl{تعداد}}\\\text{\lr{device}}\end{array}
  =\mathrm{FIT}
+\end{gathered}
 \]
 
 \(\leftarrow\) \lr{Accelerated Lifetime Test}
@@ -56,5 +54,11 @@
 }
 \end{tikzpicture}
 \end{center}
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} با اندازه‌گیری زمان بر حسب ساعت، نرخ خرابیِ هر قطعه برابر \(1/\mathrm{MTBF}\) است. مقدار \(\mathrm{FIT}=10^9/\mathrm{MTBF}\) تعداد خرابی به ازای \(10^9\) قطعه‌ساعت است. این تفسیر مربوط به بازه‌ی نرخ خرابیِ تقریباً ثابت است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{sec. 7.3.1.}}}
 
 \end{document}

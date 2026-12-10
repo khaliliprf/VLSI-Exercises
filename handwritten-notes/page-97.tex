@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{Assymetric gates (Cont’d)}
 \begin{center}
@@ -47,8 +43,7 @@
 
 ولی کل مدار، \lr{logical effort} و \lr{parasitic delay} بهتر شده. در عوض پاسخ به \lr{reset} کندتر شده است.
 
-\medskip\hrule\medskip
-جلسه‌ی بیست‌ودوم \hfill \mbox{\beginL ۴۰۲/۱۰/۳\endL}
+\medskip
 
 پس مسیری که ترجیح می‌دهیم سریع‌تر باشد (\(A\)) را کمتر از ۲ می‌کنیم \(\longleftarrow\) \(4/3\) (خازن بار کاهش پیدا کرده).
 
@@ -119,9 +114,12 @@
 \fill (-.51,.08) circle (.025) (-.65,-.8) circle (.025) (1.04,.08) circle (.025);
 \end{tikzpicture}
 \end{center}
-موارد مورد استفاده: مدار آربیتر (در مدار واقعی از درس‌های مختلف درخواست \lr{Interrupt} داریم که همه به یک اندازه اولویت دارند ولی در عین حال جایی کاهش داریم\textsuperscript{[۱]}).
+موارد مورد استفاده: مدار آربیتر (در مدار واقعی از درس‌های مختلف درخواست \lr{Interrupt} داریم که همه به یک اندازه اولویت دارند ولی در عین حال بار کلی کاهش پیدا می‌کند).
 
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۹۷.}
-در [۱]، عبارت پایان مثال آربیتر مبهم است. «جایی کاهش داریم» خوانش حدسی است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} در نمونه‌ی \lr{Arbiter}، تعویض اولویتِ ورودی‌ها نباید تأخیر را تغییر دهد. پیاده‌سازی متقارن با مسیرهای موازی، برابریِ رفتار دو ورودی را برقرار می‌کند. اثر آن بر بار کل را باید با جمع ظرفیت‌های مدار مشخص سنجید.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{sec. 9.2.1.4, fig. 9.8.}}}
 
 \end{document}

@@ -6,19 +6,15 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
-\hrule
-\medskip
 
-\textbf{\lr{Parasitic delay}:} در اینجا فقط خازن‌های \lr{diffusion} (خازن\\
+\textbf{\lr{Parasitic delay}:} در اینجا فقط خازن‌های \lr{diffusion} (خازن
 پایه‌های \lr{drain} و \lr{Source}) را در نظر می‌گیریم.\\
 این \lr{delay} هم نسبت به \lr{Unit Inverter} می‌سنجیم.\\
-یعنی تعریف می‌کنیم نسبت \lr{diffusion Capacitance} گیت به\\
+یعنی تعریف می‌کنیم نسبت \lr{diffusion Capacitance} گیت به
 \lr{Inverter} واحد (نرمالیزه شده).
 
 \medskip
-اگر سایز ترانزیستور بالا بره (\(\omega\)ها زیاد بشه)، مقاومت کم و خازن\\
+اگر سایز ترانزیستور بالا بره (\(\omega\)ها زیاد بشه)، مقاومت کم و خازن
 زیاد می‌شود.
 
 \medskip
@@ -29,5 +25,11 @@
 چرا؟ \lr{worst case} اینکه \lr{pMOS} بالایی خاموش و پایینی روشن باشد.\\
 پس \(4+1+1\)، (خازن‌های خروجی).\\
 در پارازیتیک بین \lr{NAND} و \lr{NOR} تفاوتی نیست.
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \(p\) تأخیر نرمال‌شده‌ی گیت بی‌بار است. نسبت ظرفیت نفوذیِ خروجی به ظرفیت مرجع، تخمین ساده‌ی \(p\) برای گیت‌های هم‌قدرت است. مقدار \(p=2\) برای دو گیت دوورودی در همین تقریب به دست می‌آید. سهم گره‌های داخلی می‌تواند با ترتیب تغییر ورودی عوض شود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 4.4.2, 9.2.1.3.}}}
 
 \end{document}

@@ -3,48 +3,41 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی دهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۱۶\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \textbf{\(\curvearrowleft\) \lr{Important Corners}}
 
-جدول اسلاید\uncertainmark{۱}: بررسی تغییر \(V_{DD}\) و \(T\)، و تأثیر روی ترانزیستور:
+جدول اسلاید ۳۴: بررسی تغییر \(V_{DD}\) و \(T\)، و تأثیر روی ترانزیستور:
 
 \medskip
 \(\checkmark\) افزایش \(V_{DD}\): باعث سریع‌تر شدن \lr{Inverter} می‌شود.\\
-از یک طرف، افزایش \(V_{DD}\) باید باعث کند شدن ترانزیستور شود،\\
+از یک طرف، افزایش \(V_{DD}\) باید باعث کند شدن ترانزیستور شود،
 چون \(Q=CV\).\\
 در ترانزیستور یک خازن ناخواسته داریم. به‌علاوه داریم:
 \hfill \(\displaystyle I=\frac{Q}{t}\)\\
 که می‌شود: \(\displaystyle I=\frac{CV}{t}\).\\
-پس از یک منظر، افزایش \(V_{DD}\)، منجر به افزایش بار \(Q\) شده\\
-و هر بار که بخواهیم ترانزیستور را از \(\text{\lr{OFF}}\leftarrow\text{\lr{ON}}\) یا برعکس\\
-ببریم، مقدار بار بیشتری را باید جابه‌جا کنیم. پس افزایش \(V_{DD}\)\\
+پس از یک منظر، افزایش \(V_{DD}\)، منجر به افزایش بار \(Q\) شده
+و هر بار که بخواهیم ترانزیستور را از \(\text{\lr{OFF}}\leftarrow\text{\lr{ON}}\) یا برعکس
+ببریم، مقدار بار بیشتری را باید جابه‌جا کنیم. پس افزایش \(V_{DD}\)
 باعث کندی ترانزیستور می‌شود \(\leftarrow\) به صورت خطی و با توان اول.
 
-\(+\) از طرف دیگر طبق رابطه‌ی شاکلی، \(I\propto V_{DD}^2\)\uncertainmark{۲}، یعنی افزایش \(V_{DD}\)\\
+\(+\) از طرف دیگر طبق رابطه‌ی شاکلی، \(I\,[V_{DD}^{2}]\)، یعنی افزایش \(V_{DD}\)
 با توان دوم، باعث افزایش جریان می‌شود \(\leftarrow\) سرعت بیشتر.
 
 \medskip
 \(\checkmark\) \textbf{\lr{Temperature}:}\\
 کاهش \(T\) باعث افزایش \(I_{\mathrm{ON}}\) و کاهش \(I_{\mathrm{OFF}}\) می‌شود.\\
-\(\hookleftarrow\) سرعت بیشتر\\
+\(\hookleftarrow\) سرعت بیشتر
 افزایش \(T\) باعث کاهش \(I_{\mathrm{ON}}\) و کاهش سرعت می‌شود.
 
 \medskip
-\(\ast\) تأثیر ترکیب \(T\) و \(V_{DD}\): اگر یکی باعث تند شدن و دیگری باعث\\
+\(\ast\) تأثیر ترکیب \(T\) و \(V_{DD}\): اگر یکی باعث تند شدن و دیگری باعث
 کند شدن شود، نمی‌توان با قطعیت برآیند را گفت.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۳۷.}
-در [۱]، شماره‌ی کنار «اسلاید» کم‌رنگ و ناخواناست.
-در [۲]، شکل دست‌نویس به‌عنوان علامت تناسب خوانده شده است.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} جدول مرجع در اسلاید ۳۴ است. در تقریب کانال‌بلند برای ترانزیستورِ روشن، \(I_{\mathrm{ON}}\propto [V_{DD}-V_t]^2\) و تأخیر تقریباً \(C_LV_{DD}/I_{\mathrm{ON}}\) است. نزدیک آستانه، اثر دما بر جریان روشن می‌تواند با رفتار در بایاس قوی فرق کند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.2.2, 2.4.5, 4.3.1; Nonideal Transistor Theory, slide 34.}}}
 
 \end{document}

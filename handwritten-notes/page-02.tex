@@ -3,14 +3,8 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill تاریخِ بریده در اسکن\uncertainmark{۱}\par
-\hrule
-\medskip
 
 \textbf{\(\ast\) رابطه‌ی \(I\! -\! V\) ترانزیستور \lr{nMOS}:}
 
@@ -37,9 +31,9 @@
   \node[entry] at (12.52,0) {%
     \begin{minipage}{12.52cm}
       \setRTL
-      \textbf{\lr{Accumulatin}}\uncertainmark{۲}:
-      در این حالت \(V_g<0\) (انباشتی\uncertainmark{۳})\\
-      بالا (روی هادی)، الکترون‌های آزاد و روی بدنه حفره‌ها\\
+      \textbf{\lr{Accumulation}}:
+      در این حالت \(V_g<0\) (انباشتگی)
+      بالا (روی هادی)، الکترون‌های آزاد و روی بدنه حفره‌ها
       هیچ ولتاژی اعمال نشده و اتفاقی نمی‌افتد.
     \end{minipage}
   };
@@ -47,8 +41,8 @@
     \begin{minipage}{12.52cm}
       \setRTL
       \textbf{\lr{Depletion}}:
-      در این حالت \(0<V_g<V_t\) (تخلیه)\\
-      روی رسانا، بار مثبت ایجاد می‌شود و باعث می‌شود حفره‌های\\
+      در این حالت \(0<V_g<V_t\) (تخلیه)
+      روی رسانا، بار مثبت ایجاد می‌شود و باعث می‌شود حفره‌های
       بدنه به سمت پایین می‌رود ولی هنوز اتفاقی نیفتاده.\\
       ناحیه‌ی نازکی از حفره‌ها تخلیه می‌شود.
     \end{minipage}
@@ -57,12 +51,12 @@
     \begin{minipage}{12.52cm}
       \setRTL
       \textbf{\lr{Inversion}}:
-      در این حالت \(V_g\geqslant V_t\)\uncertainmark{۴} (وارونگی)\\
+      در این حالت \(V_g\geqslant V_t\) (وارونگی)
       با افزایش ولتاژ، میدان آن‌قدر زیاد می‌شود
-      \(\bigl(E=\frac{V}{d}\bigr)\)، ضخامت\\
+      \(\bigl(E=\frac{V}{d}\bigr)\)، ضخامت
       \(d\) را کوچک می‌کنیم تا بتوانیم با ولتاژ کم، میدان زیادی ایجاد کنیم.\\
-      با افزایش ولتاژ، شدت میدان آن‌قدر زیاد می‌شود که الکترون‌هایی\\
-      که به طور طبیعی در \lr{p Type} بودند، ولی قدرت حرکت نداشتند،\\
+      با افزایش ولتاژ، شدت میدان آن‌قدر زیاد می‌شود که الکترون‌هایی
+      که به طور طبیعی در \lr{p Type} بودند، ولی قدرت حرکت نداشتند،
       حرکت کنند و به بالا بیایند. (حفره‌ها هم به سمت پایین)
     \end{minipage}
   };
@@ -75,17 +69,11 @@
 
 \medskip
 \textbf{ولتاژ آستانه \((V_t)\):} آن نقطه‌ای که شروع \lr{Inversion} است.\\
-\(V_g\geqslant V_t\)\uncertainmark{۴} \(\leftarrow\) جریان می‌تواند عبور کند.
+\(V_g\geqslant V_t\) \(\leftarrow\) جریان می‌تواند عبور کند.
 
-\vfill
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۲.}
-در [۱] فقط بخش پایینی رقم‌های تاریخ در حاشیه‌ی بالایی دیده می‌شود.\par
-در [۲]، عنوان شاخه‌ی اول، حدس \lr{Accumulatin} است. وجود حرف \lr{o} پیش از \lr{n} در اسکن روشن نیست.\par
-در [۳]، واژه‌ی داخل پرانتز در شاخه‌ی اول، «انباشتی» خوانشِ احتمالی است.\par
-در [۴]، زیر عنوان \lr{Inversion} و در سطر پایانی، \(\geqslant\) خوانشِ احتمالیِ علامتِ دارای خط مورب است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} در بایاس منفی گیت، حفره‌های بدنه‌ی نوع \lr{p} نزدیک سطح جمع می‌شوند. عبارت «هیچ ولتاژی اعمال نشده» با شرط \(V_g<0\) برای \lr{Accumulation} سازگار نیست. حتی در وارونگی، برقراری جریان خالص کانال به \(V_{ds}\ne0\) نیاز دارد.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.2.1, figs. 2.2--2.3.}}}
 
 \end{document}

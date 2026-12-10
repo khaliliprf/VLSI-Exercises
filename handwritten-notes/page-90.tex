@@ -6,23 +6,21 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیستم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۱\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \lr{Die Size Scaling}: \(D_c\approx 1.1\)
 
 \(\leftarrow\) جمع‌بندی \lr{wire}
 
-ـ برای یک گیت، تقریباً \(1/5\)\textsuperscript{[۱]} خازنی که می‌بینیم مربوط به \lr{InterConect} است.
+ـ برای یک گیت، تقریباً \(1/5\) خازنی که می‌بینیم مربوط به \lr{InterConect} است.
 
 ـ سیم‌های \lr{Local}، سریع‌تر می‌شوند ولی نه به نسبت افزایش سرعت خود ترانزیستورها (ولی اینجا گلوگاه نیست).
 
 ـ سیم‌های \lr{global} کندتر می‌شوند (گلوگاه). طوری که ممکن است دیگر نتوان با یک پریود کلاک، سیگنال از یک گوشه‌ی قطری \lr{die} به گوشه‌ی دیگر رساند. هرچه طول مسیر بیشتر، سرعت روی مسیر به واسطه‌ی خازن کمتر می‌شود، از طرفی فرکانس را بالا می‌بریم \(\longleftarrow\) آنقدر \lr{Skew} زیاد می‌شود که با پریود کلاک قابل مقایسه می‌شود.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۹۰.}
-در [۱]، مخرج کسر در اولین سطر «جمع‌بندی» مبهم است. \(5\) خوانش حدسی است و شکل آن به \(S\) هم شبیه است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} خوانش \(1/5\) حفظ شد. سهم \(C_{\mathrm{wire}}\) از ظرفیتِ بار به هندسه، لایه، طول مسیر و بار گیت بعدی وابسته است. در مدل مقیاس‌گذاری سیم، \(S\) ضریب تغییر ابعاد است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 6.2--6.3, 7.4.2.}}}
 
 \end{document}

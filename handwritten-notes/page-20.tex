@@ -3,55 +3,44 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی ششم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
 
 \medskip
-\lr{\(\alpha\)-power model}: در عمل آن‌قدر پارامترها تغییر کرده‌اند که عمده بار روی\\
-دوش شرکت \lr{Fab} هست. شرکت یک سری مقادیر ثابت را در کیت طراحی\\
+\lr{\(\alpha\)-power model}: در عمل آن‌قدر پارامترها تغییر کرده‌اند که عمده بار روی
+دوش شرکت \lr{Fab} هست. شرکت یک سری مقادیر ثابت را در کیت طراحی
 معرفی می‌کند.
 
 \medskip
 \noindent\lr{Example 2.4}:
-\hfill \(\displaystyle E_c=\frac{2v_{\mathrm{sat}}}{\mu_{\mathrm{eff}}}\)\uncertainmark{۱}
+\hfill \(\displaystyle E_c=\frac{2v_{\mathrm{sat}}}{\mu_{\mathrm{eff}}}\)
 \[
   \rightarrow\quad V_c=E_c\cdot L=\frac{2L v_{\mathrm{sat}}}{\mu_{\mathrm{eff}}}
 \]
 
-\textbf{نکات مثال)} \(V_{c-n}\) تقریباً نصف \(V_{c-p}\) است. با مقایسه‌ی \(v_{\mathrm{sat}}\)\\
-برای \lr{electron} و \lr{hole}، می‌توان گفت در \lr{n-mos} زودتر به حالت \lr{Sat}\\
-می‌رسیم تا برای \lr{pMOS}. یعنی مقدار ولتاژی که در \lr{nMOS}ها را به \lr{Saturation}\\
-می‌رساند قاعدتاً کوچک‌تر است از \lr{pMOS} (یعنی در \lr{pMOS} باید میدان\\
+\textbf{نکات مثال)} \(V_{c-n}\) تقریباً نصف \(V_{c-p}\) است. با مقایسه‌ی \(v_{\mathrm{sat}}\)
+برای \lr{electron} و \lr{hole}، می‌توان گفت در \lr{n-mos} زودتر به حالت \lr{Sat}
+می‌رسیم تا برای \lr{pMOS}. یعنی مقدار ولتاژی که در \lr{nMOS}ها را به \lr{Saturation}
+می‌رساند قاعدتاً کوچک‌تر است از \lr{pMOS} (یعنی در \lr{pMOS} باید میدان
 قوی‌تری اعمال کنیم تا برسیم به نقطه‌ی \(v_{\mathrm{sat}}\)).
 
-همچنین با در نظر گرفتن \(V_{DD}=1\,\mathrm{V}\)\uncertainmark{۲}
-می‌بینیم که \(V_{c-n}\) خیلی نزدیک به\\
-\(V_{DD}\) است، یعنی خیلی راحت به ولتاژ \(V_{ds}=1\) ولت می‌رسیم. پس\\
-یعنی ترانزیستور وقتی ولتاژش \(V_{DD}=1\) بشود، اتوماتیک به حالت\\
+همچنین با در نظر گرفتن \(V_{DD}=1\,\mathrm{V}\)
+می‌بینیم که \(V_{c-n}\) خیلی نزدیک به
+\(V_{DD}\) است، یعنی خیلی راحت به ولتاژ \(V_{ds}=1\) ولت می‌رسیم. پس
+یعنی ترانزیستور وقتی ولتاژش \(V_{DD}=1\) بشود، اتوماتیک به حالت
 اشباع سرعت رفته، که این یک مشکل برای \lr{nMOS} است.\\
 ولی برای \lr{pMOS} به راحتی نمی‌رسیم به این حالت (تقریباً ۲ برابر \(V_{DD}\)).\\
-پس حالتی داریم که ترانزیستور \lr{nMOS}، دچار اشباع سرعت شده است\\
+پس حالتی داریم که ترانزیستور \lr{nMOS}، دچار اشباع سرعت شده است
 در حالی که \lr{pMOS} نشده.
 
 \(\leftarrow\) طراحی \lr{CMOS} متقارن در تکنولوژی‌های جدید، خیلی سخت است.\\
 (قبلاً با \lr{Sizing} می‌شد ولی الان فقط با \lr{Sizing} حل نمی‌شود).
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۲۰.}
-در [۱]، نشانه‌ی حلقه‌دار سرعت با خوانش احتمالی \(v\) آمده است.\par
-در [۲]، نشانه‌ی کوچکِ بالای عدد \(1\) به‌عنوان واحد ولت خوانده شده است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \(V_c=E_c L\) مقیاس ولتاژ اشباع سرعت است. برای مثال ۲.۴ کتاب، مقادیر \(V_{c,n}\) و \(V_{c,p}\) به تحرک و طول کانالِ همان مثال وابسته‌اند. رسیدن ولتاژ تغذیه به \(\qty{1}{\volt}\) به‌تنهایی وضعیت میدان و سرعت را در همه‌ی بایاس‌ها تعیین نمی‌کند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.4.1, exs. 2.3--2.4.}}}
 
 \end{document}

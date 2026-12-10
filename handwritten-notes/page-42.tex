@@ -3,25 +3,19 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill سربرگ بریده\uncertainmark{۱} \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۱\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \(V_{\mathrm{in}}=V_{DD}/2\)
-\(\underset{k_n=k_p}{\longleftarrow}\)\uncertainmark{۱}
+\(\underset{k_n=k_p}{\longleftarrow}\)
 \qquad \(\leftarrow\) به ازای ولتاژ ثابت، هر جریانی می‌توان گرفت.
 
-\(\Leftarrow\) باید تلاش کنیم که روی \(V_{\mathrm{in}}=V_{DD}/2\) نماند. (نقطه‌ی ناپایدار)\\
+\(\Leftarrow\) باید تلاش کنیم که روی \(V_{\mathrm{in}}=V_{DD}/2\) نماند. (نقطه‌ی ناپایدار)
+
 \(\ast\) \(V_{DD}-V_{\mathrm{out}}=V_{DS-p}\)
 
 \medskip
-\(\ast\) \textbf{نکته)} در حالت واقعی و در نظر گرفتن تأثیر مدولاسیون طول کانال، خط کاملاً\\
+\(\ast\) \textbf{نکته)} در حالت واقعی و در نظر گرفتن تأثیر مدولاسیون طول کانال، خط کاملاً
 عمودی نیست و کمی شیب دارد.\\
 \(\ast\) \textbf{نکته)} خطی یا اشباع بودن را مدار تعیین می‌کند و این‌طور نیست که
 قطع \(\leftarrow\) خطی \(\leftarrow\) اشباع باشد.
@@ -29,7 +23,7 @@
 \(\ast\) \textbf{تأثیر \(k_p\) و \(k_n\):} اگر \(k_p/k_n=1\)
 \(\Leftarrow\) شکل صفحه‌ی قبل.
 
-اما اگر \(k_p/k_n\ne1\) \(\Leftarrow\) برحسب اینکه نسبتشان چقدر باشد، منحنی صفحه‌ی قبل\\
+اما اگر \(k_p/k_n\ne1\) \(\Leftarrow\) برحسب اینکه نسبتشان چقدر باشد، منحنی صفحه‌ی قبل
 به سمت راست یا چپ شیفت پیدا می‌کند.
 
 \noindent\begin{tikzpicture}[semithick]
@@ -66,9 +60,9 @@
 \(V_{\mathrm{IH}}\) را کمترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۱ منطقی.\\
 \(V_{\mathrm{IL}}\) را بیشترین ولتاژ ورودی گیت دوم در نظر می‌گیریم به عنوان ۰ منطقی.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۲.}
-در [۱] سربرگ و ابتدای یادداشت بالای آن از لبه‌ی اسکن بریده شده‌اند.
-عبارت‌های خوانای یادداشت در آغاز صفحه ثبت شده‌اند.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} با قرارداد \(V_{dsp}=V_{\mathrm{out}}-V_{DD}\)، عبارت \(V_{DD}-V_{\mathrm{out}}\) برابر \(\lvert V_{dsp}\rvert\) است. نقطه‌ی میانی \(V_{DD}/2\) در مدل متقارن علاوه بر برابریِ \(k_n,k_p\)، به برابری قدرمطلق آستانه‌ها نیاز دارد. افزایش \(k_p/k_n\) آستانه‌ی سوئیچینگ را بالا می‌برد. \(W_p=2W_n\) تقریبِ نسبت تحرک دو به یک است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.5.1--2.5.3, figs. 2.26--2.29.}}}
 
 \end{document}

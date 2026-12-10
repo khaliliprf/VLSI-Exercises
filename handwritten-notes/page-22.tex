@@ -3,36 +3,29 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی هفتم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۷\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
 
 \medskip
 \textbf{۳) تغییرات \(V_t\):}\\
 تغییرات \(V_t\) ناشی از چند عامل زیر است که در ادامه معرفی می‌شود.\\
-\textbf{توجه)} در ترانزیستور یک سری پارامترها مثل \(\omega\)\uncertainmark{۱}
-و \(L\) هستند که دست ماست و خودمان\\
+\textbf{توجه)} در ترانزیستور یک سری پارامترها مثل \(W\)
+و \(L\) هستند که دست ماست و خودمان
 طراحی می‌کنیم.
 
-ولی ولتاژ \(V_t\) \textbf{یک اثر بیرونی است. پارامتری که به طور مستقیم قابل کنترل و\\
+ولی ولتاژ \(V_t\) \textbf{یک اثر بیرونی است. پارامتری که به طور مستقیم قابل کنترل و
 اندازه‌گیری نیست و باید در رفتار ترانزیستور، آن را ببینیم.}\\
-\textbf{وقتی رفتار ترانزیستور، به ازای \(V_{gs}\) که قبلاً دیده بودیم، تغییر می‌کند، ما تفسیر\\
+\textbf{وقتی رفتار ترانزیستور، به ازای \(V_{gs}\) که قبلاً دیده بودیم، تغییر می‌کند، ما تفسیر
 می‌کنیم که ولتاژ \(V_t\)مان عوض شده است.}\\
 در حالت ایده‌آل، \(V_t\) باید ثابت باشد.
 
 \medskip
-\textbf{\(\bullet\) تأثیر بدنه (\lr{Body Effect})}\\
-بدنه خودش یکی از پایه‌های ترانزیستور است. \textbf{ولتاژ \(V_{sb}\)، روی اینکه چقدر باید\\
+\textbf{\(\bullet\) تأثیر بدنه (\lr{Body Effect})}
+بدنه خودش یکی از پایه‌های ترانزیستور است. \textbf{ولتاژ \(V_{sb}\)، روی اینکه چقدر باید
 \(V_{gs}\) بدهیم تا \lr{Inversion} شروع شود، تأثیر می‌گذارد.}\\
-\(\leftarrow\) اگر فرض کنیم \(V_{sb}=0\) \(\leftarrow\) \(V_t=V_{t0}\)\\
+\(\leftarrow\) اگر فرض کنیم \(V_{sb}=0\) \(\leftarrow\) \(V_t=V_{t0}\)
 \(\ast\) اگر فرض کنیم \(V_{sb}>0\) \(\leftarrow\) \textbf{یک دیود نیمه‌روشن}
 \(\leftarrow\)\\
 \textbf{منجر به این می‌شود که ترانزیستور دیرتر روشن شود}
@@ -42,18 +35,14 @@
   V_t=V_{t0}+\gamma\left(\sqrt{\Phi_s+V_{sb}}-\sqrt{\Phi_s}\right)
 \]
 که برای محاسبه‌ی \(\Phi_s\) داریم:
-\quad \(\displaystyle \Phi_s=2v_T\operatorname{Ln}\frac{N_A}{n_i}\)\uncertainmark{۲}
+\quad \(\displaystyle \Phi_s=2v_T\ln\frac{N_A}{n_i}\)
 
 \(\text{\lr{Thermal voltage}}=v_T\)\\
 \(n_i\) \(=\) تجمع ذاتی حامل‌ها
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۲۲.}
-در [۱]، نشانه‌ی عرض با \(\omega\) آمده و خوانش \(w\) نیز ممکن است.
-در [۲]، نشانه‌ی ولتاژ حرارتی با خوانش احتمالی \(v_T\) آمده است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} نماد کتاب \(v_T=k_{\mathrm B}T/q\) برای ولتاژ حرارتی و \(V_t\) برای آستانه است. \(\Phi_s=2v_T\ln(N_A/n_i)\) با رابطه‌ی کتاب منطبق است. در \lr{nMOS}، \(V_{sb}>0\) پیوند \lr{Source--Body} را در بایاس معکوس قرار می‌دهد و آستانه را زیاد می‌کند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.4.3.1, eqs. (2.35)--(2.37).}}}
 
 \end{document}

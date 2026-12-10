@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 در ادامه می‌خواهیم هر سه حالت مدار گفته‌شده را از بابت \lr{max delay} و \lr{min delay} بررسی کنیم.
 
@@ -25,8 +21,7 @@
 
 \(T_c\) کوچک‌ترین پریود کلاک:
 \[
- t_{\mathrm{pd}}\leq T_c\;\underbrace{(t_{\mathrm{setup}}+t_{\mathrm{pcq}})}_{\text{\lr{Sequencing overhead}}}
- \qquad\text{\rl{[۱]}}
+ t_{\mathrm{pd}}\leq T_c-\underbrace{(t_{\mathrm{setup}}+t_{\mathrm{pcq}})}_{\text{\lr{Sequencing overhead}}}
 \]
 این رابطه حداکثر تأخیر \lr{CL} را مشخص می‌کند.
 
@@ -40,7 +35,10 @@
 
 در \(D_1\) یک سری تغییراتی داشتیم. از نقطه‌ای که \(D_1\) معتبر است شروع به تحلیل می‌کنیم.
 
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۳.}
-در [۱]، در فرمول میانه‌ی صفحه بین \(T_c\) و پرانتز علامتی دیده نمی‌شود. علامت محتمل «منها» است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} با صرف‌نظر از \lr{Clock Skew} و \lr{Jitter}، شرط \lr{Setup} برابر \(T_c\geq t_{\mathrm{pcq}}+t_{\mathrm{pd}}+t_{\mathrm{setup}}\) است. با حل برای \(t_{\mathrm{pd}}\)، علامت میان \(T_c\) و پرانتز منفی است. قید \lr{Hold} در تحلیل تأخیر کمینه بررسی می‌شود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 10.2.2--10.2.3, eq. (10.1).}}}
 
 \end{document}

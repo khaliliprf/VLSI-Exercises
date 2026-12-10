@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 منطبق کند بر کندترین المان داخل مجموعه.
 
@@ -19,13 +15,18 @@
 
 \lr{Latch}ها مداراتی‌اند که حساس به \lr{Level}اند. یعنی مادامی که \lr{Level} صفر یا ۱ باشد، دیتا عبور می‌کند \(\longleftarrow\) \lr{Transparent} (هرچی در ورودی باشد با یک تأخیری در خروجی‌اش ظاهر می‌شود).
 
-در غیر این صورت لچ \lr{opaik}\textsuperscript{[۱]} است (آخرین وضعیت قبلی را نشان می‌دهد). ولی \lr{Flip Flop} در لبه‌ی کلاک \lr{Sample} می‌کند.
+در غیر این صورت لچ \lr{opaque} است (آخرین وضعیت قبلی را نشان می‌دهد). ولی \lr{Flip Flop} در لبه‌ی کلاک \lr{Sample} می‌کند.
 
 (تفاوت \lr{FF} و \lr{Latch} روی شکل، وجود \(\triangle\) روی شکل شماتیکی \lr{FF}.)
 
 توضیح مدار: لچ حساس به \lr{Level 1} است. کلاک که ۱ شود، ورودی \(D\) در هردوی آنها می‌آید.
 
 به خروجی لچ اگر نگاه کنیم می‌بینیم از زمانی که کلاک فعال می‌شود می‌بینیم که \(D=0\) پس خروجی لچ باید صفر شود (با یک تأخیری). اگر \(D=1\) شود با یک تأخیری خروجی لچ هم ۱ می‌شود \(\longleftarrow\) \(t_{\mathrm{dq}}\).
+
+\begin{center}
+\includegraphics[page=8,trim={390bp 80bp 39bp 301bp},clip,width=0.52\linewidth]{assets/10-seq Ch 10.pdf}\par
+{\small نمادها و نمودارهای زمانی \lr{Flip-Flop} و \lr{Latch}، اسلاید ۸ \lr{Sequential Circuit Design}، اقتباس درسی از اسلایدهای \lr{David Money Harris}، ۲۰۱۱.}
+\end{center}
 
 در \lr{FF} حساس به لبه هستیم و با آمدن لبه‌ی کلاک، ورودی \(d\) را \lr{Sample} می‌کنیم.
 
@@ -37,7 +38,10 @@
 
 ـ استفاده از \lr{Pulse Latch}
 
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۱.}
-در [۱]، املای واژه‌ی بعد از «لچ» به شکل \lr{opaik} خوانده شده است. واژه‌ی محتمل \lr{opaque} است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \lr{Latch} در سطح فعال \lr{transparent} و در سطح غیرفعال \lr{opaque} است. \lr{Flip-Flop} در لبه‌ی فعال نمونه می‌گیرد. \lr{Sequencing overhead} در مدل \lr{Flip-Flop} شامل تأخیر انتشارِ کلاک تا \(Q\) و زمان \lr{Setup} است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 1.4.9, 10.2.1--10.2.2.}}}
 
 \end{document}

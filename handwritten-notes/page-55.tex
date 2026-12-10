@@ -6,22 +6,18 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی پانزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۵\endL} \lr{Date:}\par
-\hrule
-\medskip
 
-مباحث در ادامه، کارایی \lr{logical effort} را نشان می‌دهد در انجام محاسباتی که\\
+مباحث در ادامه، کارایی \lr{logical effort} را نشان می‌دهد در انجام محاسباتی که
 می‌توانست پیچیده باشد، ولی به صورت ساده‌ای محاسبه می‌شود.
 
 \medskip
 \textbf{\(\curvearrowleft\) \lr{Ring oscillator}}
 
-اگر تعداد زوجی \lr{Inverter} را پشت سر هم داشته باشیم، یک المان\\
+اگر تعداد زوجی \lr{Inverter} را پشت سر هم داشته باشیم، یک المان
 حافظه ایجاد کردیم.\\
 اما اگر تعداد فرد \lr{Inverter} را پشت سر هم ببندیم، مدار نوسان‌ساز\\
 (\lr{oscillator}) خواهیم داشت \(\leftarrow\) تولید \lr{Clock}.\\
-پس \lr{Ring oscillator}، تعداد فردی \lr{Inverter} سری است که به صورت\\
+پس \lr{Ring oscillator}، تعداد فردی \lr{Inverter} سری است که به صورت
 حلقوی وصل شده است.
 
 \noindent\begin{tikzpicture}[semithick]
@@ -46,15 +42,21 @@
 \hfill \(f_{\mathrm{osc}}=1/(2Nd)\)
 
 \medskip
-که این \(d\) از هر مدل محاسبه‌ی تأخیر (\lr{RC}، \lr{Elmore}، \lr{Logical}) می‌تواند\\
+که این \(d\) از هر مدل محاسبه‌ی تأخیر (\lr{RC}، \lr{Elmore}، \lr{Logical}) می‌تواند
 محاسبه شود.\\
 اگر \(d\) را با \lr{logical effort} حساب کنیم می‌شود (برای هر طبقه):
 \[
   \hookrightarrow\quad d=gh+p=(1)(1)+1=2.
 \]
-با فرض اینورتر واحد، \(g=1\) است. \(h\) که معرف \lr{Load} است\\
+با فرض اینورتر واحد، \(g=1\) است. \(h\) که معرف \lr{Load} است
 چون هرکدام به هم‌نوع خودش وصل شده \(\leftarrow\) \(h=1\).\\
-\(\ast\) کاربرد دیگر \lr{Ring Oscillator}، برای ارزیابی تراشه‌ی ساخته‌شده (در عمل\\
+\(\ast\) کاربرد دیگر \lr{Ring Oscillator}، برای ارزیابی تراشه‌ی ساخته‌شده (در عمل
 با چه فرکانسی کار می‌کند).
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} برای استفاده از \(T=2Nd\)، \(d\) باید تأخیر زمانیِ متوسط هر طبقه باشد. \(d=2\) در مدل \lr{Logical Effort} نرمال‌شده است و متناظر با \(2\tau\) است. نتیجه‌ی مربوط به تعداد زوج نیز برای زنجیره‌ی دارای بازخورد مطرح است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 4.3.4, 4.4.3.}}}
 
 \end{document}

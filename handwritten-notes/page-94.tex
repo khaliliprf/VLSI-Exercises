@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) مقایسه از منظر \lr{delay}
 
@@ -19,174 +15,25 @@
 
 پس اگر فقط معیار تأخیر باشد، مدار \lr{NAND} بهتر است.
 \begin{center}
-\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
-\tikzset{
-  mos/.pic={
-    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
-    \draw (-.27,-.23)--(-.27,.23);
-    \coordinate (-t) at (0,.39);
-    \coordinate (-b) at (0,-.39);
-    \coordinate (-g) at (-.27,0);
-    \coordinate (-s) at (.13,0);
-  },
-  invbubble/.pic={\draw (-.34,0) circle (.07);},
-  andgate/.pic={
-    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
-    \coordinate (-a) at (0,.13);
-    \coordinate (-b) at (0,-.13);
-    \coordinate (-y) at (.6,0);
-  },
-  orgate/.pic={
-    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
-      .. controls (.57,.15) and (.30,.24)..(0,.25)
-      .. controls (.15,.08) and (.15,-.08)..cycle;
-    \coordinate (-a) at (.08,.13);
-    \coordinate (-b) at (.08,-.13);
-    \coordinate (-y) at (.71,0);
-  }
-}
-\begin{scope}[y=1.12cm,every node/.style={font=\scriptsize}]
-\pic (d0) at (0,.39) {andgate};\pic (d1) at (0,-.39) {andgate};
-\draw (d0-a)--(-.4,.52) node[left] {$D_0$} (d0-b)--(-.4,.26) node[left] {$\bar S$};
-\draw (d1-a)--(-.4,-.26) node[left] {$D_1$} (d1-b)--(-.4,-.52) node[left] {$S$};
-\pic (o) at (1.54,0) {orgate};
-\draw (.67,.39) circle (.07) (.67,-.39) circle (.07)
-  (1.55,.13) circle (.065) (1.55,-.13) circle (.065);
-\draw (.74,.39)-|(1.2,.13)--(1.485,.13) (.74,-.39)-|(1.2,-.13)--(1.485,-.13);
-\draw (o-y)--(2.61,0) node[right] {$Y$};
-\begin{scope}[xshift=6.1cm]
-\pic (d0) at (0,.32) {andgate};\pic (d1) at (0,-.32) {andgate};\pic (o) at (.9,0) {orgate};
-\draw (d0-a)--(-.36,.45) node[left] {$D_0$} (d0-b)--(-.36,.19) node[left] {$\bar S$};
-\draw (d1-a)--(-.36,-.19) node[left] {$D_1$} (d1-b)--(-.36,-.45) node[left] {$S$};
-\draw (d0-y)-|(.76,.13)--(o-a) (d1-y)-|(.76,-.13)--(o-b);
-\draw (1.68,0) circle (.07) (1.75,0)--(2.21,0) (2.28,0) circle (.07);
-\draw (2.35,-.22)--(2.35,.22)--(2.86,0)--cycle (2.86,0)--(3.19,0) node[right] {$Y$};
-\end{scope}
-\end{scope}
-
-\end{tikzpicture}
+\includegraphics[page=7,trim={94bp 204bp 71bp 289bp},clip,width=0.81\linewidth]{assets/08-comb Sec 9.1 and 9.2.pdf}\par
+{\small دو پیاده‌سازی \lr{MUX}، اسلاید ۷ \lr{Combinational Circuit Design}، اقتباس درسی از اسلایدهای \lr{David Money Harris}، ۲۰۱۱.}
 \end{center}
 
 \(\leftarrow\) مقایسه از منظر \lr{area}
 
 هر ورودی می‌خواهیم ۱۶ ببینیم. در خروجی ۱۶۰.
 \begin{center}
-\begin{tikzpicture}[x=1.04cm,y=.75cm,line join=round]
-\tikzset{
-  mos/.pic={
-    \draw (0,.39)--(0,.24)--(-.14,.24)--(-.14,-.24)--(0,-.24)--(0,-.39);
-    \draw (-.27,-.23)--(-.27,.23);
-    \coordinate (-t) at (0,.39);
-    \coordinate (-b) at (0,-.39);
-    \coordinate (-g) at (-.27,0);
-    \coordinate (-s) at (.13,0);
-  },
-  invbubble/.pic={\draw (-.34,0) circle (.07);},
-  andgate/.pic={
-    \draw (0,-.25)--(0,.25)--(.28,.25).. controls (.71,.25) and (.71,-.25)..(.28,-.25)--cycle;
-    \coordinate (-a) at (0,.13);
-    \coordinate (-b) at (0,-.13);
-    \coordinate (-y) at (.6,0);
-  },
-  orgate/.pic={
-    \draw (0,-.25).. controls (.30,-.24) and (.57,-.15)..(.71,0)
-      .. controls (.57,.15) and (.30,.24)..(0,.25)
-      .. controls (.15,.08) and (.15,-.08)..cycle;
-    \coordinate (-a) at (.08,.13);
-    \coordinate (-b) at (.08,-.13);
-    \coordinate (-y) at (.71,0);
-  }
-}
-\begin{scope}[y=.76cm]
-\pic (a) at (0,1.9) {mos};
-\pic at (0,1.9) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$8$};
-\pic (b) at (0.98,1.9) {mos};
-\pic at (0.98,1.9) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$8$};
-\pic (c) at (0.98,1.08) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$8$};
-\pic (d) at (0.98,0.25) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (d-s) {$8$};
-
-\pic (e) at (0,-1.05) {mos};
-\pic at (0,-1.05) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (e-s) {$8$};
-\pic (f) at (0.98,-1.05) {mos};
-\pic at (0.98,-1.05) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (f-s) {$8$};
-\pic (g) at (0.98,-1.88) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (g-s) {$8$};
-\pic (h) at (0.98,-2.71) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (h-s) {$8$};
-
-\pic (i) at (2.55,0.66) {mos};
-\pic at (2.55,0.66) {invbubble};
-\pic (j) at (3.44,0.66) {mos};
-\pic at (3.44,0.66) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (j-s) {$25$};
-\pic (k) at (3.44,-0.16) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (k-s) {$25$};
-\pic (l) at (3.44,-0.99) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (l-s) {$25$};
-
-\draw (a-t)--(b-t) (a-b)--(b-b)--(c-t) (c-b)--(d-t) (d-b) node[ground]{};
-\draw (e-t)--(f-t) (e-b)--(f-b)--(g-t) (g-b)--(h-t) (h-b) node[ground]{};
-\draw (i-t)--(j-t) (i-b)--(j-b)--(k-t) (k-b)--(l-t) (l-b) node[ground]{};
-\draw (j-b)--(3.88,.27) node[right] {$Y$};
-\draw (b-b)--(1.7,1.51) |- ([xshift=-1.42mm]i-g) (1.7,1.51) |- (k-g);
-\draw (f-b)--(2.82,-1.44) |- ([xshift=-1.42mm]j-g) (2.82,-1.44) |- (l-g);
-\foreach \p in {a,b,e,f}{\draw ([xshift=-1.42mm]\p-g)--++(-.22,0);}
-\foreach \p in {c,d,g,h}{\draw (\p-g)--++(-.22,0);}
-\node at (2.2,-4.68) {$\dfrac{160\times 4/3}{4.2}=50$};
-\node at (4.38,-.38) {$?$};
-\node at (1.1,-5.88) {$\mathrm{area}=8\times8+4\times25=164$};
-
-\begin{scope}[xshift=6.1cm]
-\pic (a) at (0,0.52) {mos};
-\pic at (0,0.52) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (a-s) {$10$};
-\pic (b) at (1.33,0.52) {mos};
-\pic at (1.33,0.52) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (b-s) {$10$};
-\pic (c) at (0,-0.3) {mos};
-\pic at (0,-0.3) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (c-s) {$10$};
-\pic (d) at (1.33,-0.3) {mos};
-\pic at (1.33,-0.3) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (d-s) {$10$};
-
-\pic (e) at (0,-1.12) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (e-s) {$6$};
-\pic (f) at (1.33,-1.12) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (f-s) {$6$};
-\pic (g) at (0,-1.94) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (g-s) {$6$};
-\pic (h) at (1.33,-1.94) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (h-s) {$6$};
-
-\pic (j) at (2.75,-0.08) {mos};
-\pic at (2.75,-0.08) {invbubble};
-\node[anchor=west,text=red,inner sep=0pt] at (j-s) {$24$};
-\pic (k) at (2.75,-1.09) {mos};
-\node[anchor=west,text=red,inner sep=0pt] at (k-s) {$12$};
-
-\draw (a-t)--(b-t) (a-b)--(c-t) (b-b)--(d-t) (c-b)--(d-b)--(f-t) (c-b)--(e-t);
-\draw (e-b)--(g-t) (f-b)--(h-t) (g-b)--(h-b);
-\draw (j-b)--(k-t) (j-b)--(3.22,-.47) node[right] {$Y$} (k-b) node[ground]{};
-\draw (j-t)--(2.75,.54) (2.55,.54)--(2.95,.54);
-\draw (d-b)--(1.95,-.69) |- ([xshift=-1.42mm]j-g) (1.95,-.69) |- (k-g);
-\foreach \p in {a,b,c,d}{\draw ([xshift=-1.42mm]\p-g)--++(-.22,0);}
-\foreach \p in {e,f,g,h}{\draw (\p-g)--++(-.22,0);}
-\draw[->] (-.36,-2.14) to[out=233,in=80] (-.65,-2.86);
-\node at (-.65,-3) {$\rho$};
-\node at (1.26,-4.68) {$\dfrac{160\times1}{4.5}=36$};
-\node at (2.25,-5.88) {$\mathrm{area}=4\times10+4\times6+24+12=100$};
-\end{scope}
-\end{scope}
-
-\end{tikzpicture}
+\includegraphics[page=8,trim={97bp 122bp 66bp 226bp},clip,width=0.85\linewidth]{assets/08-comb Sec 9.1 and 9.2.pdf}\par
+{\small اندازه‌ی ترانزیستورهای دو پیاده‌سازی، اسلاید ۸ \lr{Combinational Circuit Design}، اقتباس درسی از اسلایدهای \lr{David Money Harris}، ۲۰۱۱.}
 \end{center}
+{\centering
+\begin{latin}
+\centering
+\(\mathrm{area}=8\times8+4\times25=164\)
+\qquad
+\(\mathrm{area}=4\times10+4\times6+24+12=100\)\quad\rl{؟}
+\end{latin}
+}
 
 گیت \lr{Compound} از نظر \lr{area} خیلی بهتر شد.
 
@@ -194,7 +41,10 @@
 
 به همین دلیل در عمل از \lr{AOI} استفاده می‌شود.
 
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۹۴.}
-کنار پایین مدار سمت راست، نشان دست‌نویس به‌صورت \(\rho\) حدس زده شده است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} این مقایسه برای بار \(160\) و سقف ظرفیت ورودی \(16\) در مثال اسلاید است. اندازه‌ها به مدل مقاومت برابر و برآورد مساحت از مجموع عرض ترانزیستورها متکی‌اند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{sec. 9.2.1.2; Combinational Circuit Design, slides 7--9.}}}
 
 \end{document}

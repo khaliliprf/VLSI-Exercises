@@ -3,22 +3,15 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی یازدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۱\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \textbf{\(\curvearrowleft\) \lr{Noise Margins}}\\
-بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\) را \lr{Indeterminate Region} (ناحیه‌ی نامشخص)\\
+بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\) را \lr{Indeterminate Region} (ناحیه‌ی نامشخص)
 می‌گیریم.
 
 \medskip
-\(V_{\mathrm{IH}}-V_{\mathrm{OH}}=NM_{\mathrm{H}}\)\uncertainmark{۱}
+\(V_{\mathrm{IH}}-V_{\mathrm{OH}}=NM_{\mathrm{H}}\)
 \quad : حاشیه (بودجه) تحمل نویز در \lr{High}\\
 \(V_{\mathrm{IL}}-V_{\mathrm{OL}}=NM_{\mathrm{L}}\)
 \quad : حاشیه (بودجه) تحمل نویز در \lr{Low}
@@ -26,14 +19,14 @@
 \medskip
 \(\ast\) \textbf{سؤال)} اگر حاشیه نویزها را زیاد کنیم، چه مشکلی ایجاد می‌شود؟\\
 خوب نیست. چون با کوچک‌ترین تغییر، منطق عوض می‌شود.\\
-وقتی فاصله‌ی \lr{undefined} داشته باشیم، اگر ولتاژ به دلیل نویز در این فضا\\
+وقتی فاصله‌ی \lr{undefined} داشته باشیم، اگر ولتاژ به دلیل نویز در این فضا
 بیفتد، گیت دوم اعلام نامشخص می‌کند و خروجی دوباره ارسال می‌شود.\\
 ولی اگر این فاصله نباشد، با اندک نویزی از ۰ به ۱ (و برعکس) می‌رود.
 
 \medskip
 پس در یک طراحی خوب باید:
 
-۱) \(NM_{\mathrm{L}}=NM_{\mathrm{H}}\): چون در غیر این صورت، اگر حاشیه نویزها برابر نباشد\\
+۱) \(NM_{\mathrm{L}}=NM_{\mathrm{H}}\): چون در غیر این صورت، اگر حاشیه نویزها برابر نباشد
 به این معنی است که در یک خروجی، بیشتر از دیگری خطاپذیره.
 
 ۲) \lr{Inverter} متقارن است.
@@ -41,8 +34,9 @@
 ۳) تعریف فاصله‌ی معقول بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)
 (\lr{undefined Region} مناسب).
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۳.}
-در [۱]، ترتیب تفریق سطر \(NM_{\mathrm{H}}\) طبق دست‌نوشته حفظ شده است.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} در سطر \lr{High} ترتیب تفریق وارونه است. طبق کتاب، \(NM_{\mathrm{H}}=V_{\mathrm{OH}}-V_{\mathrm{IH}}\) و \(NM_{\mathrm{L}}=V_{\mathrm{IL}}-V_{\mathrm{OL}}\). حاشیه‌ی بزرگ‌تر، تحمل نویز بیشتر می‌دهد. در ناحیه‌ی بین \(V_{\mathrm{IL}}\) و \(V_{\mathrm{IH}}\)، تفسیر منطقی خروجی تضمین‌شده نیست. بازفرستادن سیگنال به وجود مدار یا پروتکل جداگانه نیاز دارد.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.5.3, eqs. (2.58)--(2.59).}}}
 
 \end{document}

@@ -3,52 +3,42 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی چهارم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۲۳\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\ast\) \lr{pMOS Transistor}:}
 
 \medskip
-اینجا \lr{Source} و \lr{drain} با بار مثبت \lr{dope} شدند و بدنه\\
+اینجا \lr{Source} و \lr{drain} با بار مثبت \lr{dope} شدند و بدنه
 با بار منفی \lr{dope} شده است.
 
 لایه‌ی دی‌اکساید \lr{Si} و بعد \lr{Poly Silicon} را داریم.\\
-\textbf{بدنه به \(V_{dd}\)} وصل می‌شود و اگر \lr{gate}، \lr{Low} باشد ترانزیستور\\
+\textbf{بدنه به \(V_{dd}\)} وصل می‌شود و اگر \lr{gate}، \lr{Low} باشد ترانزیستور
 روشن می‌شود.\\
 اینجا هم میدان اثرگذار است نه جریان.\\
-رابطه‌ی جریان \(\mathord{-}\) ولتاژ، \(I\)، \(V_{gs}\) و \(V_{ds}\) را منفی می‌کنیم و\\
-نمودار در ناحیه‌ی سه قرار می‌گیرد. (\(V_t\) هم منفی است.)\\
+رابطه‌ی جریان \(\mathord{-}\) ولتاژ، \(I\)، \(V_{gs}\) و \(V_{ds}\) را منفی می‌کنیم و
+نمودار در ناحیه‌ی سه قرار می‌گیرد. (\(V_t\) هم منفی است.)
 \textbf{\(V_s\) اینجا از همه مثبت‌تر است و خود \(V_{dd}\) است.}
 
 \medskip
 \textbf{سؤال)} آیا \(\mu\) حفره‌ها به اندازه‌ی \(\mu\) الکترون‌ها است؟ خیر.\\
 حفره‌ها بزرگ‌ترند و \(\mu\)شان کمتر است.
 
-اگر تعریف کنیم \(\mu_n\) برای \lr{nMOS} و \(\mu_p\) برای \lr{pMOS} باشد،\\
-طبق تجربه، اینکه \(\mu_n\) چند برابر \(\mu_p\) است، بستگی به\\
+اگر تعریف کنیم \(\mu_n\) برای \lr{nMOS} و \(\mu_p\) برای \lr{pMOS} باشد،
+طبق تجربه، اینکه \(\mu_n\) چند برابر \(\mu_p\) است، بستگی به
 پراسس دارد، ولی بین ۲ تا ۳ برابر بزرگ‌تر است.\\
-کتاب هریس ۲ در نظر می‌گیرد. (ولی در عمل باید \lr{process} را در\\
+کتاب هریس ۲ در نظر می‌گیرد. (ولی در عمل باید \lr{process} را در
 نظر بگیریم.)
 
 \medskip
 حالا اگر فرض کنیم \(\displaystyle\frac{\mu_n}{\mu_p}=2\) باشد،
-\textbf{برای اینکه بتوانیم \lr{pMOS}~ای\\
-داشته باشیم که به ازای \(V_{ds}\) یکسان، همان جریان را بدهد\\
-که \lr{nMOS} می‌داده، باید \(\omega\)\uncertainmark{۱} را در \lr{pMOS} دو برابر کنیم.}
+\textbf{برای اینکه بتوانیم \lr{pMOS}~ای
+داشته باشیم که به ازای \(V_{ds}\) یکسان، همان جریان را بدهد
+که \lr{nMOS} می‌داده، باید \(W\) را در \lr{pMOS} دو برابر کنیم.}
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۱.}
-در [۱]، نشانه‌ی عرض در سطر پایانی با \(\omega\) آمده است. خوانش \(w\) نیز ممکن است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} نواحی \lr{Source} و \lr{Drain} در \lr{pMOS} از نوع \lr{p} و بدنه از نوع \lr{n} است. مقایسه‌ی عرض‌ها به برابری طول کانال، ظرفیت اکسید و بایاس‌های مؤثر نیاز دارد. با \(\mu_n/\mu_p=2\) و فرض‌های یکسان، \(W_p=2W_n\) قدرمطلق جریان‌ها را برابر می‌کند. کتاب تفاوت تحرک را به اندازه‌ی هندسی حامل نسبت نمی‌دهد.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.2.1--2.2.2, figs. 2.4, 2.7.}}}
 
 \end{document}

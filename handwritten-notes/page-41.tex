@@ -3,20 +3,15 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
+\textbf{\(\curvearrowleft\) \lr{pMOS operation}}
+
 \noindent\(\begin{aligned}
  I_{\mathrm{sat}-p}&=\tfrac{k_p}{2}(\lvert V_{gs}\rvert-\lvert V_{tp}\rvert)^2\\
- &=k_p/2\,(V_{DD}-V_{\mathrm{in}}-V_t)\quad(V_{tp}=V_{tn})\text{\rl{\uncertainmark{۱}}}
-\end{aligned}\)\hfill جلسه‌ی یازدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۱\endL} \lr{Date:}\par
-\hrule
-\medskip
-
-\textbf{\(\curvearrowleft\) \lr{pMOS operation}}
+ &=k_p/2\,(V_{DD}-V_{\mathrm{in}}-V_t)\quad(V_{tp}=V_{tn})
+\end{aligned}\)
 
 \[
 \begin{array}{ccc}
@@ -37,59 +32,47 @@ V_{\mathrm{in}}<V_{DD}+V_{tp} & V_{\mathrm{in}}<V_{DD}+V_{tp}\\
     V_{dsp}&=V_{\mathrm{out}}-V_{DD}
   \end{aligned}\right.
 \]
-چون \lr{pMOS} به قدرمطلقش \lr{nMOS} می‌شود، از روی
+برای \lr{pMOS} با قدرمطلق مثل \lr{nMOS} می‌شود، از روی
 \(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\).
 
 \medskip
 \textbf{\(\curvearrowleft\) \lr{(VTC) Voltage Transfer characteristics}}\\
-منحنی \fbox{\rl{\(V_{\mathrm{out}}\) نسبت به \(V_{\mathrm{in}}\)}}\\
+منحنی \fbox{\rl{\(V_{\mathrm{out}}\) نسبت به \(V_{\mathrm{in}}\)}}
 به ازای \(V_{\mathrm{in}}=0\): \lr{nMOS} قطع و \lr{pMOS} خطی
 \(\Leftarrow\) \(V_{\mathrm{out}}=V_{DD}\).\\
 \(\lvert V_{gs}\rvert-\lvert V_t\rvert\;?\;\lvert V_{ds}\rvert\)
 
-\noindent\begin{tikzpicture}[x=1cm,y=1cm,semithick,font=\small]
-  \node[anchor=west,inner sep=0pt] at (0,1.76) {%
-    \(\begin{array}{c|c|c}
+\noindent
+\begin{minipage}[c]{0.54\linewidth}
+\centering\small
+\(\begin{array}{c|c|c}
       \mathrm{Region}&\mathrm{nMOS}&\mathrm{pMOS}\\ \hline
       \mathrm{A}&\mathrm{Cutoff}&\mathrm{Linear}\\
       \mathrm{B}&\mathrm{Saturat}&\mathrm{Linear}\\
       \mathrm{C}&\mathrm{Saturation}&\mathrm{Saturation}\\
       \mathrm{D}&\mathrm{Linear}&\mathrm{Saturation}\\
       \mathrm{E}&\mathrm{Linear}&\mathrm{Cutoff}
-    \end{array}\)};
-  \node[anchor=west,inner sep=0pt,font=\scriptsize] at (6.05,2.52)
-    {\(\left\{\begin{smallmatrix}
+    \end{array}\)
+
+\lr{A}\quad \(\left\{\begin{smallmatrix}
         V_{gs}=V_{DD}\\
         (V_{gs}-V_t)>V_{ds}=0
-      \end{smallmatrix}\right.\)\rl{\uncertainmark{۲}}};
-  \draw[->] (8.60,0) -- (15.75,0);
-  \draw[->] (9.13,-0.27) -- (9.13,3.54);
-  \foreach \x in {10.25,11.50,13.07,14.45} {\draw[dashed] (\x,0)--(\x,3.32);}
-  \draw[blue!55!black] (9.13,2.83) -- (10.12,2.83)
-    .. controls (10.72,2.83) and (11.12,2.38) .. (11.50,1.87)
-    -- (11.50,0.96)
-    .. controls (11.64,0.46) and (12.31,0.12) .. (12.98,0.03)
-    -- (14.45,0);
-  \node[left] at (9.13,2.83) {\(V_{DD}\)};
-  \node[below] at (10.25,0) {\(V_{tn}\)};
-  \node[below] at (11.55,0) {\(\frac{V_{DD}}{2}\)};
-  \node[below] at (13.07,0) {\(V_{DD}+V_{tp}\)};
-  \node[below] at (14.62,0) {\(V_{DD}\)};
-  \node[red!65!black] at (9.70,3.12) {\lr{A}};
-  \node[red!65!black] at (10.86,3.12) {\lr{B}};
-  \node[right,red!65!black] at (11.48,1.45) {\lr{C}};
-  \node[red!65!black] at (12.23,0.52) {\lr{D}};
-  \node[red!65!black] at (13.70,0.31) {\lr{E}};
-\end{tikzpicture}
+      \end{smallmatrix}\right.\)
+\end{minipage}\hfill
+\begin{minipage}[c]{0.43\linewidth}
+\centering
+\includegraphics[page=116,trim={316bp 484bp 88bp 106bp},clip,width=\linewidth]{assets/CMOS VLSI Design A Circuits and Systems Perspective, 4th Edition (2011).pdf}\par
+{\small منحنی \lr{VTC} معکوس‌کننده‌ی متقارن، برگرفته از شکل ۲.۲۶، نمودار \lr{(c)}، صفحه‌ی ۸۹ کتاب.}
+\end{minipage}\par
 
 \medskip
-\(\ast\) \textbf{توجه)} در ناحیه‌ی \lr{C} که داریم \(V_{\mathrm{in}}=V_{DD}/2\)، یعنی به ازای \(V_{\mathrm{in}}\) ثابت،\\
-هر ولتاژی در خروجی می‌توان دید. یعنی به ازای یک \(V_{\mathrm{in}}\) مشخص، نمی‌دانیم\\
+\(\ast\) \textbf{توجه)} در ناحیه‌ی \lr{C} که داریم \(V_{\mathrm{in}}=V_{DD}/2\)، یعنی به ازای \(V_{\mathrm{in}}\) ثابت،
+هر ولتاژی در خروجی می‌توان دید. یعنی به ازای یک \(V_{\mathrm{in}}\) مشخص، نمی‌دانیم
 \(V_{\mathrm{out}}\) چیست \(\Leftarrow\) هیچ کنترلی روی \lr{device} نداریم \(\Leftarrow\) \lr{Inverter} ناپایدار.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۱.}
-در [۱]، سطر دوم فرمول حاشیه با پرانتزِ بدون توان مطابق اسکن آمده است.
-در [۲]، عبارت ریزِ کنار سطر \lr{A} با خوانش احتمالی درج شده است.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} سطر دوم یادآوری باید توان دوم داشته باشد. با \(\lvert V_{tp}\rvert=V_{tn}=V_t\)، قدرمطلق جریان اشباع \lr{pMOS} برابر \(\tfrac{k_p}{2}(V_{DD}-V_{\mathrm{in}}-V_t)^2\) است. در ناحیه‌ی \lr{C}، همان‌طور که در شکل دیده می‌شود، خط عمودی نتیجه‌ی فرض جریان اشباع مستقل از \(V_{ds}\) است. با مدولاسیون طول کانال، شیب بزرگ و محدود می‌شود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.2.2, 2.5.1, figs. 2.26(c), 2.27.}}}
 
 \end{document}

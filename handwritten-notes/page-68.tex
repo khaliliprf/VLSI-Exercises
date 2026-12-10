@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی هفدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۲\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \lr{Power static}
 
@@ -21,7 +17,7 @@
 
 \(\leftarrow\) \(P_{\mathrm{dyn}}\) \lr{Example}
 
-تراشه‌های حافظه، بیشترین به خاطر ماهیت مدارشان.\textsuperscript{[۱]}
+تراشه‌های حافظه، به‌خاطر ماهیت مدارشان بیشتر هستند.
 
 عرض متوسط \lr{logic} بیشتر از حافظه است، چون بار زیادی را درایو می‌کند.
 
@@ -37,18 +33,20 @@
 
 ۱) \lr{Activity Factor}
 
-\(P_i\) = احتمال ۱ بودن \lr{node \(i\)} \(\Longrightarrow\) احتمال صفر بودن \(=1-P_i=\bar P_i\).
+\(P_i\) = احتمال ۱ بودن \lr{node \(i\)} \(\Longleftarrow\) احتمال صفر بودن \(=1-P_i=\bar P_i\).
 \[
   \Rightarrow\quad \alpha_i=\bar P_i\times P_i
 \]
-اگر \lr{Switch} نکنیم، یکی از این \(P_i\) یا \(\bar P_i\) یک است \(\longleftarrow \alpha_i=0\).
+اگر \lr{Switch} نکنیم، یکی از این \(P_i\) یا \(\bar P_i\) یک است \(\Longleftarrow\) \(\alpha_i=0\).
 
 ولی غیر از این، \(\alpha_i\) میزان فعالیت را نشان می‌دهد.
 
 \(\alpha\) را برحسب گیت‌ها (\lr{AND}، \lr{OR}، \(\ldots\)) می‌بینیم.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۶۸.}
-در [۱]، سطر نخست مثال \(P_{\mathrm{dyn}}\) به همین صورت ناتمام به نظر می‌رسد.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \(\alpha_i=P_i(1-P_i)\) با فرض استقلال دو نمونه‌ی پیاپی به دست می‌آید. در حالت کلی \(\alpha_i=\Pr(X_{k-1}=0,\ X_k=1)\) است. مقایسه‌ی منطق و حافظه در مثال کتاب به تعداد ترانزیستورها، بار و نرخ فعالیت مفروض در همان مثال وابسته است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{sec. 5.2.1, ex. 5.1.}}}
 
 \end{document}

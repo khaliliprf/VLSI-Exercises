@@ -6,18 +6,15 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\textbf{\lr{A VLSI}}\hfill جلسه‌ی دوم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۷/۱۸\endL} \lr{Date:}\par
-\hrule
-\medskip
+\textbf{\lr{A VLSI}}
 
 \noindent\begin{tikzpicture}[
   branch/.style={->,semithick},
-  voltage/.style={anchor=west,inner sep=0pt}
+  voltage/.style={anchor=east,inner sep=0pt}
 ]
-  \node[voltage] at (1.45,0) {\(V_{gs}=V_g-V_s\)};
-  \node[voltage] at (1.45,-0.72) {\(V_{gd}=V_g-V_d\)};
-  \node[voltage] at (1.45,-1.44) {\(V_{ds}=V_d-V_s=V_{gs}-V_{gd}\)};
+  \node[voltage] at (12.15,0) {\(V_{gs}=V_g-V_s\)};
+  \node[voltage] at (12.15,-0.72) {\(V_{gd}=V_g-V_d\)};
+  \node[voltage] at (12.15,-1.44) {\(V_{ds}=V_d-V_s=V_{gs}-V_{gd}\)};
   \node[anchor=west,inner sep=0pt] at (13.25,-0.54) {%
     \begin{minipage}{2.3cm}
       \setRTL
@@ -34,12 +31,12 @@
 \medskip
 \(\ast\) ترانزیستورها متقارن ساخته می‌شوند (فرقی بین
 \lr{Source} و \lr{drain} نیست).\\
-ولی چون همه‌چیز را می‌خواهیم بر اساس بدنه اندازه‌گیری کنیم، ما همیشه\\
-\(V_s=0\) را می‌گیریم (مثل ولتاژ بدنه). بعضی اوقات، اگر ترانزیستور\\
+ولی چون همه‌چیز را می‌خواهیم بر اساس بدنه اندازه‌گیری کنیم، ما همیشه
+\(V_s=0\) را می‌گیریم (مثل ولتاژ بدنه). بعضی اوقات، اگر ترانزیستور
 سه‌پایه باشد، یعنی شرکت، از داخل \lr{Source} و بدنه را اتصال کوتاه می‌کند.\\
 ولی اگر چهار پایه داشت، اول بدنه را زمین می‌کنیم و بعد به \lr{Source} اتصال کوتاه.
 
-\(\leftarrow\) پایه‌ی \lr{Source}: هر پایه‌ای که به بدنه اتصال کوتاه کردیم، ما\\
+\(\leftarrow\) پایه‌ی \lr{Source}: هر پایه‌ای که به بدنه اتصال کوتاه کردیم، ما
 آن پایه را برای \lr{nMOS}، پایه‌ی \lr{Source} تعریف کردیم.
 
 \medskip
@@ -70,7 +67,7 @@
       حالا اگر \(V_{gd}\) داشته باشیم، جریان می‌تواند عبور کند.\\
       جهت قراردادی جریان از \(-\leftarrow+\) ولی جهت واقعی برعکس.\\
       ولتاژها نمی‌توانند هر مقداری داشته باشند و با هم ارتباط دارند.\\
-      اگر \(V_{gd}=V_{gs}\) (یا کمی بیشتر)، در این حالت کانال حالت\\
+      اگر \(V_{gd}=V_{gs}\) (یا کمی بیشتر)، در این حالت کانال حالت
       مستطیل‌شکل است.\\
       اگر \(V_{gd}\) بیشتر شود، کانال شکل مستطیلی‌اش را از دست می‌دهد.
     \end{minipage}
@@ -80,5 +77,10 @@
   \draw[branch] (junction) -- (12.99,-2.26) -- (12.59,-2.26);
   \fill (junction) circle[radius=1.2pt];
 \end{tikzpicture}
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} اتصال بدنه به \lr{Source} یک حالت خاص است. در مدل متقارن \lr{nMOS}، پایانه‌ی کم‌پتانسیل‌تر \lr{Source} است. در \(V_{gs}\) ثابت، با بالا رفتن \(V_{ds}\)، مقدار \(V_{gd}\) کم می‌شود و کانال نزدیک \lr{Drain} باریک‌تر می‌شود. در \(V_{gd}=V_{gs}\)، ولتاژ \(V_{ds}\) و جریان خالص صفرند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.2.1, fig. 2.3.}}}
 
 \end{document}

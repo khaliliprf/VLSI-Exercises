@@ -3,22 +3,15 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی چهاردهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۳۰\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\curvearrowleft\) \lr{Elmore Delay}}\\
 تأخیر محاسبه‌شده با \lr{Elmore} دقیق‌تر از مدل \lr{RC} است.
 
 \medskip
 \(\ast\) \textbf{نکات مهم در تحلیل درخت \lr{Elmore}:}\\
-۱) \lr{Source} کجاست: بعضی اوقات منبع ولتاژ و بعضی اوقات زمین را باید مبنا\\
+۱) \lr{Source} کجاست: بعضی اوقات منبع ولتاژ و بعضی اوقات زمین را باید مبنا
 قرار دهیم. (مثلاً برای \lr{Falling}، زمین مبناست.)
 
 ۲) کدام مقاومت‌ها در \lr{Steady state} سیستم، تأثیرگذارند.
@@ -33,25 +26,25 @@
 
 \medskip
 در مسیر تخلیه (\lr{Falling})، همه‌ی خازن‌هایی که شارژ شده‌اند، تخلیه می‌شوند.
-پس مقدار\\
+پس مقدار
 \(RC\)هایی که می‌بینیم نسبت به \lr{Source} را باید اندازه بگیریم.
-\lr{Source} اینجا زمین\\
+\lr{Source} اینجا زمین
 است چون زمین تخلیه می‌کند.
 
 \noindent برای \(\text{\lr{node}}\,n_1\): \qquad
 \(\displaystyle RC=\frac R3\times3C\)\\
 برای \(\text{\lr{node}}\,n_2\): \qquad
-\(\displaystyle {}=\frac{2R}{3}\times3C\)\uncertainmark{۱}\\
+\(\displaystyle 2RC=\frac{2R}{3}\times3C\)\\
 برای \(\text{\lr{node}}\,n_3\): \qquad
-\(\displaystyle 12RC+5hRC=\frac{3R}{3}\times(9+5h)C\)\uncertainmark{۲}
+\(\displaystyle (9+5h)RC=\frac{3R}{3}\times(9+5h)C\)
 
 \medskip
 \(\ast\) اگر ترانزیستور قطع و سوئیچ باز باشد، باز هم خازنش را در نظر می‌گیریم.\\
 چون \lr{Charge} و \lr{Decharge} خازن فرقی ندارد و \lr{Transition} مهم است.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۹.}
-در [۱]، نتیجه‌ی سطر \(n_2\) در سمت چپ مساوی نوشته نشده است.
-در [۲]، مقدار \(12RC+5hRC\) در سطر \(n_3\) مطابق اسکن ثبت شده است.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} در سطر \(n_3\) دست‌نوشته، \(12RC+5hRC\) ثبت شده است که نتیجه‌ی جمع سه سهم است. سهم‌های \(n_1,n_2,n_3\) به‌ترتیب \(RC\)، \(2RC\) و \((9+5h)RC\) هستند. در نتیجه \(t_{pdf}=RC+2RC+(9+5h)RC=(12+5h)RC\).
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 4.3.5, ex. 4.7, fig. 4.15(a), p. 152.}}}
 
 \end{document}

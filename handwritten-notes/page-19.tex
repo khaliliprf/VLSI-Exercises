@@ -3,28 +3,20 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی ششم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
 
 \medskip
 اگر رابطه را با در نظر گرفتن سرعت \(v_{\max}=v_{\mathrm{sat}}\) بازنویسی کنیم، داریم:
 \[
-  I_{ds}=C_{\mathrm{ox}}\,\omega\,(V_{gs}-V_t)v_{\max}
-        \text{\rl{\uncertainmark{۱}}}
+  I_{ds}=C_{\mathrm{ox}}\,W\,(V_{gs}-V_t)v_{\max}
 \]
 ملاحظه می‌شود که در این معادله، \(L\) تأثیری روی جریان ندارد.\\
 در این رابطه اگر \(V_{gs}=V_{DD}\) بگیریم، جریان با توان اول \(V_{DD}\) متناسب است.
 
-اما در دنیای واقعی، یک توان \(1<\alpha<2\) در نظر می‌گیریم. (به ویژگی‌های\\
+اما در دنیای واقعی، یک توان \(1<\alpha<2\) در نظر می‌گیریم. (به ویژگی‌های
 مواد و پراسس وابسته است.) مقدار \(\alpha\) با سعی و خطا به دست میاد.
 
 \medskip
@@ -43,18 +35,13 @@
   \begin{aligned}
     I_{d\mathrm{sat}} &= P_c\,\frac{\beta}{2} V_{\mathrm{GT}}^\alpha,\\[3pt]
     V_{d\mathrm{sat}} &= P_v\, V_{\mathrm{GT}}^{\alpha/2}
-      \text{\rl{\uncertainmark{۲}}}.
+      .
   \end{aligned}
 \]
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۹.}
-در [۱]، شکل‌های دست‌نویسِ عرض و سرعت با خوانش‌های \(\omega\) و \(v\)
-آمده‌اند. برای عرض، \(w\) نیز ممکن است.\par
-در [۲]، شکل حروف ضرایبِ دو رابطه با خوانش احتمالی \(P_c\) و \(P_v\) آمده است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} خوانش \(P_c\) و \(P_v\) با کتاب منطبق است. \(V_{\mathrm{GT}}=V_{gs}-V_t\) و \(\alpha\)، \(\beta P_c\) و \(P_v\) از برازش مدل به دست می‌آیند. بازه‌ی مدل \(1\leqslant\alpha\leqslant2\) است و شاخه‌ی خطی و اشباع برای قطعه‌ی روشن‌اند. برای اشباع کامل سرعت، جریان با \(V_{DD}-V_t\) متناسب است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 2.4.1, eqs. (2.29)--(2.31).}}}
 
 \end{document}

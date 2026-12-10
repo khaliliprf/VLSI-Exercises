@@ -3,15 +3,8 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
-
-\noindent\mbox{}\hfill جلسه‌ی هفتم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۷\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \textbf{\(\curvearrowleft\) رفتار غیرایده‌آل ترانزیستور}
 
@@ -19,27 +12,37 @@
 
 \textbf{\(\bullet\) \lr{DIBL}}
 
-\textbf{پدیده‌ی \lr{DIBL} به ازای \(V_{ds}\)های بزرگ خودش را بیشتر نشان می‌دهد، پس\\
+\textbf{پدیده‌ی \lr{DIBL} به ازای \(V_{ds}\)های بزرگ خودش را بیشتر نشان می‌دهد، پس
 این پدیده را معمولاً وقتی ترانزیستور به اشباع رفت، مشاهده می‌کنیم.}\\
 خلاصه: افزایش \(V_{ds}\) \(\leftarrow\) کاهش \lr{Barrier} \(\leftarrow\)
 افزایش \(I\) \(\leftarrow\) \(V_t\downarrow\)
 
 \medskip
-\lr{DIBL} در کنار \textbf{پدیده‌ی مدولاسیون طول کانال}، به ازای افزایش \(V_{ds}\)، باعث\\
+\lr{DIBL} در کنار \textbf{پدیده‌ی مدولاسیون طول کانال}، به ازای افزایش \(V_{ds}\)، باعث
 \textbf{افزایش جریان} می‌شود.
 
-\noindent\hfill
+\begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,semithick]
-  \draw (0,0) -- (5.7,0);
-  \draw (0.25,0) .. controls (0.56,0.83) and (0.63,1.15) .. (1.43,1.15)
-    .. controls (2.20,1.15) and (2.35,0.88) .. (2.55,0);
-  \draw (0.25,0) .. controls (0.58,0.70) and (0.66,0.90) .. (1.35,0.90)
-    .. controls (1.95,0.90) and (2.02,0.63) .. (2.16,0);
-  \draw (0.25,0) .. controls (0.61,0.37) and (0.70,0.50) .. (1.25,0.50)
-    .. controls (1.64,0.50) and (1.71,0.29) .. (1.85,0);
-\end{tikzpicture}\hspace{1.5em}\par
+  \draw[->] (0,0) -- (10.75,0);
+  \draw[->] (0,0) -- (0,2.1) node[anchor=south west] {\rl{انرژی پتانسیل الکترون}};
+  \draw[thick] (0.25,0.33) .. controls (1.1,0.33) and (1.25,1.66) .. (2.65,1.66)
+    .. controls (4.25,1.66) and (6.8,1.18) .. (9.5,1.10);
+  \draw[thick,dashed] (0.25,0.33) .. controls (1.1,0.33) and (1.35,1.36) .. (2.65,1.36)
+    .. controls (4.25,1.36) and (6.8,0.89) .. (9.5,0.68);
+  \draw[thick,dotted] (0.25,0.33) .. controls (1.1,0.33) and (1.4,1.03) .. (2.65,1.03)
+    .. controls (4.25,1.03) and (6.9,0.56) .. (9.5,0.23);
+  \node[anchor=west] at (9.5,1.10) {\(V_{ds,1}\)};
+  \node[anchor=west] at (9.5,0.68) {\(V_{ds,2}\)};
+  \node[anchor=west] at (9.5,0.23) {\(V_{ds,3}\)};
+  \node[above] at (6.7,1.54) {\(V_{ds,1}<V_{ds,2}<V_{ds,3}\)};
+  \node[below] at (0.4,0) {\lr{Source}};
+  \node[below] at (9.5,0) {\lr{Drain}};
+  \node[below] at (5,-0.36) {\rl{موقعیت در امتداد کانال}};
+\end{tikzpicture}\par
+{\small نمای کیفیِ کاهش سدِ سمت \lr{Source} با افزایش \(V_{ds}\) در \(V_{gs}\) و طول کانال ثابت. بازترسیم بر پایه‌ی بخش ۲.۴.۳.۲ کتاب.}
+\end{center}
 
-تفاضل بین مقادیری که در یک \(V_{gs}\) ثابت، برای دو \(V_{ds}\) متفاوت داریم،\\
+تفاضل بین مقادیری که در یک \(V_{gs}\) ثابت، برای دو \(V_{ds}\) متفاوت داریم،
 را به \lr{DIBL} تفسیر می‌کنیم.\\
 تأثیر \lr{DIBL} بسیار ناچیز است.
 \[
@@ -47,20 +50,17 @@
 \]
 
 \textbf{\(\bullet\) تأثیر کانال کوتاه:}\\
-وقتی که امروزه طول کانال ترانزیستور کوچک شده، از دو طرف \lr{d} و \lr{S}،\\
-ناحیه‌ی تخلیه‌ی بار\uncertainmark{۱} داریم که از دو طرف میرن داخل کانال.\\
-در این پدیده از جهت مقدار شارژ و مقدار \lr{Carrier} آزادی که در داخل کانال\\
+وقتی که امروزه طول کانال ترانزیستور کوچک شده، از دو طرف \lr{d} و \lr{S}،
+ناحیه‌ی تخلیه داریم که از دو طرف میرن داخل کانال.\\
+در این پدیده از جهت مقدار شارژ و مقدار \lr{Carrier} آزادی که در داخل کانال
 داریم، صحبت کنیم.\\
-اگر طول کانال را کم کردیم، یعنی یک بخشی از \lr{Carrier}هایی که قبلاً قرار بود\\
+اگر طول کانال را کم کردیم، یعنی یک بخشی از \lr{Carrier}هایی که قبلاً قرار بود
 در داخل کانال باشند را جابه‌جا کردیم.\\
 و این موضوع باعث شده که این‌طور برسد که ولتاژ \(V_t\) تابعی از طول کانال شده است.
 
-\medskip
-\hrule
-\smallskip
-{\small
-\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۲۴.}
-در [۱]، «بار» در سطر «ناحیه‌ی تخلیه» در بخش کم‌رنگ اسکن، خوانش احتمالی است.\par
-}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} اثر \lr{DIBL} در کانال کوتاه و \(V_{ds}\) زیاد پررنگ‌تر است و می‌تواند نشتی زیرآستانه را افزایش دهد. در \(V_{gs}\) ثابت، اختلاف جریانِ دو بایاس به سازوکارهایی مانند \lr{Channel-Length Modulation} هم وابسته است. برای برآورد \lr{DIBL} معمولاً تغییر آستانه را میان دو بایاسِ \lr{Drain} می‌سنجند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 2.4.3.2--2.4.3.3, 2.4.4.1.}}}
 
 \end{document}

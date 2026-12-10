@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیستم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۱\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{Real Scaling}
 
@@ -29,7 +25,7 @@
   \qquad
   \underset{\substack{\downarrow\\\text{\rl{فاصله بین مسیرها}}}}{s}
   \qquad
-  t\quad\text{\rl{هم ضخامت}}
+  \underset{\substack{\downarrow\\\text{\rl{ضخامت}}}}{t}
 \]
 اینجا \(L\) دیگه در نظر گرفته نمی‌شود.
 
@@ -40,5 +36,11 @@
 \(\hookleftarrow\) \lr{Semi global}: بین ماژول‌ها (\lr{Functional unit}) هستند که لزوماً کنار هم نیستند ولی خیلی دور نیستند. این دسته هم \(S\) می‌شوند.
 
 \(\hookleftarrow\) \lr{Global}: مثل خط \lr{Clk} که باید در تمام تراشه باشد. اینا طولانی‌تر می‌شوند چون \lr{area} ثابت ولی ابعاد ترانزیستور کم شده \(\longleftarrow\) مسیرها طولانی شده.
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} جنس عایقِ \lr{High-k} به دستیابی به ظرفیت زیاد با ضخامت فیزیکی بیشتر کمک می‌کند. حد پایین \(V_{\mathrm{DD}}\) برای \lr{SRAM} به سلول، فرایند و معیار پایداری وابسته است. تغییر ضخامت و طول سیم هم با لایه و رده‌ی سیم تعیین می‌شود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 7.4.1--7.4.2, 12.2.}}}
 
 \end{document}

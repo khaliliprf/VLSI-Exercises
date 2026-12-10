@@ -6,15 +6,10 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی سیزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۸\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \textbf{\(\curvearrowleft\) \lr{RC Delay}}
 
 برای \lr{pMOS}، باز هم در ورودی گیت، خازن \(kC\) داریم.\\
-برای \lr{Source} علاوه بر خازن \(kC\)، مقاومت \(2R/k\) داریم. چرا\\
+برای \lr{Source} علاوه بر خازن \(kC\)، مقاومت \(2R/k\) داریم. چرا
 \(2R\)؟ به خاطر اینکه \(\frac{1}{2}\mu_n=\mu_p\).
 
 \medskip
@@ -40,9 +35,9 @@
 \end{tikzpicture}
 
 \textbf{توجه)} اگر در ترانزیستور \lr{Source} به \lr{GND} وصل باشد
-\(\leftarrow\) خازن معادلش\\
+\(\leftarrow\) خازن معادلش
 \lr{bypass} و حذف می‌شود.\\
-با توجه به اینکه در حالت پایدار \lr{Inverter} فقط یکی از \lr{nMOS} یا \lr{pMOS}\\
+با توجه به اینکه در حالت پایدار \lr{Inverter} فقط یکی از \lr{nMOS} یا \lr{pMOS}
 روشن است، پس در هر زمان فقط یک \(R\) داریم.\\
 در مجموع برای دوتا \lr{unit Inverter} سری:
 \quad \(d=6RC\).
@@ -84,5 +79,10 @@
  \foreach \x/\y in {4.78/2.53,2.78/1.72,0.78/0.91}
    {\fill[blue!50!black] (\x,\y) circle[radius=1.35pt];}
 \end{tikzpicture}
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \(6RC\) حاصلِ یک مرحله‌ی \lr{Inverter} واحد با مقاومت \(R\)، ظرفیت نفوذی خروجی \(3C\)، و بارِ ورودیِ یک \lr{Inverter} واحدِ دیگر به اندازه‌ی \(3C\) است. تأخیر مسیر شامل دو مرحله به بار مرحله‌ی دوم نیز وابسته است. تقریب یک مقاومت فعال برای هر شاخه در مدل سوئیچ ایده‌آل به کار می‌رود.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{sec. 4.3.3, fig. 4.6, ex. 4.4.}}}
 
 \end{document}

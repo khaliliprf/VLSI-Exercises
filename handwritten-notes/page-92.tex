@@ -6,35 +6,16 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌ویکم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۲۸\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{NRE}
-\begin{center}
-\begin{tikzpicture}[x=1.05cm,y=.7cm]
-\node[anchor=west] at (5.9,0) {\rl{هزینه‌های}};
-\draw (5.8,0)--(5.8,-1.62);
-\draw[->] (5.8,0)--(5.38,0) node[left] {\rl{مهندسی}};
-\draw[->] (5.8,-1.62)--(5.38,-1.62) node[left] {\lr{prototype}};
-\node at (3.77,-.03) {$\left.\vphantom{\begin{matrix}a\\a\\a\end{matrix}}\right\}$};
-\node[anchor=east,align=right] at (3.53,-.03) {\rl{طراح}\\\rl{بیمه، آموزش، کامپیوتر}\\\rl{ابزارهای \lr{CAD}}};
-\node at (3.23,-1.95) {$\left.\vphantom{\begin{matrix}a\\a\end{matrix}}\right\}$};
-\node[anchor=east,align=right] at (3.02,-1.95) {\lr{Mask set}\\\lr{package + test fixture}};
-\end{tikzpicture}
-\end{center}
+\begin{itemize}
+ \item مهندسی: طراح، بیمه، آموزش، کامپیوتر و ابزارهای \lr{CAD}.
+ \item \lr{prototype}: \lr{Mask set} و \lr{package + test fixture}.
+\end{itemize}
 
 \(\leftarrow\) \lr{Fixed cost}
-\begin{center}
-\begin{tikzpicture}[x=1cm,y=.72cm]
-\node[right] at (2.1,0) {\rl{هزینه‌ها}};
-\draw (1.96,0)--(1.96,-1.22);
-\foreach \y/\name in {0/data sheet,-.61/Marketing,-1.22/Yield}{
-  \draw[->] (1.96,\y)--(1.48,\y) node[left] {\lr{\name}};
-}
-\end{tikzpicture}
-\end{center}
+
+هزینه‌ها: \lr{data sheet}، \lr{Marketing} و \lr{Yield}.
 
 \begin{center}
 \lr{Chap 9: Combinational design}
@@ -57,5 +38,11 @@
 گزینه‌ی ۲) استفاده از \lr{NAND} و \lr{NOR} و \lr{NOT}.
 
 به واسطه‌ی ماهیت ترانزیستورهایی که داریم، \lr{Inverting logic} می‌توانیم راحت بسازیم. \lr{Non-Inverting} مستقیم قابل ساخت نیستند.
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} در \lr{Static CMOS} مکمل، شبکه‌های بالاکش و پایین‌کش دوگان‌اند. یک ورودی می‌تواند چند ترانزیستور را کنترل کند، بنابراین تعداد ترانزیستورهای هر شبکه به توپولوژی و تکرار متغیرها هم وابسته است. تقسیم هزینه‌ها در کتاب بر پایه‌ی مدل اقتصادیِ ساخت و طراحی است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 9.2.1, 14.5.}}}
 
 \end{document}

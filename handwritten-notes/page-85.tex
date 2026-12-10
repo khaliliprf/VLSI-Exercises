@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی نوزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۹/۱۹\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 \(\leftarrow\) \lr{Electro migration}
 
@@ -25,9 +21,11 @@
 
 راه‌حل: چگالی جریان \(I_{\mathrm{rms}}\) باید در حد:
 \[
+\begin{gathered}
  J_{\mathrm{rms}}<15\,\mathrm{mA}/\mu\mathrm m^2
- \qquad
+ \\[6pt]
  I_{\mathrm{rms}}=\sqrt{\frac{\displaystyle\int_0^{\infty} I^2(t)\,dt}{T}}
+\end{gathered}
 \]
 
 \(\leftarrow\) \lr{overvoltage failure}
@@ -41,5 +39,11 @@
 \(\checkmark\) \lr{Punch-through}: این قوس آنقدر می‌تواند جدی باشد که لایه‌ی \lr{ox} را سوراخ کند. در \(V_{ds}\) بزرگ، می‌تواند دو سر \(d\) و \(s\) را قطع کند.
 
 می‌توان به عنوان فیوز استفاده کرد که اگر جریان زیادی عبور کرد، قطع کند که بقیه مدار آسیب نبیند \(\longleftarrow\) برای حفاظت (\lr{termistor}).
+
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} برای جریان دوره‌ای، \(I_{\mathrm{rms}}=\sqrt{\frac1T\int_0^T I^2(t)\,\mathrm dt}\) است. \(J_{\mathrm{rms}}\) از تقسیم جریان مؤثر بر سطح مقطع به دست می‌آید. حد مجاز چگالی جریان به لایه، فرایند و شرایط حرارتی وابسته است.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 7.3.3.2, 7.3.5.}}}
 
 \end{document}

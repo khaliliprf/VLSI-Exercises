@@ -3,41 +3,31 @@
 \documentclass[12pt,a4paper]{article}
 \input{tex/preamble}
 
-\newcommand{\uncertainmark}[1]{\textsuperscript{[#1]}}
-
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی سیزدهم \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۸/۲۸\endL} \lr{Date:}\par
-\hrule
-\medskip
-
 \textbf{\(\curvearrowleft\) \lr{3-input NAND Delay}}
 
-در \lr{pulldown}، هر سه ترانزیستور روشن است (\lr{nMOS}). پس سه مقاومت\\
+در \lr{pulldown}، هر سه ترانزیستور روشن است (\lr{nMOS}). پس سه مقاومت
 \(R/3\) داریم.\\
 برای \lr{pullup} هفت حالت داریم (حداقل یکی از ورودی‌ها صفر است).\\
-\lr{worst Case} برای سه‌تا \lr{nMOS} این است که بدترین حالت زمانی است\\
+\lr{worst Case} برای سه‌تا \lr{nMOS} این است که بدترین حالت زمانی است
 که دو ترانزیستور \lr{nMOS} بالایی روشن باشند و \lr{nMOS} پایینی خاموش باشد.\\
 چون در این حالت \(3C\) هر \lr{nMOS} با \(9C\) خروجی جمع می‌شود.
 
 \medskip
-\(\ast\) در مدل \lr{RC}، فرض می‌گیرد \(C\)ها با هم موازی‌اند \(\leftarrow\) پس جمع\\
+\(\ast\) در مدل \lr{RC}، فرض می‌گیرد \(C\)ها با هم موازی‌اند \(\leftarrow\) پس جمع
 می‌شوند و \(R\)ها هم با هم سری \(\leftarrow\) جمع.\\
 به \lr{node}ها کاری ندارد.\\
 \(\ast\) برای هر ورودی \(5C\) و برای خروجی
-\(\overset{?\,15}{\text{\tikz[baseline=(nine.base)]{
-  \node[inner sep=0pt] (nine) {\(9\)};
-  \draw ([xshift=-1pt]nine.south west)--(nine.north east);
-}}}RC\)\uncertainmark{۱} تأخیر.
+\(9C\) ظرفیت داریم. اگر دو خازنِ \(3C\) گره‌های داخلی را با ظرفیت خروجی موازی بگیریم، تخمین ساده‌ی بی‌بار \(15RC\) است.
 
 \medskip
 \textbf{\(\curvearrowleft\) \lr{Elmore Delay}}
 
-در این روش، مدار را به صورت یک درخت مدل می‌کنیم. درختی که از منبع تغذیه\\
-شروع می‌شود و تعدادی شاخه دارد. (\lr{Loop} ندارد.)\\
-برای هر \lr{node} تأخیر خود آن \lr{node} را در نظر می‌گیرد. (بر اساس \lr{RC})\\
+در این روش، مدار را به صورت یک درخت مدل می‌کنیم. درختی که از منبع تغذیه
+شروع می‌شود و تعدادی شاخه دارد. (\lr{Loop} ندارد.)
+برای هر \lr{node} تأخیر خود آن \lr{node} را در نظر می‌گیرد. (بر اساس \lr{RC})
 و در نهایت \(RC\)ها را با هم جمع می‌کنیم.
 
 \begin{latin}
@@ -59,11 +49,12 @@
 \[
   t_{dp}\approx R_1C_1+(R_1+R_2)C_2+\cdots+(R_1+\cdots+R_n)C_n.
 \]
-از هر \lr{node}، مقاومتی که تا ریشه‌ی درخت می‌بینیم را حساب می‌کنیم\\
+از هر \lr{node}، مقاومتی که تا ریشه‌ی درخت می‌بینیم را حساب می‌کنیم
 و خازنی که تا زمین می‌بینیم.
 
-\smallskip\hrule\smallskip
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۴۸.}
-در [۱]، روی ۹ خط خورده و بالای آن ۱۵ و علامت سؤال دیده می‌شود.\par}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} با لحاظ کردن فقط ظرفیت ذاتیِ خروجی، تخمین بی‌بار \(9RC\) است. جمع ساده‌ی هر سه ظرفیت با وزن یکسان، \(15RC\) می‌دهد. با احتساب دو گره داخلیِ \(3C\)، تأخیرِ \lr{Elmore} بی‌بار در بدترین گذار صعودی \(15RC\) و در نزولی \(12RC\) است. رابطه‌ی نوشته‌شده‌ی زنجیره برای گره انتهایی معتبر است. در درخت شاخه‌دار، تنها مقاومت مسیر مشترک تا خروجی وزن هر خازن را تعیین می‌کند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}\enspace \lr{secs. 4.3.3, 4.3.5, exs. 4.2, 4.7.}}}
 
 \end{document}

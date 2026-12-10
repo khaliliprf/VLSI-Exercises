@@ -6,10 +6,6 @@
 \begin{document}
 \pagestyle{empty}
 
-\noindent\mbox{}\hfill جلسه‌ی بیست‌وپنجم (۲۶) \lr{Subject:}\\
-\mbox{}\hfill \mbox{\beginL ۴۰۲/۱۰/۱۰\endL} \lr{Date:}\par
-\hrule
-\medskip
 
 بحث \lr{Sequencing}، \lr{Clock Skew} و \lr{Time borrowing}
 
@@ -27,7 +23,7 @@
 
 جزیره‌ها مستقل‌اند و هرکدام به تنهایی بررسی می‌شوند. و به اتفاقاتی که در حین جابه‌جایی آنها توی این مدارها میفتد کاری نداریم، و فقط در لبه‌های کلاک را بررسی می‌کنیم.
 
-(هازارد\textsuperscript{[۱]} یعنی مدار \lr{Combin} یک رفتار \lr{non-deterministy} از خودش نشان دهد.)
+(هازارد یعنی مدار \lr{Combin} یک رفتار \lr{non-deterministy} از خودش نشان دهد.)
 
 مدار \lr{Hazard-free} مداری است که سعی می‌شود کاملاً \lr{deterministic}اش کنیم که خیلی هزینه دارد و در مقیاس بالا شدنی نیست.
 
@@ -39,7 +35,10 @@
 
 \lr{FF}: دیتا زودتر رسید تا لبه‌ی کلاک نگهش می‌دارد. پس داره عدم رسیدن هم‌زمان را تنظیم می‌کند. ولی ایراد این است که ممکن است محدود کند کل سیستم را.
 
-{\small\textbf{یادداشت رونویسی، صفحه‌ی فیزیکی ۱۰۰.}
-در [۱]، ابتدای عبارت پرانتزی در میانه‌ی صفحه «هازارد» خوانده شده است. در سربرگ، هم «بیست‌وپنجم» و هم عدد داخل پرانتز آمده است.}
+\par\medskip\noindent
+\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{%
+\small\textbf{یادداشت علمی.} \lr{Hazard} در مدار ترکیبی به گذار گذرای ناخواسته ناشی از مسیرهای دارای تأخیر متفاوت مربوط است. در مدار هم‌زمان، داده باید در پنجره‌ی \lr{Setup/Hold} معتبر باشد. بعضی گذارهای میانی نیز ممکن است توان سوئیچینگ را بالا ببرند.
+\par\smallskip\textbf{مرجع.} \lr{Weste and Harris, CMOS VLSI Design, 4th ed.}
+\lr{secs. 5.2.1, 10.2.}}}
 
 \end{document}
