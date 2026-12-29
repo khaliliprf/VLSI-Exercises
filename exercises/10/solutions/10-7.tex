@@ -1,0 +1,143 @@
+% !TeX root = ../main.tex
+\subsection{تمرین \secnum{۱۰.۷}، اثبات قید \lr{Max-Delay} برای \lr{Pulsed Latch}}
+\label{sec:hw08-pulsed-latch-max-delay}
+
+\textbf{صورت تمرین.}
+رابطه \secnum{۱۰.۱۷} کتاب را برای بیشترین
+\lr{Propagation Delay} مجاز در منطق ترکیبی بین دو \lr{Pulsed Latch}
+اثبات کنید \cite[ص. ۳۹۱ و ۴۲۶]{weste}\cite[اسلاید ۲۱]{sequential-slides}.
+
+\subsubsection{مدل زمان‌بندی}
+
+در یک \lr{Pipeline}، هر مرحله یک \lr{Pulsed Latch} و سپس یک بلوک منطق
+ترکیبی دارد. \lr{Latch} با شروع پالس باز می‌شود و در پایان آن بسته می‌شود.
+نماد \(T_{\mathrm{c}}\) دوره اسمی \lr{Clock}، \(t_{\mathrm{pw}}\) پهنای
+پالس و \(t_{\mathrm{setup}}\) مدت لازم برای پایداری داده پیش از پایان پالس است.
+نماد \(t_{\mathrm{pd}}\) کران مشترک \lr{Propagation Delay} بلوک‌های ترکیبی است.
+می‌خواهیم این کران را چنان تعیین کنیم که حتی در زنجیره‌ای از مراحل
+بحرانی با هر طولی، شرط \lr{Setup} در همه مراحل برقرار بماند.
+اگر داده پیش از بازشدن \lr{Latch} آماده باشد، تأخیر از شروع پالس تا
+پایداری خروجی \(t_{\mathrm{pcq}}\) یا \lr{Clock-to-Q} است.
+اگر داده هنگام بازبودن \lr{Latch} برسد، تأخیر گذر آن از ورودی به خروجی
+\(t_{\mathrm{pdq}}\) یا \lr{D-to-Q} است
+\cite[شکل \secnum{۱۰.۸}، ص. ۳۸۳]{weste}.
+
+پالس مرحله \(i\) در زمان \(O_i=iT_{\mathrm{c}}+\delta_i\) شروع می‌شود.
+در این رابطه، \(\delta_i\) جابه‌جایی زمانی شروع پالس نسبت به زمان اسمی آن است.
+پهنای همه پالس‌ها را یکسان می‌گیریم و برای هر دو انتهای مسیر، حتی
+اگر چند مرحله از هم فاصله داشته باشند، فرض می‌کنیم
+\(\lvert\delta_j-\delta_i\rvert\le t_{\mathrm{skew}}\).
+
+\subsubsection{قید \lr{Setup} پس از شروع پالس}
+
+اگر داده هنگام شروع پالس مرحله \(i\) آماده باشد، در بدترین حالت در زمان
+\(O_i+t_{\mathrm{pcq}}\) از \lr{Latch} خارج می‌شود و پس از
+\(t_{\mathrm{pd}}\) به ورودی مرحله \(i+1\) می‌رسد.
+ورودی گیرنده باید تا \(t_{\mathrm{setup}}\) پیش از بسته‌شدن آن پایدار شود.
+بنابراین شرط رسیدن داده چنین است.
+\begin{align*}
+  O_i+t_{\mathrm{pcq}}+t_{\mathrm{pd}}
+    &\le O_{i+1}+t_{\mathrm{pw}}-t_{\mathrm{setup}},\\
+  t_{\mathrm{pd}}
+    &\le T_{\mathrm{c}}+(\delta_{i+1}-\delta_i)
+         +t_{\mathrm{pw}}-t_{\mathrm{setup}}-t_{\mathrm{pcq}}.
+\end{align*}
+زمان در دسترس برای انتشار داده وقتی کمینه است که پالس فرستنده دیر و
+پالس گیرنده زود برسد. با جای‌گذاری \mbox{\(\delta_{i+1}-\delta_i=-t_{\mathrm{skew}}\)}
+در نامساوی، قید زیر به دست می‌آید \cite[بخش \secnum{۱۰.۲.۵}]{weste}.
+\begin{equation}
+  T_{\mathrm{c}}
+    \ge t_{\mathrm{pcq}}+t_{\mathrm{pd}}
+             +t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}}.
+  \label{eq:hw08-pulsed-latch-clock-bound}
+\end{equation}
+پهنای پالس مهلت ورود داده را افزایش می‌دهد و \lr{Clock Skew} نامساعد
+بخشی از این مهلت را کم می‌کند. به همین دلیل، علامت این دو در
+رابطه \eqref{eq:hw08-pulsed-latch-clock-bound} مخالف یکدیگر است.
+
+\subsubsection{انتشار داده در زنجیره‌ای از \lr{Pulsed Latch}ها}
+
+داده را در آغاز زنجیره، پیش از پالس مرحله صفر، آماده فرض می‌کنیم.
+در مدل بدترین حالت، زمان رسیدن داده به ورودی مرحله اول
+\(A_1=O_0+t_{\mathrm{pcq}}+t_{\mathrm{pd}}\) است.
+در هر مرحله بعدی، دیرترین زمان پایدارشدن خروجی را مسیر کندتر
+از میان دو مسیر \lr{Clock-to-Q} و \lr{D-to-Q} تعیین می‌کند.
+با افزودن تأخیر منطق ترکیبی، برای \(j\ge 1\) داریم
+\[
+  A_{j+1}=\max\!\bigl(O_j+t_{\mathrm{pcq}},\,A_j+t_{\mathrm{pdq}}\bigr)
+            +t_{\mathrm{pd}}.
+\]
+با بازکردن رابطه، هر پالس می‌تواند مبدأ یکی از جمله‌های \(\max\) باشد.
+جمله مربوط به پالس مرحله \(i\) را پس از \(m\ge 1\) مرحله
+\(P_{i,m}\) می‌نامیم. در مرحله اول تأخیر \lr{Clock-to-Q} و در
+\(m-1\) مرحله بعدی تأخیر \lr{D-to-Q} منظور می‌شود. بنابراین
+\[
+  P_{i,m}=O_i+t_{\mathrm{pcq}}+t_{\mathrm{pd}}
+             +(m-1)(t_{\mathrm{pdq}}+t_{\mathrm{pd}}).
+\]
+در گیرنده \(n\)، مهلت \lr{Setup} برابر
+\(D_n=O_n+t_{\mathrm{pw}}-t_{\mathrm{setup}}\) است.
+با تعریف \(S_{i,m}=D_{i+m}-P_{i,m}\)، زمان رسیدن و حاشیه گیرنده از
+مقایسه همه مبدأهای ممکن به دست می‌آیند.
+\[
+  A_n=\max_{0\le i<n}P_{i,n-i},
+  \qquad D_n-A_n=\min_{0\le i<n}S_{i,n-i}.
+\]
+پس باید حاشیه تک‌تک جمله‌ها نامنفی باشد. با جای‌گذاری زمان شروع
+پالس‌ها در تعریف \(S_{i,m}\) داریم
+\begin{equation}
+  \label{eq:hw08-path-slack}
+  \begin{aligned}
+  S_{i,m}
+    &=T_{\mathrm{c}}-t_{\mathrm{pcq}}-t_{\mathrm{pd}}
+      +t_{\mathrm{pw}}-t_{\mathrm{setup}}+(\delta_{i+m}-\delta_i)\\
+    &\quad {}+(m-1)\bigl[T_{\mathrm{c}}-(t_{\mathrm{pdq}}+t_{\mathrm{pd}})\bigr].
+  \end{aligned}
+\end{equation}
+اختلاف زمانی پالس‌ها فقط در دو انتهای مسیر ظاهر می‌شود. چون
+\(\delta_{i+m}-\delta_i\ge -t_{\mathrm{skew}}\)،
+قید \eqref{eq:hw08-pulsed-latch-clock-bound} نامنفی‌بودن سطر اول
+رابطه \eqref{eq:hw08-path-slack} را تضمین می‌کند.
+برای نامنفی‌بودن سطر دوم به ازای هر \(m\) کافی است
+\begin{equation}
+  T_{\mathrm{c}}\ge t_{\mathrm{pdq}}+t_{\mathrm{pd}}.
+  \label{eq:hw08-pulsed-latch-data-bound}
+\end{equation}
+برای اثبات ضرورت قید \eqref{eq:hw08-pulsed-latch-data-bound}،
+حالت مجاز \(\delta_j=0\) برای همه مراحل را در نظر می‌گیریم.
+اگر \(t_{\mathrm{pdq}}+t_{\mathrm{pd}}>T_{\mathrm{c}}\) باشد،
+در رابطه \eqref{eq:hw08-path-slack} سطر اول ثابت است و سطر دوم با افزایش \(m\) به
+\(-\infty\) میل می‌کند. پس برای یک \(m\) به‌اندازه کافی بزرگ،
+\(D_m-A_m\le S_{0,m}<0\) و شرط \lr{Setup} نقض می‌شود.
+این استدلال برای تضمین عملکرد زنجیره‌ای با طول دلخواه است.
+در زنجیره‌ای با طول مشخص، حاشیه اولیه ممکن است این کسری را جبران کند.
+
+\subsubsection{ترکیب دو قید}
+
+دوره باید هر دو نامساوی را برآورده کند. با خارج‌کردن جمله مشترک
+\(t_{\mathrm{pd}}\) از \(\max\) داریم
+\begin{align*}
+  T_{\mathrm{c}}
+    &\ge \max\!\bigl(t_{\mathrm{pd}}+t_{\mathrm{pdq}},
+       \,t_{\mathrm{pd}}+t_{\mathrm{pcq}}+t_{\mathrm{setup}}
+          -t_{\mathrm{pw}}+t_{\mathrm{skew}}\bigr)\\
+    &= t_{\mathrm{pd}}+\max\!\bigl(t_{\mathrm{pdq}},
+       \,t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}}\bigr).
+\end{align*}
+با حل نامساوی برای \(t_{\mathrm{pd}}\)، قید \lr{Max-Delay} در رابطه
+\secnum{۱۰.۱۷} کتاب به دست می‌آید.
+\begin{equation}
+  \boxed{t_{\mathrm{pd}}\le T_{\mathrm{c}}-\max\!\bigl(t_{\mathrm{pdq}},
+     \,t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}}\bigr).}
+  \label{eq:hw08-pulsed-latch-max-delay}
+\end{equation}
+
+با \(t_{\mathrm{skew}}=0\)، نتیجه به رابطه \secnum{۱۰.۶} کتاب می‌رسد
+\cite[ص. ۳۸۳]{weste}. اگر
+\(t_{\mathrm{pw}}\ge t_{\mathrm{pcq}}+t_{\mathrm{setup}}+
+t_{\mathrm{skew}}-t_{\mathrm{pdq}}\) باشد، جمله اول \(\max\) حاکم است
+و کران \lr{Max-Delay} برابر \(T_{\mathrm{c}}-t_{\mathrm{pdq}}\) می‌شود.
+برای پالس باریک‌تر، قید \lr{Setup} حاکم است و افزایش \lr{Clock Skew}
+به همان اندازه از بودجه تأخیر منطق می‌کاهد.
+قید جداگانه \lr{Hold} در رابطه \secnum{۱۰.۱۸} کتاب بررسی می‌شود
+\cite[ص. ۳۹۱]{weste}.

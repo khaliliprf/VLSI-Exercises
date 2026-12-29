@@ -1,0 +1,200 @@
+% !TeX root = ../main.tex
+\subsection{تمرین \secnum{۱۰.۹}، تحلیل \lr{Time Borrowing} و نقض \lr{Setup}}
+\label{sec:hw08-feedback-timing}
+
+\textbf{صورت تمرین.}
+در مسیر شکل \secnum{۱۰.۵۴} کتاب، برای دوره‌های
+\(\qty{1200}{\pico\second}\)، \(\qty{1000}{\pico\second}\) و
+\(\qty{800}{\pico\second}\)، مشخص کنید کدام \lr{Latch}ها
+از نیم‌دوره بعد زمان می‌گیرند و آیا شرط \lr{Setup} نقض می‌شود.
+طبق صورت سؤال، \lr{Clock Skew} صفر است و تأخیر \lr{Latch}ها
+در \lr{Propagation Delay} مسیر منظور شده است
+\cite[تمرین \secnum{۱۰.۹} و شکل \secnum{۱۰.۵۴}، ص. ۴۲۶]{weste}.
+تأخیرهای چهار قطعه مسیر در دو بند، برحسب \(\unit{\pico\second}\)، عبارت‌اند از
+\[
+  (\Delta_1,\Delta_2,\Delta_3,\Delta_4)=
+  \begin{cases}
+    (550,580,450,200) & \text{\rl{بند الف}},\\
+    (300,600,400,550) & \text{\rl{بند ب}}.
+  \end{cases}
+\]
+
+\subsubsection{پنجره زمانی هر \lr{Latch}}
+
+در شکل \ref{fig:hw08-feedback-path}، مبدأ زمان لبه صعودی \lr{Clock}
+فرستنده و \(H=T_{\mathrm{c}}/2\) طول هر نیم‌دوره است.
+در سطح پایین \lr{Clock}، دو عنصر \(L_1\) و \(L_3\) و در سطح بالای آن،
+دو عنصر \(L_2\) و \(L_4\) بازند. در دور اول، \(L_i\) در \(iH\) باز
+و در \((i+1)H\) بسته می‌شود.
+
+\begin{figure}[!htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[
+    x=1cm,
+    y=1cm,
+    block/.style={draw, minimum height=8mm, minimum width=10mm},
+    stage/.style={block, rounded corners=2pt},
+    latch/.style={block, minimum width=9mm},
+  ]
+    \draw[semithick] (-.55,1.35) -- (.25,1.35) -- (.25,1.8)
+      -- (3.15,1.8) -- (3.15,1.35) -- (6.05,1.35) -- (6.05,1.8)
+      -- (8.95,1.8) -- (8.95,1.35) -- (11.85,1.35) -- (11.85,1.8)
+      -- (12.65,1.8);
+    \node[left] at (-.55,1.55) {\(\mathrm{clk}\)};
+    \foreach \x/\marktime in {.25/0,3.15/H,6.05/2H,8.95/3H,11.85/4H}{
+      \node[above] at (\x,1.8) {\rl{\(\marktime\)}};
+    }
+    \node[block] (source) at (0,0) {Flop};
+    \node[stage] (logic1) at (1.7,0) {$\Delta_1$};
+    \node[latch] (latch1) at (3.15,0) {$L_1$};
+    \node[stage] (logic2) at (4.6,0) {$\Delta_2$};
+    \node[latch] (latch2) at (6.05,0) {$L_2$};
+    \node[stage] (logic3) at (7.5,0) {$\Delta_3$};
+    \node[latch] (latch3) at (8.95,0) {$L_3$};
+    \node[stage] (logic4) at (10.4,0) {$\Delta_4$};
+    \node[latch] (latch4) at (11.85,0) {$L_4$};
+    \draw[->] ([yshift=2pt]source.east) -- ([yshift=2pt]logic1.west);
+    \draw[->] (logic1) -- (latch1);
+    \draw[->] (latch1) -- (logic2);
+    \draw[->] (logic2) -- (latch2);
+    \draw[->] (latch2) -- (logic3);
+    \draw[->] (logic3) -- (latch3);
+    \draw[->] (latch3) -- (logic4);
+    \draw[->] (logic4) -- (latch4);
+    \draw[->] (latch4.east) -- ++(.35,0) |- (7,-.85)
+      node[below] {Feedback} -| (0.9,-.85) |- ([yshift=-2pt]logic1.west);
+    \node[above=1pt] at (source.north) {$\mathrm{clk}$};
+    \node[above=1pt] at (latch1.north) {$\overline{\mathrm{clk}}$};
+    \node[above=1pt] at (latch2.north) {$\mathrm{clk}$};
+    \node[above=1pt] at (latch3.north) {$\overline{\mathrm{clk}}$};
+    \node[above=1pt] at (latch4.north) {$\mathrm{clk}$};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{شکل موج \lr{Clock} و مسیر \lr{Feedback} از \(L_4\) به \(\Delta_1\)،
+    بر اساس شکل \secnum{۱۰.۵۴} کتاب \cite[ص. ۴۲۶]{weste}}
+  \label{fig:hw08-feedback-path}
+\end{figure}
+
+\textbf{قرارداد تأخیر فرستنده.}
+صورت سؤال احتساب تأخیر \lr{Latch}ها را تصریح می‌کند، اما مبدأ
+اندازه‌گیری \(\Delta_1\) را برای مسیر فرستنده مشخص نمی‌کند.
+در حل اصلی، برای یکسان‌بودن قرارداد تأخیر هر چهار قطعه، \(\Delta_1\)
+را تأخیر مؤثر از لبه صعودی تا ورودی \(L_1\) در نظر می‌گیریم.
+اگر اندازه‌گیری از خروجی \(Q\) آغاز شود، تأخیر \lr{Clock-to-Q}
+فرستنده باید جداگانه منظور شود. اثر این فرض را در پایان بررسی می‌کنیم.
+
+اگر \(A_i\) زمان رسیدن داده به ورودی \(L_i\) و \(O_i\) زمان بازشدن آن
+باشد، \(E_i=A_i-O_i\) اختلاف این دو زمان است. داده زودرس تا \(O_i\)
+منتظر می‌ماند. بنابراین زمان شروع قطعه بعدی در مدل تأخیر مؤثر
+\(\max(O_i,A_i)=O_i+\max(0,E_i)\) است. چون فاصله بازشدن دو
+\lr{Latch} متوالی \(H\) است، با افزودن \(\Delta_i\) به زمان شروع
+قطعه \(i\) و کسر \(O_i\)، برای \(i=2,3,4\) داریم
+\begin{equation}
+  E_i=\Delta_i-H+\max(0,E_{i-1}).
+  \label{eq:hw08-feedback-arrival}
+\end{equation}
+در دور اول، ورودی بازگشتی را آماده فرض می‌کنیم و \(E_0=0\) می‌گذاریم.
+در دور \(k\ge 2\)، لبه صعودی فرستنده در زمان \(R_k=4(k-1)H\)
+با بازشدن \(L_4\) دور قبل هم‌زمان است. قطعه اول پس از آماده‌شدن
+هر دو ورودی آغاز می‌شود. با نمایش شماره دور در بالانویس داریم
+\[
+  A_1^{(k)}=\max\!\bigl(R_k,A_4^{(k-1)}\bigr)+\Delta_1,
+  \qquad
+  E_1^{(k)}=\Delta_1-H+\max\!\bigl(0,E_4^{(k-1)}\bigr).
+\]
+پس با قرار دادن \(E_0^{(k)}=E_4^{(k-1)}\)، رابطه
+\eqref{eq:hw08-feedback-arrival} برای \(i=1\) نیز برقرار است.
+
+طبق جدول \secnum{۱۰.۵} کتاب، \(t_{\mathrm{setup}}=\qty{25}{\pico\second}\)
+است. داده تا \(O_i+H-t_{\mathrm{setup}}\) فرصت دارد.
+پس حاشیه \lr{Setup} برابر \(H-t_{\mathrm{setup}}-E_i\) است و
+\lr{Time Borrowing} مجاز وقتی رخ می‌دهد که
+\(0<E_i\le H-t_{\mathrm{setup}}\)
+\cite[جدول \secnum{۱۰.۵} و شکل \secnum{۱۰.۱۳}]{weste}
+\cite[اسلاید ۱۷]{sequential-slides}.
+
+\subsubsection{محاسبه شش حالت و اثر \lr{Feedback}}
+
+برای نمونه، در بند ب با \(T_{\mathrm{c}}=\qty{800}{\pico\second}\)،
+\(H=\qty{400}{\pico\second}\) است. از رابطه
+\eqref{eq:hw08-feedback-arrival}، \(E_1=\qty{-100}{\pico\second}\)
+و \(E_2=\qty{200}{\pico\second}\) می‌شود، زیرا داده در \(L_1\)
+تا بازشدن آن منتظر می‌ماند. سپس \(E_3=\qty{200}{\pico\second}\)
+و \(E_4=\qty{350}{\pico\second}\) به دست می‌آید. این مقادیر
+زیر سقف \(\qty{375}{\pico\second}\) هستند.
+
+جدول \ref{tab:hw08-feedback-arrivals} مقدار \(E_i\) را تا نخستین نقض
+\lr{Setup} نشان می‌دهد. هر مقدار مثبت تا سقف مجاز، مقدار
+\lr{Time Borrowing} است. کادر و ستاره نخستین نقض را مشخص می‌کنند.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{اختلاف زمان رسیدن داده و بازشدن هر \lr{Latch} در دور اول
+    و ادامه بند ب با دوره \(\qty{800}{\pico\second}\)}
+  \label{tab:hw08-feedback-arrivals}
+  \smallskip
+  \begin{tabular}{@{}rcccccc@{}}
+    \toprule
+    حالت & \(T_{\mathrm{c}}\) (\unit{\pico\second}) & سقف (\unit{\pico\second}) &
+      \(E_1\) (\unit{\pico\second}) & \(E_2\) (\unit{\pico\second}) &
+      \(E_3\) (\unit{\pico\second}) & \(E_4\) (\unit{\pico\second}) \\
+    \midrule
+    الف & ۱۲۰۰ & ۵۷۵ & \(-50\) & \(-20\) & \(-150\) & \(-400\) \\
+    الف & ۱۰۰۰ & ۴۷۵ & ۵۰ & ۱۳۰ & ۸۰ & \(-220\) \\
+    الف & ۸۰۰ & ۳۷۵ & ۱۵۰ & ۳۳۰ & \(\boxed{380^{*}}\) & \(\cdots\) \\
+    \addlinespace
+    ب & ۱۲۰۰ & ۵۷۵ & \(-300\) & ۰ & \(-200\) & \(-50\) \\
+    ب & ۱۰۰۰ & ۴۷۵ & \(-200\) & ۱۰۰ & ۰ & ۵۰ \\
+    ب & ۸۰۰ & ۳۷۵ & \(-100\) & ۲۰۰ & ۲۰۰ & ۳۵۰ \\
+    ب، دور دوم & ۸۰۰ & ۳۷۵ & ۲۵۰ & \(\boxed{450^{*}}\) & \(\cdots\) & \(\cdots\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+در بند الف با دوره \(\qty{800}{\pico\second}\)،
+\(L_3\) در دور اول \(\qty{5}{\pico\second}\) از مهلت عبور می‌کند.
+در بند ب با همین دوره، \(E_4=\qty{350}{\pico\second}\) از دور اول
+به ورودی دور دوم منتقل می‌شود. بنابراین \(E_1\) دور دوم
+\(\qty{250}{\pico\second}\) و \(E_2\) آن \(\qty{450}{\pico\second}\)
+است. نخستین نقض در \(L_2\) دور دوم، به مقدار \(\qty{75}{\pico\second}\)، رخ می‌دهد.
+
+در دوره \(\qty{1200}{\pico\second}\)، هر دو بند بدون \lr{Time Borrowing}
+و بدون نقض \lr{Setup} اجرا می‌شوند. در دوره \(\qty{1000}{\pico\second}\)،
+در بند الف \(L_1\)، \(L_2\) و \(L_3\) زمان می‌گیرند. در بند ب،
+\(L_2\) و \(L_4\) به‌ترتیب \(\qty{100}{\pico\second}\) و
+\(\qty{50}{\pico\second}\) زمان می‌گیرند. در این بند، با احتساب \lr{Feedback}،
+\(E_1\) دور بعد \(\qty{-150}{\pico\second}\) می‌شود. چون \(L_1\)
+همچنان منتظر بازشدن می‌ماند، مقادیر \(E_2\) تا \(E_4\) تکرار می‌شوند
+و \lr{Setup} در دورهای بعد نیز برقرار است.
+
+هر دور کامل \(4H=2T_{\mathrm{c}}\) زمان اسمی دارد. جمع تأخیرها در بندهای الف و ب
+به‌ترتیب
+\(\qty{1780}{\pico\second}\) و \(\qty{1850}{\pico\second}\) است.
+هر دو جمع از \(\qty{1600}{\pico\second}\) بیشترند، پس در دوره
+\(\qty{800}{\pico\second}\) تأخیر حلقه نمی‌تواند در دورهای متوالی جبران شود
+\cite[شکل \secnum{۱۰.۱۲}]{weste}\cite[اسلاید ۱۶]{sequential-slides}.
+
+\newpage
+\subsubsection{اثر قرارداد تأخیر \lr{Flip-Flop} بر نتایج}
+اگر \(\Delta_1\) از خروجی \(Q\) فرستنده اندازه‌گیری شود، طبق جدول
+\secnum{۱۰.۵} کتاب، تأخیر \lr{Clock-to-Q} فرستنده برابر
+\(t_{\mathrm{pcq,FF}}=\qty{50}{\pico\second}\) است.
+این تأخیر فقط به مسیر فرستنده افزوده می‌شود. بنابراین زمان رسیدن
+داده به ورودی \(L_1\) در دور اول و دورهای بعد به‌ترتیب برابر است با
+\begin{align*}
+  A_1^{(1)} &= t_{\mathrm{pcq,FF}}+\Delta_1,\\
+  A_1^{(k)} &= \max\!\bigl(R_k+t_{\mathrm{pcq,FF}},A_4^{(k-1)}\bigr)
+                +\Delta_1,\qquad k\ge 2.
+\end{align*}
+در بند الف با دوره \(\qty{1000}{\pico\second}\)، \(L_1\) تا \(L_3\)
+به‌ترتیب \(\qty{100}{\pico\second}\)، \(\qty{180}{\pico\second}\) و
+\(\qty{130}{\pico\second}\) زمان می‌گیرند. با دوره \(\qty{800}{\pico\second}\)،
+در دور اول \(E_1=\qty{200}{\pico\second}\) و \(E_2=\qty{380}{\pico\second}\)
+است. بنابراین نخستین نقض از \(L_3\) به \(L_2\) منتقل می‌شود و مقدار آن
+همچنان \(\qty{5}{\pico\second}\) است. در حالت‌های دیگر، \lr{Latch}های دارای
+\lr{Time Borrowing} و محل نخستین نقض مطابق جدول‌اند.
+
+نتایج قرارداد اصلی با بند \secnum{۷.۹} از \lr{Solutions}،
+نسخه \num{2.0} سال ۲۰۰۴، سازگارند \cite[ص. ۲۶]{harris-solutions}.
+شماره این مسئله در ویرایش چهارم کتاب \secnum{۱۰.۹} است.

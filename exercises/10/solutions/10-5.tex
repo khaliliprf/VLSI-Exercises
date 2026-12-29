@@ -1,0 +1,59 @@
+% !TeX root = ../main.tex
+\subsection{تمرین \secnum{۱۰.۵}، حداکثر \lr{Time Borrowing}}
+\label{sec:hw08-time-borrowing}
+
+\textbf{صورت تمرین.}
+یکی از مراحل منطقی بحرانی است و مرحله بعد زمان آزاد کافی دارد.
+اگر \lr{Clock} دوره‌ای برابر \(T_{\mathrm{c}}=\qty{500}{\pico\second}\) داشته باشد
+و \lr{Clock Skew} صفر باشد، حداکثر \lr{Time Borrowing} را در چهار حالت
+جدول \ref{tab:hw08-borrowing} بیابید. طبق جدول \secnum{۱۰.۵} کتاب،
+\lr{Setup Time} برای \lr{Latch} برابر \(\qty{25}{\pico\second}\)
+و برای \lr{Flip-Flop} برابر \(\qty{65}{\pico\second}\) است
+\cite[ص. ۴۲۵ تا ۴۲۶]{weste}.
+
+\textbf{حل.}
+مرز اسمی دو مرحله را \(t=0\) می‌گیریم.
+\lr{Time Borrowing} زمانی رخ می‌دهد که داده پس از این مرز برسد
+و همچنان شرط \lr{Setup} را رعایت کند.
+\lr{Flip-Flop} در همین مرز نمونه می‌گیرد.
+\lr{Latch} در فاز فعال داده را عبور می‌دهد و با بسته‌شدن مقدار آن را نگه می‌دارد.
+زمان لبه نمونه‌برداری \lr{Flip-Flop} یا بسته‌شدن \lr{Latch} را نسبت
+به مرز اسمی با \(w\) نشان می‌دهیم. داده باید دست‌کم
+\(t_{\mathrm{setup}}\) پیش از این زمان پایدار شود.
+اگر مهلت \(w-t_{\mathrm{setup}}\) مثبت باشد، به همین اندازه می‌توان
+از مرحله بعد زمان گرفت. در غیر این صورت، \lr{Time Borrowing} ممکن نیست
+\cite[بخش \secnum{۱۰.۲.۴}]{weste}. بنابراین
+\begin{equation}
+  t_{\mathrm{borrow,max}}=\max\!\bigl(0,\,w-t_{\mathrm{setup}}\bigr).
+  \label{eq:hw08-borrowing-limit}
+\end{equation}
+
+در دو حالت \lr{Two-Phase}، مرز اسمی آغاز فاز گیرنده است.
+با \lr{Duty Cycle} برابر ۵۰ درصد، این فاز پس از یک نیم‌دوره بسته می‌شود.
+در حالت \lr{Nonoverlap}، فاز \(\qty{60}{\pico\second}\) زودتر بسته می‌شود، پس
+\(w=T_{\mathrm{c}}/2-t_{\mathrm{nonoverlap}}=\qty{190}{\pico\second}\)
+است \cite[شکل \secnum{۱۰.۱۳}، ص. ۳۸۷]{weste}.
+در \lr{Pulsed Latch}، پالس از مرز اسمی شروع می‌شود و پس از
+\(\qty{80}{\pico\second}\) پایان می‌یابد.
+جدول \ref{tab:hw08-borrowing} نتایج رابطه \eqref{eq:hw08-borrowing-limit}
+را نشان می‌دهد. مهلت منفی یعنی داده باید پیش از مرز اسمی پایدار شود.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{آخرین زمان مجاز رسیدن داده نسبت به مرز اسمی و حداکثر
+    \lr{Time Borrowing}}
+  \label{tab:hw08-borrowing}
+  \begin{tabular}{@{}rcc@{}}
+    \toprule
+    حالت & مهلت رسیدن (\unit{\pico\second}) & بیشینه (\unit{\pico\second}) \\
+    \midrule
+    الف) \lr{Flip-Flop} & \(0-65=-65\) & ۰ \\
+    ب) \lr{Two-Phase Transparent Latch} با \lr{Duty Cycle} برابر ۵۰ درصد
+      & \(250-25=225\) & ۲۲۵ \\
+    پ) \lr{Two-Phase Transparent Latch} با \lr{Nonoverlap} برابر
+      \(\qty{60}{\pico\second}\) & \(190-25=165\) & ۱۶۵ \\
+    ت) \lr{Pulsed Latch} با پهنای پالس \(\qty{80}{\pico\second}\)
+      & \(80-25=55\) & ۵۵ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
