@@ -1,0 +1,178 @@
+% !TeX root = ../complete.tex
+\section{\texorpdfstring{\lr{Clock Skew}}{Clock Skew}}
+\label{sec:sequential-clock-skew}
+
+\subsection{قرارداد علامت و جهت بدترین حالت}
+\label{sec:sequential-skew-sign}
+
+لبه‌های ساعت در فرستنده و گیرنده می‌توانند نسبت به
+برنامه‌ی اسمی زمان‌بندی جابه‌جا شوند. انحراف زمانی لبه‌ی
+فرستنده را \(e_{\mathrm{S}}\) و انحراف زمانی لبه‌ی گیرنده
+را \(e_{\mathrm{R}}\) می‌نامیم. هر انحراف نسبت به زمان
+اسمی همان لبه سنجیده می‌شود. \(\delta\) جابه‌جایی
+نسبی ساعت گیرنده نسبت به فرستنده و \(t_{\mathrm{skew}}\)
+حد نامنفی اندازه‌ی این اختلاف است. قرارداد تحلیل چنین است
+\cite[بخش \secnum{۱۰.۲.۵}، صفحات چاپی ۳۸۹ و ۳۹۰]{weste}
+\cite[اسلایدهای ۱۸ و ۱۹]{sequentialslides}.
+\begin{equation}
+  \delta=e_{\mathrm{R}}-e_{\mathrm{S}},
+  \qquad
+  -t_{\mathrm{skew}}\le\delta\le t_{\mathrm{skew}}.
+  \label{eq:sequential-skew-sign}
+\end{equation}
+پس \(\delta>0\) به این معناست که ساعت گیرنده نسبت به
+فاصله‌ی زمانی اسمی دیرتر می‌رسد. در مدل این بخش، دوره و
+پهنای فازها ثابت‌اند و ساعت هر عنصر نسبت به موج اسمی خود
+جابه‌جایی زمانی دارد.
+
+در مسیر \lr{Flip-Flop}، لبه‌ی واقعی فرستنده را صفر
+می‌گیریم. لبه‌ی ثبت نمونه‌ی جدید در گیرنده
+\(T_{\mathrm{c}}+\delta\) و لبه‌ی ثبت نمونه‌ی قبلی در
+\(\delta\) است. دیرترین رسیدن داده‌ی تازه باید حداکثر
+\(T_{\mathrm{c}}+\delta-t_{\mathrm{setup}}\) و زودترین
+تغییر ورودی گیرنده باید حداقل \(\delta+t_{\mathrm{hold}}\)
+باشد. با استفاده از تأخیرهای متناظر فرستنده و منطق،
+دو قید علامت‌دار زیر به دست می‌آیند.
+\begin{align}
+  t_{\mathrm{pd}} &\le
+    T_{\mathrm{c}}-t_{\mathrm{pcq}}-t_{\mathrm{setup}}+\delta,
+  \label{eq:sequential-flop-signed-max}\\
+  t_{\mathrm{cd}} &\ge
+    t_{\mathrm{hold}}-t_{\mathrm{ccq}}+\delta.
+  \label{eq:sequential-flop-signed-min}
+\end{align}
+پس \(\delta>0\) مهلت \lr{Setup} را دیرتر می‌کند و
+ماندن داده‌ی قبلی را برای \lr{Hold} دشوارتر می‌کند.
+برای پوشش تمام بازه‌ی \eqref{eq:sequential-skew-sign}،
+بدترین \lr{Setup} را با \(\delta=-t_{\mathrm{skew}}\)
+و بدترین \lr{Hold} را با \(\delta=+t_{\mathrm{skew}}\)
+می‌سنجیم. این دو انتها برای دو بررسی جداگانه‌اند.
+در نامساوی اول \(t_{\mathrm{skew}}\) از سمت راست کم
+می‌شود و در نامساوی دوم به سمت راست افزوده می‌شود
+\cite[روابط \secnum{۱۰.۱۲} و \secnum{۱۰.۱۳}، صفحه‌ی چاپی ۳۸۹]{weste}.
+
+\subsection{اثر جابه‌جایی ساعت در روش دوفاز}
+\label{sec:sequential-skew-two-phase}
+
+در روش دوفاز، بودجه‌ی مجموع مسیرِ شفاف در رابطه‌ی
+\eqref{eq:sequential-two-phase-max} از دو تأخیر
+\lr{Data-to-Q} و دو تأخیر منطق ساخته می‌شود. تا زمانی که
+داده‌ها در پنجره‌ی شفاف مربوط برسند و مهلت ثبت هر گیرنده
+برقرار باشد، این جمع به زمان لبه‌ی بازشدن عنصر میانی
+وابسته نیست. در این حالت برای بودجه‌ی مجموع یک جمله‌ی
+اضافیِ \(t_{\mathrm{skew}}\) کسر نمی‌شود. جابه‌جایی
+پنجره‌ها همچنان تعیین می‌کند که مسیر واقعاً در همین
+حالت کار کند \cite[رابطه‌ی \secnum{۱۰.۱۴} و شکل
+\secnum{۱۰.۱۶}، صفحات چاپی ۳۸۹ و ۳۹۰]{weste}.
+
+برای \lr{Hold}، با بازشدن واقعی فرستنده در صفر،
+گیرنده در زمان \(-t_{\mathrm{nonoverlap}}+\delta\)
+بسته شده است. دیرترین پایان \lr{Hold} با
+\(\delta=+t_{\mathrm{skew}}\) رخ می‌دهد. برای
+\lr{Time Borrowing}، مرز اسمی گیرنده را نسبت به همان
+فرستنده در \(N=H\) نگه می‌داریم. بسته‌شدنِ واقعی
+گیرنده در \(T_{\mathrm{c}}-t_{\mathrm{nonoverlap}}+\delta\)
+است. بنابراین زودترین مهلت ثبت، در
+\(\delta=-t_{\mathrm{skew}}\) رخ می‌دهد. به این ترتیب
+کران \lr{Hold} برای هر قطعه و سقف \lr{Time Borrowing}
+در بدترین حالت چنین‌اند
+\cite[روابط \secnum{۱۰.۱۵} و \secnum{۱۰.۱۶}، صفحه‌ی چاپی ۳۸۹]{weste}
+\cite[اسلاید ۲۰]{sequentialslides}.
+\begin{align}
+  t_{\mathrm{cd},i} &\ge t_{\mathrm{hold}}-t_{\mathrm{ccq}}
+    -t_{\mathrm{nonoverlap}}+t_{\mathrm{skew}},
+    \qquad i\in\{1,2\},
+  \label{eq:sequential-two-phase-skew-min}\\
+  t_{\mathrm{borrow,max}} &=
+    \max\!\left(
+      0,\,H-t_{\mathrm{nonoverlap}}-t_{\mathrm{setup}}-t_{\mathrm{skew}}
+    \right).
+  \label{eq:sequential-two-phase-skew-borrow}
+\end{align}
+سقف دوم نسبت به مرز اسمی سنجیده می‌شود. بازشدن واقعی
+گیرنده نیز با \(\delta\) جابه‌جا می‌شود و در تعیین
+زمان عبور داده از خود عنصر نقش دارد.
+
+\subsection{اثر پهنای پالس بر تحمل \texorpdfstring{\lr{Skew}}{Skew}}
+\label{sec:sequential-skew-pulsed}
+
+در مسیر \lr{Pulsed Latch}، گیرنده برای ثبت نمونه‌ی جدید
+در \(T_{\mathrm{c}}+t_{\mathrm{pw}}+\delta\) بسته
+می‌شود. اگر داده هنگام شروع پالس فرستنده حاضر باشد،
+دیرترین رسیدن آن به گیرنده \(t_{\mathrm{pcq}}+t_{\mathrm{pd}}\)
+پس از شروع پالس است. با کسر \lr{Setup Time} از
+زمان بسته‌شدن گیرنده و جای‌گذاری
+\(\delta=-t_{\mathrm{skew}}\)، کران وابسته به لبه
+به دست می‌آید. کران مسیر شفاف همچنان از
+\(t_{\mathrm{pdq}}+t_{\mathrm{pd}}\le T_{\mathrm{c}}\)
+به دست می‌آید. بنابراین در همان مدل رابطه‌ی
+\eqref{eq:sequential-pulsed-max}، قید ترکیبی چنین است
+\cite[رابطه‌ی \secnum{۱۰.۱۷}، صفحه‌ی چاپی ۳۹۱]{weste}
+\cite[اسلاید ۲۱]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{pd}}\le T_{\mathrm{c}}-\max\!\left(
+    t_{\mathrm{pdq}},\,
+    t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}}
+  \right).
+  \label{eq:sequential-pulsed-skew-max}
+\end{equation}
+اگر پهنای پالس حداقل
+\(t_{\mathrm{pcq}}+t_{\mathrm{setup}}+t_{\mathrm{skew}}-t_{\mathrm{pdq}}\)
+باشد، جمله‌ی \(t_{\mathrm{pdq}}\) تعیین‌کننده‌ی بودجه‌ی
+\lr{Max-Delay} است. در پالس باریک‌تر، جابه‌جایی لبه‌ی
+گیرنده می‌تواند قید حاکم مسیر کند را سخت‌تر کند.
+
+برای \lr{Hold}، گیرنده در همان پالس فرستنده، در
+\(t_{\mathrm{pw}}+\delta\) نسبت به بازشدن واقعی فرستنده
+بسته می‌شود. دیرترین پایان \lr{Hold} در
+\(\delta=+t_{\mathrm{skew}}\) است. برای
+\lr{Time Borrowing} از مرز اسمی \(N=T_{\mathrm{c}}\)،
+زودترین بسته‌شدنِ گیرنده در دوره‌ی بعد با
+\(\delta=-t_{\mathrm{skew}}\) رخ می‌دهد. از این دو
+زمان، کران‌های زیر حاصل می‌شوند
+\cite[روابط \secnum{۱۰.۱۸} و \secnum{۱۰.۱۹}، صفحه‌ی چاپی ۳۹۱]{weste}.
+\begin{align}
+  t_{\mathrm{cd}} &\ge t_{\mathrm{hold}}+t_{\mathrm{pw}}
+    -t_{\mathrm{ccq}}+t_{\mathrm{skew}},
+  \label{eq:sequential-pulsed-skew-min}\\
+  t_{\mathrm{borrow,max}} &=
+    \max\!\left(0,\,t_{\mathrm{pw}}-t_{\mathrm{setup}}-t_{\mathrm{skew}}\right).
+  \label{eq:sequential-pulsed-skew-borrow}
+\end{align}
+با صفر شدن \(t_{\mathrm{skew}}\)، هر سه رابطه‌ی پالسی
+به قیود بخش‌های پیشین برمی‌گردند. پهن بودن پالس ممکن است
+بودجه‌ی مسیر کند را در برابر \lr{Skew} حفظ کند. قید
+\lr{Hold} و سقف استفاده از زمان بعد از مرز اسمی
+همچنان از \lr{Skew} اثر می‌پذیرند.
+
+\subsection{مثال مقایسه‌ی \texorpdfstring{\lr{Skew}}{Skew} در یک مسیر}
+\label{sec:sequential-skew-example}
+
+به مثال عددی
+\NotesTopic{sec:sequential-delay-comparison}{قیود مسیر کند و سریع}
+برمی‌گردیم و این بار \(t_{\mathrm{skew}}=\qty{10}{\pico\second}\)
+را در نظر می‌گیریم. در مسیر \lr{Flip-Flop}،
+حاشیه‌ی \lr{Setup} در \(\delta=0\) صفر و حاشیه‌ی
+\lr{Hold} برابر \qty{30}{\pico\second} بود.
+طبق روابط \eqref{eq:sequential-flop-signed-max} و
+\eqref{eq:sequential-flop-signed-min}، اگر ساعت گیرنده
+\qty{10}{\pico\second} زودتر برسد، حاشیه‌ی \lr{Setup}
+به \qty{-10}{\pico\second} و حاشیه‌ی \lr{Hold} به
+\qty{40}{\pico\second} می‌رسد. اگر ساعت گیرنده به همین اندازه
+دیرتر برسد، حاشیه‌ها به‌ترتیب \qty{10}{\pico\second} و
+\qty{20}{\pico\second} می‌شوند. در نتیجه بدترین حالت
+\lr{Setup} نقض دارد و بدترین حالت \lr{Hold} مجاز است.
+
+برای \lr{Pulsed Latch} همان مثال، پهنای لازم برای
+حاکم شدن جمله‌ی \(t_{\mathrm{pdq}}\) برابر
+\qty{45}{\pico\second} می‌شود. در پهنای
+\qty{80}{\pico\second}، حداکثر \(t_{\mathrm{pd}}\)
+همان \qty{460}{\pico\second} است، ولی حداقل
+\(t_{\mathrm{cd}}\) به \qty{100}{\pico\second}
+می‌رسد و سقف \lr{Time Borrowing} به
+\qty{40}{\pico\second} کاهش می‌یابد. در پهنای
+\qty{20}{\pico\second}، جمله‌ی وابسته به لبه حاکم
+است و حداکثر \(t_{\mathrm{pd}}\) از
+\qty{445}{\pico\second} به \qty{435}{\pico\second}
+می‌رسد. در این حالت مهلت \lr{Setup} در بدترین وضعیت
+\qty{20}{\pico\second} پیش از مرز اسمی است.

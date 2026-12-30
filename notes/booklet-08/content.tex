@@ -1,0 +1,47 @@
+% !TeX root = ../complete.tex
+\chapter{طراحی مدارهای ترتیبی در \texorpdfstring{\lr{CMOS}}{CMOS}}
+\label{chap:sequential}
+
+چگونه یک مدار تشخیص می‌دهد که داده‌ی ورودی به نوبت جاری تعلق دارد یا
+به نوبت بعد؟ چرا همان داده، بسته به نوع عنصر ذخیره‌ساز، ممکن است در
+یک لبه ثبت شود یا در بازه‌ای از زمان از ورودی به خروجی عبور کند؟
+پاسخ این دو پرسش، نقطه‌ی شروع تحلیل زمان‌بندی مدارهای ترتیبی است.
+
+برای خواندن نخست، رفتار
+\NotesTopic{sec:ch1-storage}{\lr{Latch} و \lr{Flip-Flop}}
+و روش
+\NotesTopic{sec:delay-waveform}{خواندن زمان گذار از شکل موج}
+را مرور کنید. در
+\NotesTopic{sec:sequential-methods}{روش‌های مرحله‌بندی}
+ابتدا مسیر یک داده را میان دو عنصر متوالی دنبال کنید و زمان بازشدن
+و بسته‌شدن هر عنصر را پیدا کنید. سپس در
+\NotesTopic{sec:sequential-timing-parameters}{مدل زمان‌بندی}،
+برای هر تأخیر مشخص کنید اندازه‌گیری از کدام رویداد شروع می‌شود.
+در پایان شکل موج، مهلت ورود داده و بازه‌ی تغییر خروجی را جداگانه
+بخوانید. در
+\NotesTopic{sec:sequential-delay-constraints}{قیود مسیرهای کند و سریع}
+از این دو خوانش استفاده کنید تا ببینید زمان‌بندی هر معماری
+چگونه بودجه‌ی منطق را محدود می‌کند. سپس در
+\NotesTopic{sec:sequential-time-borrowing}{\lr{Time Borrowing}} و
+\NotesTopic{sec:sequential-clock-skew}{\lr{Clock Skew}}،
+تفاوت مرز اسمی مرحله و مهلت واقعی ثبت را دنبال کنید. در
+\NotesTopic{sec:sequential-storage-circuits}{پیاده‌سازی ترانزیستوری}،
+مسیر هدایت داده و مسیر نگهداری حالت را در هر فاز پیدا کنید.
+در \NotesTopic{sec:sequential-element-selection}{انتخاب عنصر ترتیبی}،
+بودجه‌ی مسیر کند، محدودیت مسیر کوتاه و حاشیه‌ی شرایط کاری را کنار هم بسنجید.
+در \NotesTopic{sec:sequential-synchronizers}{\lr{Metastability} و \lr{Synchronizer}}،
+برای ورودی ناهم‌زمان، فاصله‌ی دو نمونه‌برداری و احتمال خطا را به هم پیوند دهید.
+در \NotesTopic{sec:sequential-advanced}{مباحث تکمیلی}،
+جدایی موج‌ها و اعتبار داده را در پنجره‌های زمانی دنبال کنید.
+در \NotesTopic{sec:sequential-exercises}{تمرین‌های حل‌شده}،
+همین مرزها را روی مسیر پالسی و حلقه‌ی بازخورد دنبال کنید.
+
+\input{notes/booklet-08/timing-model}
+\input{notes/booklet-08/delay-constraints}
+\input{notes/booklet-08/time-borrowing}
+\input{notes/booklet-08/clock-skew}
+\input{notes/booklet-08/storage-circuits}
+\input{notes/booklet-08/selection-and-margin}
+\input{notes/booklet-08/synchronizers}
+\input{notes/booklet-08/advanced-sequencing}
+\input{notes/booklet-08/exercises}

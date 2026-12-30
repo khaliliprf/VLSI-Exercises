@@ -1,0 +1,32 @@
+% !TeX root = ../complete.tex
+\section{تمرین‌های حل‌شده‌ی زمان‌بندی ترتیبی}
+\label{sec:sequential-exercises}
+
+سه تمرین این بخش در اسلاید ۴۶ تعیین شده‌اند
+\cite[اسلاید ۴۶]{sequentialslides}. شماره‌های
+\secnum{۱۰.۵}، \secnum{۱۰.۷} و \secnum{۱۰.۹}
+به فصل \lr{Sequential Circuit Design} کتاب تعلق
+دارند. صورت‌ها در صفحه‌ی چاپی ۴۲۶ و پارامترهای
+عددی عناصر در جدول \secnum{۱۰.۵}، صفحه‌ی چاپی
+۴۲۵، آمده‌اند \cite{weste}.
+
+\input{notes/booklet-08/exercise-10-5}
+\input{notes/booklet-08/exercise-10-7}
+\input{notes/booklet-08/exercise-10-9}
+
+\subsection{مرور روش حل مسائل زمان‌بندی}
+
+برای \NotesTopic{sec:sequential-exercise-borrowing}{تعیین سقف \lr{Time Borrowing}}،
+ابتدا مرز اسمی را پیدا کنید و از زمان بسته‌شدن
+گیرنده، \lr{Setup Time} را کم کنید.
+برای \NotesTopic{sec:sequential-exercise-pulsed-proof}{قید مسیر کند پالسی}،
+هم آماده بودن داده در آغاز پالس و هم اثر دیرکرد
+در چند مرحله را بررسی کنید.
+در \NotesTopic{sec:sequential-exercise-feedback}{مسیر بازخوردی}،
+زمان رسیدن را نسبت به بازشدن هر گیرنده بسنجید
+و پس از دور اول، تأخیر بازگشتی را به ورودی دور
+بعد بدهید. این روش‌ها بر پنجره‌ی زمانی عناصر
+تکیه دارند. برای ورودی ناهم‌زمان، احتمال معتبر
+نشدن داده تا مهلت نمونه‌برداری در
+\NotesTopic{sec:sequential-synchronizers}{بحث \lr{Synchronizer}}
+بررسی شد.

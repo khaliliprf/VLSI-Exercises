@@ -1,0 +1,300 @@
+% !TeX root = ../complete.tex
+\section{قیود \texorpdfstring{\lr{Max-Delay}}{Max-Delay} و
+  \texorpdfstring{\lr{Min-Delay}}{Min-Delay}}
+\label{sec:sequential-delay-constraints}
+
+\subsection{دیرترین رسیدن و زودترین تغییر}
+\label{sec:sequential-setup-hold-checks}
+
+در \NotesTopic{sec:sequential-timing-parameters}{مدل زمان‌بندی}،
+پنجره‌ی پایداری داده را نسبت به رویداد ثبت تعریف کردیم. اکنون
+مسیر بین یک عنصر فرستنده و یک عنصر گیرنده را بررسی می‌کنیم.
+فرض می‌کنیم ساعت در هر دو عنصر مطابق زمان اسمی می‌رسد و
+\lr{Clock Skew} صفر است. دوره‌ی ساعت \(T_{\mathrm{c}}\) است.
+پارامترهای \lr{Setup} و \lr{Hold} به گیرنده مربوط‌اند و
+حدهای تأخیر خروجی عنصر مرحله‌بندی را برای فرستنده می‌گیریم.
+
+در بررسی \lr{Max-Delay}، دیرترین زمان رسیدن مقدار جدید را با
+مهلت \lr{Setup} گیرنده مقایسه می‌کنیم. این مهلت به ثبت همان
+نمونه تعلق دارد. در بررسی \lr{Min-Delay}، زودترین زمانی را
+می‌یابیم که داده‌ی تازه می‌تواند مقدار موجود در ورودی گیرنده
+را تغییر دهد. این تغییر باید پس از پایان \lr{Hold} نمونه‌ی
+قبلی باشد. به همین دلیل ممکن است یک مسیر از نظر
+\lr{Setup} مجاز و از نظر \lr{Hold} نامجاز باشد
+\cite[بخش‌های \secnum{۱۰.۲.۲} و \secnum{۱۰.۲.۳}]{weste}.
+
+\subsection{مسیر بین دو \texorpdfstring{\lr{Flip-Flop}}{Flip-Flop}}
+\label{sec:sequential-flop-delay}
+
+در شکل \ref{fig:sequential-flop-delay-checks}، لبه‌ی زمان صفر
+داده‌ی تازه را از فرستنده می‌فرستد و هم‌زمان گیرنده داده‌ی
+قبلی را ثبت می‌کند. گیرنده نمونه‌ی تازه را در لبه‌ی
+\(T_{\mathrm{c}}\) ثبت خواهد کرد. \(Q_1\) خروجی فرستنده و
+\(D_2\) ورودی گیرنده است. منطق ترکیبی میان این دو گره قرار دارد.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=1.05cm,y=0.86cm]
+    % The two shaded intervals belong to different samples.
+    \fill[blue!13] (1.1,0.87) rectangle (2.1,1.53);
+    \fill[blue!13] (9.1,0.87) rectangle (10.4,1.53);
+    \draw[gray,densely dashed] (1.1,2.72) -- (1.1,0.28);
+    \draw[gray,densely dashed] (10.4,2.72) -- (10.4,0.28);
+    \draw[thick] (0,1.92) -- (1.1,1.92) -- (1.1,2.53)
+      -- (5.55,2.53) -- (5.55,1.92) -- (10.4,1.92)
+      -- (10.4,2.53) -- (11.4,2.53);
+    \node[left] at (0,2.22) {\(\mathrm{clk}\)};
+    \node[above] at (1.1,2.72) {\(0\)};
+    \node[above] at (10.4,2.72) {\(T_{\mathrm{c}}\)};
+    \draw[|-|,blue!60!black] (1.1,1.13) -- (2.1,1.13)
+      node[midway,above] {\(t_{\mathrm{hold}}\)};
+    \draw[|-|,blue!60!black] (9.1,1.13) -- (10.4,1.13)
+      node[midway,above] {\(t_{\mathrm{setup}}\)};
+    \draw[thick] (0,0.28) -- (3.2,0.28)
+      (8.15,0.54) -- (11.4,0.54);
+    \fill[gray!18] (3.2,0.28) rectangle (8.15,0.54);
+    \draw[gray!85!black,densely dotted]
+      (3.2,0.28) rectangle (8.15,0.54);
+    \node[left] at (0,0.40) {\(D_2\)};
+    \draw[gray,densely dashed] (3.2,0.28) -- (3.2,-0.42)
+      (8.15,0.28) -- (8.15,-0.42);
+    \node[below] at (3.2,-0.42) {\(t_{\mathrm{ccq}}+t_{\mathrm{cd}}\)};
+    \node[below] at (8.15,-0.42) {\(t_{\mathrm{pcq}}+t_{\mathrm{pd}}\)};
+    \draw[->] (0,-1.16) -- (11.4,-1.16) node[right] {\(t\)};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{شکل موج آموزشی یک مسیر \lr{Flip-Flop} به \lr{Flip-Flop}
+  با زمان‌بندی مجاز. بخش‌های آبی به پایداری نمونه‌ی قبلی پس از
+  لبه‌ی صفر و پایداری نمونه‌ی تازه پیش از لبه‌ی بعد مربوط‌اند.
+  بازه‌ی خاکستری حدود تغییر ورودی گیرنده را نشان می‌دهد.
+  مرجع‌های زمانی از شکل‌های \secnum{۱۰.۵} و \secnum{۱۰.۹}
+  کتاب پیروی می‌کنند \cite{weste}.}
+  \label{fig:sequential-flop-delay-checks}
+\end{figure}
+
+برای \lr{Setup}، زمان را از لبه‌ی صفر دنبال می‌کنیم.
+\(Q_1\) حداکثر \(t_{\mathrm{pcq}}\) پس از لبه پایدار می‌شود.
+منطق ترکیبی حداکثر \(t_{\mathrm{pd}}\) برای رساندن نتیجه
+به \(D_2\) زمان می‌خواهد. مجموع این دو تأخیر باید حداکثر
+برابر \(T_{\mathrm{c}}-t_{\mathrm{setup}}\) باشد. با جابه‌جایی
+جمله‌ها، حداکثر تأخیر مجاز منطق به دست می‌آید
+\cite[روابط \secnum{۱۰.۱} و \secnum{۱۰.۲}، صفحه‌ی چاپی ۳۷۹]{weste}
+\cite[اسلاید ۹]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{pd}}
+  \le T_{\mathrm{c}}-t_{\mathrm{pcq}}-t_{\mathrm{setup}}.
+  \label{eq:sequential-flop-max}
+\end{equation}
+بنابراین \(t_{\mathrm{pcq}}+t_{\mathrm{setup}}\) سهمی از
+دوره است که در اختیار منطق ترکیبی قرار نمی‌گیرد.
+
+برای \lr{Hold}، زودترین تغییر \(Q_1\) پس از
+\(t_{\mathrm{ccq}}\) و زودترین تغییر \(D_2\) پس از
+\(t_{\mathrm{ccq}}+t_{\mathrm{cd}}\) ممکن است. چون گیرنده
+باید داده‌ی قبلی را تا \(t_{\mathrm{hold}}\) پس از همان لبه
+ببیند، کران پایین تأخیر منطق چنین است
+\cite[رابطه‌ی \secnum{۱۰.۷}، صفحه‌ی چاپی ۳۸۴]{weste}
+\cite[اسلاید ۱۲]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{cd}}\ge t_{\mathrm{hold}}-t_{\mathrm{ccq}}.
+  \label{eq:sequential-flop-min}
+\end{equation}
+اگر کران سمت راست صفر یا منفی باشد، تأخیر منطقی نامنفی
+این قید را پوشش می‌دهد. اگر مسیر \lr{Hold} را نقض کند،
+افزایش \(T_{\mathrm{c}}\) به این قید کمکی نمی‌کند، چون هر
+دو رویداد از همان لبه‌ی صفر سنجیده می‌شوند.
+
+\subsection{مسیر با \texorpdfstring{\lr{Two-Phase Transparent Latch}}{Two-Phase Transparent Latch}}
+\label{sec:sequential-two-phase-delay}
+
+یک دوره از مسیر تکرارشونده را از ورودی \(L_1\) در فاز
+\(\phi_1\) تا ورودی \(L_3\) در فاز \(\phi_1\) بعدی دنبال
+می‌کنیم. \(L_2\) میان این دو و در فاز \(\phi_2\) کار می‌کند.
+\(t_{\mathrm{pd},1}\) و \(t_{\mathrm{pd},2}\) تأخیر انتشار
+دو قطعه‌ی منطق پس از \(L_1\) و \(L_2\) هستند. در شاخه‌ای
+که داده در زمان شفاف بودن به \(L_1\) و \(L_2\) می‌رسد،
+در هر عنصر تأخیر \lr{Data-to-Q} داریم. اگر برای این دو
+عنصر حد مشترک \(t_{\mathrm{pdq}}\) به کار ببریم، تأخیر
+اسمی از \(D_1\) تا \(D_3\) برابر مجموع دو تأخیر منطقی
+و دو تأخیر \(t_{\mathrm{pdq}}\) است.
+
+برای آنکه سهم اسمی این دو قطعه در مجموع از یک دوره بیشتر
+نشود، مجموع را به \(T_{\mathrm{c}}\) محدود می‌کنیم
+\cite[روابط \secnum{۱۰.۳} و \secnum{۱۰.۴}، صفحه‌ی چاپی ۳۸۲]{weste}
+\cite[اسلاید ۱۰]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{pd},1}+t_{\mathrm{pd},2}
+  \le T_{\mathrm{c}}-2t_{\mathrm{pdq}}.
+  \label{eq:sequential-two-phase-max}
+\end{equation}
+این قید بودجه‌ی مجموع است. برای معتبر بودن مسیر، داده در
+هر گیرنده نیز باید \(t_{\mathrm{setup}}\) پیش از بسته‌شدن
+آن پایدار شود. همچنین اگر داده پیش از بازشدن \(L_2\) برسد،
+تا بازشدن منتظر می‌ماند و تأخیر خروجی از بازشدن با
+\lr{Clock-to-Q} سنجیده می‌شود. در رابطه‌ی
+\eqref{eq:sequential-two-phase-max} فاصله‌ی
+\lr{Nonoverlap} جداگانه از بودجه‌ی مجموع کسر نمی‌شود.
+منطق ترکیبی در فاصله‌ای که هر دو فاز بسته‌اند همچنان می‌تواند
+داده را منتشر کند. فاصله‌ی دو فاز در تعیین مهلت‌های هر گیرنده
+و در قید مسیر سریع اهمیت دارد.
+
+برای \lr{Hold}، زمان بازشدن فرستنده را صفر می‌گیریم.
+اگر گیرنده‌ی فاز مقابل \(t_{\mathrm{nonoverlap}}\) پیش از آن
+بسته شده باشد، پایان \lr{Hold} گیرنده
+\(t_{\mathrm{hold}}-t_{\mathrm{nonoverlap}}\) نسبت به صفر
+است. شکل \ref{fig:sequential-hold-reference-edges} این
+مرجع را با مرجع \lr{Pulsed Latch} مقایسه می‌کند.
+داده‌ی تازه زودتر از \(t_{\mathrm{ccq}}+t_{\mathrm{cd},i}\)
+به گیرنده نمی‌رسد، که \(t_{\mathrm{cd},i}\) حد پایین
+تأخیر منطق در قطعه‌ی \(i\) است. پس برای هر فاز شرط زیر را
+جداگانه بررسی می‌کنیم
+\cite[رابطه‌ی \secnum{۱۰.۸} و شکل \secnum{۱۰.۱۰}، صفحات چاپی ۳۸۴ و ۳۸۵]{weste}
+\cite[اسلاید ۱۳]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{cd},i}
+  \ge t_{\mathrm{hold}}-t_{\mathrm{ccq}}-t_{\mathrm{nonoverlap}},
+  \qquad i\in\{1,2\}.
+  \label{eq:sequential-two-phase-min}
+\end{equation}
+افزایش فاصله‌ی دو فاز به گیرنده فرصت می‌دهد که پیش از حرکت
+داده‌ی تازه، ثبت قبلی را کامل کند. اگر فاصله‌ی دو فاز صفر باشد،
+کران رابطه‌ی \eqref{eq:sequential-flop-min} به دست می‌آید.
+در معماری دوفاز، این کران برای هر نیم‌دوره بررسی می‌شود.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=0.99cm,y=0.91cm]
+    % Align the launch edge across both clocking schemes.
+    \draw[gray,densely dashed] (2.35,3.83) -- (2.35,2.69);
+    \draw[gray,densely dashed] (5.65,4.0) -- (5.65,0.49);
+    \draw[gray,densely dashed] (8.95,1.55) -- (8.95,0.49);
+    \draw[thick] (0,3.36) -- (2.35,3.36) -- (2.35,2.82) -- (10.4,2.82);
+    \node[left] at (0,3.09) {\(\phi_2\)};
+    \draw[thick] (0,1.89) -- (5.65,1.89) -- (5.65,2.43) -- (10.4,2.43);
+    \node[left] at (0,2.16) {\(\phi_1\)};
+    \draw[thick] (0,0.62) -- (5.65,0.62) -- (5.65,1.16)
+      -- (8.95,1.16) -- (8.95,0.62) -- (10.4,0.62);
+    \node[left] at (0,0.89) {\(\phi_{\mathrm{p}}\)};
+    \draw[|-|] (2.35,3.72) -- (5.65,3.72)
+      node[midway,above] {\(t_{\mathrm{nonoverlap}}\)};
+    \draw[|-|] (5.65,1.43) -- (8.95,1.43)
+      node[midway,above] {\(t_{\mathrm{pw}}\)};
+    \node[below] at (5.65,0.49) {\(0\)};
+    \draw[->] (0,-0.20) -- (10.4,-0.20) node[right] {\(t\)};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{مرجع \lr{Hold} نسبت به بازشدن فرستنده در زمان صفر.
+  در مسیر دوفازِ نشان‌داده‌شده، گیرنده با \(\phi_2\) پیش از صفر
+  بسته شده و فرستنده با \(\phi_1\) در صفر باز می‌شود. در روش
+  پالسی، \(\phi_{\mathrm{p}}\) هر دو عنصر را در صفر باز می‌کند
+  و گیرنده در پایان پالس بسته می‌شود. مقیاس زمان شماتیک است.
+  مرجع‌ها از شکل‌های \secnum{۱۰.۱۰} و \secnum{۱۰.۱۱} کتاب
+  پیروی می‌کنند \cite{weste}.}
+  \label{fig:sequential-hold-reference-edges}
+\end{figure}
+
+\subsection{مسیر با \texorpdfstring{\lr{Pulsed Latch}}{Pulsed Latch}}
+\label{sec:sequential-pulsed-delay}
+
+برای \lr{Max-Delay} دو شرط را بررسی می‌کنیم. اگر داده هنگام
+شفاف بودن فرستنده برسد، از ورودی فرستنده تا ورودی گیرنده
+یک تأخیر \(t_{\mathrm{pdq}}\) و یک تأخیر
+\(t_{\mathrm{pd}}\) داریم. برای جای گرفتن این مسیر در
+بودجه‌ی اسمی یک دوره، مجموع این دو تأخیر باید حداکثر
+\(T_{\mathrm{c}}\) باشد.
+
+اگر داده پیش از بازشدن فرستنده آماده باشد، خروجی فرستنده
+حداکثر \(t_{\mathrm{pcq}}\) پس از شروع پالس پایدار می‌شود.
+گیرنده در دوره‌ی بعد در زمان \(T_{\mathrm{c}}+t_{\mathrm{pw}}\)
+بسته می‌شود. بنابراین مجموع \(t_{\mathrm{pcq}}+t_{\mathrm{pd}}\)
+نباید از \(T_{\mathrm{c}}+t_{\mathrm{pw}}-t_{\mathrm{setup}}\)
+بیشتر شود. با گرفتن سخت‌گیرانه‌ترین کران از این دو شرط،
+رابطه‌ی \lr{Max-Delay} به دست می‌آید
+\cite[روابط \secnum{۱۰.۵} و \secnum{۱۰.۶} و شکل \secnum{۱۰.۸}، صفحات چاپی ۳۸۲ و ۳۸۳]{weste}
+\cite[اسلاید ۱۱]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{pd}}
+  \le T_{\mathrm{c}}-\max\!\left(
+    t_{\mathrm{pdq}},
+    t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}
+  \right).
+  \label{eq:sequential-pulsed-max}
+\end{equation}
+اگر جمله‌ی دوم بزرگ‌تر باشد، مهلت بسته‌شدن گیرنده قید حاکم
+است. پهن‌تر کردن پالس تا حاکم‌شدن \(t_{\mathrm{pdq}}\)
+بودجه‌ی مسیر کند را افزایش می‌دهد.
+
+برای \lr{Hold}، گیرنده و فرستنده در شروع یک پالس باز
+می‌شوند. فرستنده می‌تواند پس از \(t_{\mathrm{ccq}}\) خروجی
+را تغییر دهد، اما داده‌ی قبلی باید تا
+\(t_{\mathrm{pw}}+t_{\mathrm{hold}}\) در گیرنده پایدار بماند.
+این اختلاف مبدأ را در قید زیر وارد می‌کنیم
+\cite[رابطه‌ی \secnum{۱۰.۹} و شکل \secnum{۱۰.۱۱}، صفحات چاپی ۳۸۵ و ۳۸۶]{weste}
+\cite[اسلاید ۱۴]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{cd}}\ge
+  t_{\mathrm{hold}}+t_{\mathrm{pw}}-t_{\mathrm{ccq}}.
+  \label{eq:sequential-pulsed-min}
+\end{equation}
+پالس پهن‌تر، گیرنده را دیرتر می‌بندد و قید \lr{Hold} را سخت‌تر می‌کند.
+
+\subsection{مقایسه‌ی عددی روی یک مسیر}
+\label{sec:sequential-delay-comparison}
+
+در این مثال \(T_{\mathrm{c}}=\qty{500}{\pico\second}\) است.
+زوجِ \((t_{\mathrm{pd}},t_{\mathrm{cd}})\) برای بلوک اول
+\((190,20)\) و برای بلوک دوم \((195,5)\) است و هر دو
+بر حسب \unit{\pico\second} بیان شده‌اند. در روش دوفاز،
+یک \lr{Latch} بین دو بلوک قرار می‌گیرد. در دو روش دیگر،
+حدهای تأخیر دو بلوک را در امتداد مسیر سری جمع می‌کنیم.
+
+برای هر عنصر، پارامترها به‌ترتیب
+\((t_{\mathrm{pcq}},t_{\mathrm{ccq}},t_{\mathrm{setup}},t_{\mathrm{hold}})\)
+و بر حسب \unit{\pico\second} هستند. این مقادیر برای
+\lr{Flip-Flop} برابر \((55,30,60,25)\) و برای \lr{Latch}
+برابر \((45,25,30,35)\) هستند. در \lr{Latch} همچنین
+\(t_{\mathrm{pdq}}=\qty{40}{\pico\second}\) است.
+
+در جدول \ref{tab:sequential-delay-comparison}، زوج مسیر سری
+\((385,25)\) بر حسب \unit{\pico\second} است. کران
+\(t_{\mathrm{cd}}\) در سطر دوفاز برای هر بلوک جداست.
+
+\begin{table}[htbp]
+  \centering
+  \caption{کران‌های تأخیر منطق در مثال. واحد مقادیر
+  \unit{\pico\second} است.}
+  \label{tab:sequential-delay-comparison}
+  \begin{tabularx}{\textwidth}{Xcc}
+    \toprule
+    معماری & حد بالای \(t_{\mathrm{pd}}\) & حد پایین \(t_{\mathrm{cd}}\) \\
+    \midrule
+    \lr{Flip-Flop} & \num{385} & \num{-5} \\
+    دوفاز با \(t_{\mathrm{nonoverlap}}=\qty{20}{\pico\second}\)
+      & \num{420} & \num{-10} \\
+    پالسی با \(t_{\mathrm{pw}}=\qty{80}{\pico\second}\)
+      & \num{460} & \num{90} \\
+    پالسی با \(t_{\mathrm{pw}}=\qty{20}{\pico\second}\)
+      & \num{445} & \num{30} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+در روش \lr{Flip-Flop}، مسیر روی مرز \lr{Setup} است و
+\lr{Hold} برقرار می‌ماند. در روش دوفاز نیز بودجه‌ی مجموع
+و قیود \lr{Hold} برقرارند. برای کنترل \lr{Setup} گیرنده‌ها،
+زمان بازشدن \(L_1\) را صفر و بازشدن \(L_2\) و \(L_3\) را
+در \qty{250}{\pico\second} و \qty{500}{\pico\second}
+بگیرید. اگر داده در \qty{40}{\pico\second} به \(D_1\) برسد،
+در \qty{270}{\pico\second} به \(D_2\) و در
+\qty{505}{\pico\second} به \(D_3\) می‌رسد. هر دو زمان
+در بازه‌ی شفاف گیرنده و پیش از مهلت‌های متناظر
+\qty{450}{\pico\second} و \qty{700}{\pico\second} هستند.
+
+در روش پالسی، هر دو پهنا بودجه‌ی \lr{Max-Delay} کافی دارند.
+با پهنای \qty{80}{\pico\second}، \(t_{\mathrm{pdq}}\)
+قید حاکم است و تأخیر مسیر برای \lr{Hold} به‌اندازه‌ی
+\qty{65}{\pico\second} کم است. با پهنای \qty{20}{\pico\second}،
+مهلت بسته‌شدن قید حاکم می‌شود و کمبود تأخیر \lr{Hold} به
+\qty{5}{\pico\second} کاهش می‌یابد.

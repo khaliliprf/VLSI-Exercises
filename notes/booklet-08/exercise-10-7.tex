@@ -1,0 +1,111 @@
+% !TeX root = ../complete.tex
+\subsection{تمرین \secnum{۱۰.۷}، اثبات قید \texorpdfstring{\lr{Max-Delay}}{Max-Delay} در مسیر پالسی}
+\label{sec:sequential-exercise-pulsed-proof}
+
+تمرین، اثبات رابطه‌ی \secnum{۱۰.۱۷} کتاب را
+می‌خواهد. این همان کران
+\eqref{eq:sequential-pulsed-skew-max} در مدل
+مسیر پالسی است. برای دیدن منشأ دو جمله‌ی داخل
+\(\max\)، یک زنجیره از مراحل همسان را دنبال
+می‌کنیم \cite[صفحات چاپی ۳۹۱ و ۴۲۶]{weste}
+\cite[اسلاید ۲۱]{sequentialslides}.
+
+\subsubsection{مهلت ثبت و انتشار از یک مرحله}
+
+پالس مرحله‌ی \(j\) در
+\(O_j=jT_{\mathrm c}+\delta_j\) شروع می‌شود.
+در اینجا \(\delta_j\) انحراف شروع پالس از
+زمان اسمی است و پهنای پالس همه‌ی مراحل
+\(t_{\mathrm{pw}}\) است. فرض می‌کنیم اختلاف
+انحراف هر دو مرحله، حتی با چند مرحله فاصله،
+از \(t_{\mathrm{skew}}\) بزرگ‌تر نمی‌شود.
+به بیان ریاضی، \(\lvert\delta_j-\delta_i\rvert
+\le t_{\mathrm{skew}}\). اگر \(M_j\) مهلت
+\lr{Setup} مرحله‌ی \(j\) باشد، از زمان بسته‌شدن
+داریم \(M_j=O_j+t_{\mathrm{pw}}-t_{\mathrm{setup}}\).
+
+برای اختصار \(P=t_{\mathrm{pcq}}+t_{\mathrm{pd}}\)
+و \(B=t_{\mathrm{pdq}}+t_{\mathrm{pd}}\) را تعریف
+می‌کنیم. \(P\) تأخیر از شروع پالس تا ورودی مرحله‌ی
+بعد است، وقتی داده هنگام شروع پالس آماده باشد.
+\(B\) تأخیر همان قطعه از لحظه‌ی رسیدن داده است،
+وقتی داده از \lr{Latch} شفاف عبور کند.
+\(A_j\) کران دیرترین زمان رسیدن به ورودی مرحله‌ی
+\(j\) است. داده‌ی آغازین را در زمان مجاز، پیش از
+\(O_0\)، آماده می‌گیریم، پس \(A_1=O_0+P\).
+برای مراحل بعد، هر دو زمانِ ممکنِ عبور را در مدل
+کران تأخیر در نظر می‌گیریم:
+\begin{equation}
+  A_{j+1}=\max(O_j+P,\,A_j+B),
+  \qquad j\ge 1.
+  \label{eq:sequential-exercise-pulse-arrival}
+\end{equation}
+جمله‌ی اول به زمان‌بندی ساعت وابسته است و
+جمله‌ی دوم دیرکرد ورودی را از یک مرحله به
+مرحله‌ی بعد منتقل می‌کند.
+
+\subsubsection{اثر دیرکرد در چند مرحله}
+
+برای نمونه، از جای‌گذاری \(A_1\) در
+\eqref{eq:sequential-exercise-pulse-arrival}،
+\(A_2=\max(O_1+P,O_0+P+B)\) به دست می‌آید.
+به همین ترتیب، اگر مسیر از پالس \(i\) تا
+ورودی گیرنده‌ی \(i+m\) دنبال شود، یک بار \(P\)
+و \(m-1\) بار \(B\) به زمان شروع افزوده
+می‌شود. برای تضمین \lr{Setup}، زمان حاصل از
+هر مبدأ ممکن باید در مهلت گیرنده جا بگیرد.
+حاشیه‌ی آن مسیر، یعنی مهلت منهای زمان رسیدن،
+از جای‌گذاری \(M_{i+m}\) و \(O_i\) چنین است:
+\begin{equation}
+  \begin{aligned}
+  S_{i,m}
+    &=M_{i+m}-\bigl[O_i+P+(m-1)B\bigr]\\
+    &=T_{\mathrm c}+t_{\mathrm{pw}}-t_{\mathrm{setup}}-P
+      +(\delta_{i+m}-\delta_i)\\
+    &\quad {}+(m-1)(T_{\mathrm c}-B).
+  \end{aligned}
+  \label{eq:sequential-exercise-pulse-slack}
+\end{equation}
+اختلاف انحراف ساعت فقط در دو سر این مسیر دیده
+می‌شود. برای \(m=1\)، بدترین اختلاف
+\(-t_{\mathrm{skew}}\) است. برای طول دلخواه نیز
+جمله‌ی \(T_{\mathrm c}-B\) باید نامنفی باشد.
+اگر این جمله منفی باشد، حتی با انحراف ساعت صفر،
+با زیاد شدن تعداد مراحل، حاشیه‌ی مسیر از دست
+می‌رود. در مدل کران تأخیر، بنابراین دو شرط زیر
+برای تضمین همه‌ی مراحل داریم:
+\begin{align*}
+  T_{\mathrm c} &\ge
+    P+t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}},\\
+  T_{\mathrm c} &\ge B.
+\end{align*}
+با برقراری هر دو شرط، سطر وابسته به دو پالس و
+سطرِ تکرارشونده در
+\eqref{eq:sequential-exercise-pulse-slack}
+هر دو نامنفی‌اند. این تضمین برای طول دلخواه
+است. در مسیری با طول معلوم، می‌توان حاشیه‌ی
+هر مرحله را جدا محاسبه کرد.
+
+\subsubsection{ترکیب قیود و بررسی نتیجه}
+
+با جای‌گذاری \(P\) و \(B\)، هر دو شرط شامل
+\(t_{\mathrm{pd}}\) هستند. شرط سخت‌گیرانه‌تر را
+با \(\max\) می‌نویسیم و \(t_{\mathrm{pd}}\)
+را به سمت چپ می‌بریم. نتیجه همان رابطه‌ی
+\secnum{۱۰.۱۷} کتاب است:
+\begin{equation}
+  t_{\mathrm{pd}}\le T_{\mathrm c}-\max\!\left(
+    t_{\mathrm{pdq}},\,
+    t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}+t_{\mathrm{skew}}
+  \right).
+  \label{eq:sequential-exercise-pulse-max-result}
+\end{equation}
+اگر \(t_{\mathrm{pw}}\ge t_{\mathrm{pcq}}+
+t_{\mathrm{setup}}+t_{\mathrm{skew}}-t_{\mathrm{pdq}}\)
+باشد، تأخیر \lr{Data-to-Q} سقف انتشار منطق را
+تعیین می‌کند. در پالس باریک‌تر، مهلت بسته‌شدن
+گیرنده قید حاکم است. با \(t_{\mathrm{skew}}=0\)، رابطه به
+\eqref{eq:sequential-pulsed-max} برمی‌گردد.
+قید مسیر سریع با
+\eqref{eq:sequential-pulsed-skew-min}
+جداگانه بررسی می‌شود.

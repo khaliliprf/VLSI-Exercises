@@ -1,0 +1,162 @@
+% !TeX root = ../complete.tex
+\section{\texorpdfstring{\lr{Time Borrowing}}{Time Borrowing}}
+\label{sec:sequential-time-borrowing}
+
+\subsection{مرز اسمی و مهلت واقعی ثبت}
+
+در \NotesTopic{sec:sequential-delay-constraints}{تحلیل مسیرهای کند و سریع}،
+مهلت \lr{Setup} را نسبت به لبه‌ی ثبت \lr{Flip-Flop} یا
+بسته‌شدن \lr{Latch} سنجیدیم. در مسیر \lr{Flip-Flop}،
+با ساعتِ بدون \lr{Skew}، داده‌ای که تا لبه‌ی ثبت به گیرنده
+نرسد از مهلت \lr{Setup} گذشته است. در این معماری، مرز دوره
+همان لبه‌ی ثبت است و پنجره‌ی شفافی پس از آن وجود ندارد.
+بنابراین \lr{Time Borrowing} از دوره‌ی بعد صفر است
+\cite[بخش \secnum{۱۰.۲.۴}، صفحه‌ی چاپی ۳۸۶]{weste}
+\cite[اسلاید ۱۵]{sequentialslides}.
+
+در مسیر \lr{Latch}، مرز اسمی مرحله‌ی بعد می‌تواند پیش از
+بسته‌شدن گیرنده باشد. اگر داده پس از مرز اسمی برسد و
+هنوز فرصت رعایت \lr{Setup} را داشته باشد، زمان اضافه‌ای
+که استفاده کرده است \lr{Time Borrowing} نام دارد. در مدل
+بدون \lr{Skew}، \(N\) زمان مرز اسمی و بازشدن گیرنده،
+\(C\) زمان بسته‌شدن آن و \(A\) زمان پایدارشدن داده در ورودی
+گیرنده است. با \(t_{\mathrm{setup}}\) از
+\eqref{eq:sequential-stability-window}، مهلت پایدارشدن داده
+برابر \(C-t_{\mathrm{setup}}\) است.
+
+برای \(N<A\le C-t_{\mathrm{setup}}\)، مقدار زمان استفاده‌شده
+پس از مرز اسمی \(A-N\) است. اگر \(A\le N\) باشد، داده از
+بودجه‌ی مرحله‌ی بعد زمانی نمی‌گیرد. بنابراین سقف استفاده‌ی
+مثبت از زمان پس از مرز اسمی چنین است
+\cite[شکل \secnum{۱۰.۱۳}، صفحه‌ی چاپی ۳۸۷]{weste}.
+\begin{equation}
+  t_{\mathrm{borrow,max}}=\max\!\left(0,\,C-t_{\mathrm{setup}}-N\right).
+  \label{eq:sequential-borrowing-window}
+\end{equation}
+اگر \(C-t_{\mathrm{setup}}<N\) باشد، سقف مثبت صفر است و
+داده باید پیش از مرز اسمی پایدار شود. در همه‌ی حالت‌ها،
+برای تشخیص نقض \lr{Setup} زمان \(A\) را با خود مهلت
+مقایسه می‌کنیم.
+
+\subsection{سقف استفاده از زمان در دو معماری}
+\label{sec:sequential-borrowing-limits}
+
+در روش دوفاز با شروع فازهای متوالی در فاصله‌ی نیم‌دوره،
+\(H=T_{\mathrm{c}}/2\) نام نیم‌دوره است. شکل
+\ref{fig:sequential-borrowing-window} ساعت‌ها را از
+بازشدن فرستنده در زمان صفر نشان می‌دهد. گیرنده در \(N=H\)
+باز می‌شود و به‌اندازه‌ی \(t_{\mathrm{nonoverlap}}\)
+پیش از شروع دوره‌ی بعد بسته می‌شود. در نتیجه
+\(C=T_{\mathrm{c}}-t_{\mathrm{nonoverlap}}\) است.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=1.03cm,y=0.88cm]
+    % Corresponding nominal phase openings are separated by half a period.
+    \fill[blue!12] (5.4,1.05) rectangle (8.45,1.82);
+    \draw[gray,densely dashed] (5.4,2.1) -- (5.4,-0.89);
+    \draw[gray,densely dashed] (9.15,2.65) -- (9.15,0.12);
+    \draw[blue!60!black,densely dashed] (8.45,1.82) -- (8.45,0.02);
+    \draw[gray,densely dashed] (6.8,0.72) -- (6.8,-0.89);
+    \draw[thick] (0,2.73) -- (0.2,2.73) -- (0.2,3.3) -- (3.95,3.3)
+      -- (3.95,2.73) -- (10.6,2.73) -- (10.6,3.3) -- (11.4,3.3);
+    \node[left] at (0,3.02) {\(\phi_1\)};
+    \draw[thick] (0,1.14) -- (5.4,1.14) -- (5.4,1.72) -- (9.15,1.72)
+      -- (9.15,1.14) -- (11.4,1.14);
+    \node[left] at (0,1.44) {\(\phi_2\)};
+    \draw[thick] (0,0.19) -- (6.8,0.19) -- (6.8,0.66) -- (11.4,0.66);
+    \node[left] at (0,0.43) {\(D_2\)};
+    \draw[|-|] (0.2,3.76) -- (10.6,3.76) node[midway,above] {\(T_{\mathrm{c}}\)};
+    \draw[|-|] (9.15,2.59) -- (10.6,2.59)
+      node[pos=0.80,below=1pt] {\(t_{\mathrm{nonoverlap}}\)};
+    \draw[|-|,blue!60!black] (8.45,1.98) -- (9.15,1.98)
+      node[midway,above] {\(t_{\mathrm{setup}}\)};
+    \draw[|-|] (5.4,-0.26) -- (6.8,-0.26) node[midway,below] {\(A-N\)};
+    \draw[->] (0,-0.88) -- (11.4,-0.88) node[right] {\(t\)};
+    \node[below] at (0.2,-0.88) {\(0\)};
+    \node[below] at (5.4,-0.88) {\(N=H\)};
+    \node[below] at (6.8,-0.88) {\(A\)};
+    \node[below] at (8.45,-0.88) {\(C-t_{\mathrm{setup}}\)};
+    \node[below] at (10.6,-0.88) {\(T_{\mathrm{c}}\)};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{استفاده از زمان پس از مرز اسمی در روش دوفاز.
+  \(D_2\) ورودی گیرنده و بخش آبی بازه‌ی رسیدن مجاز داده
+  پس از \(N\) است. در شکل، \(D_2\) در زمان \(A\) پایدار
+  می‌شود و به‌اندازه‌ی \(A-N\) از نیم‌دوره‌ی بعد زمان می‌گیرد.
+  مقیاس زمان شماتیک است. مرجع‌ها از شکل \secnum{۱۰.۱۳}
+  کتاب پیروی می‌کنند \cite{weste}.}
+  \label{fig:sequential-borrowing-window}
+\end{figure}
+
+با جای‌گذاری زمان بسته‌شدن و مرز اسمی در رابطه‌ی
+\eqref{eq:sequential-borrowing-window}، و با در نظر گرفتن
+اینکه \(T_{\mathrm{c}}-H=H\)، سقف زمان دوفاز به دست می‌آید
+\cite[رابطه‌ی \secnum{۱۰.۱۰}، صفحه‌ی چاپی ۳۸۷]{weste}
+\cite[اسلاید ۱۷]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{borrow,max}}
+  =\max\!\left(0,\,H-t_{\mathrm{nonoverlap}}-t_{\mathrm{setup}}\right).
+  \label{eq:sequential-borrowing-two-phase}
+\end{equation}
+افزایش \lr{Nonoverlap} گیرنده را زودتر می‌بندد و از
+بازه‌ی پس از مرز اسمی کم می‌کند. در مقابل، در رابطه‌ی
+\eqref{eq:sequential-two-phase-min} همین فاصله به رعایت
+\lr{Hold} کمک می‌کند.
+
+در روش \lr{Pulsed Latch}، پالس فرستنده در صفر و پالس
+گیرنده در \(N=T_{\mathrm{c}}\) باز می‌شود. گیرنده در
+\(C=T_{\mathrm{c}}+t_{\mathrm{pw}}\) بسته می‌شود.
+جای‌گذاری در همان رابطه، سقف زیر را به دست می‌دهد
+\cite[رابطه‌ی \secnum{۱۰.۱۱}، صفحه‌ی چاپی ۳۸۸]{weste}
+\cite[اسلاید ۱۷]{sequentialslides}.
+\begin{equation}
+  t_{\mathrm{borrow,max}}=\max\!\left(0,\,t_{\mathrm{pw}}-t_{\mathrm{setup}}\right).
+  \label{eq:sequential-borrowing-pulsed}
+\end{equation}
+اگر پهنای پالس از \lr{Setup Time} بزرگ‌تر باشد، بخشی از
+پنجره‌ی شفاف گیرنده برای رسیدن دیرتر داده قابل استفاده است.
+این پهنا، مطابق رابطه‌ی \eqref{eq:sequential-pulsed-min}،
+در قید \lr{Hold} هم اثر دارد.
+
+\subsection{بودجه‌ی مرحله‌ی بعد و مسیر بازخورد}
+\label{sec:sequential-borrowing-example}
+
+یک مسیر دوفاز را با \(T_{\mathrm{c}}=\qty{500}{\pico\second}\)،
+\(t_{\mathrm{nonoverlap}}=\qty{20}{\pico\second}\) و
+\(t_{\mathrm{setup}}=\qty{30}{\pico\second}\) در نظر بگیرید.
+هر \lr{Latch} شفاف \(t_{\mathrm{pdq}}=\qty{40}{\pico\second}\)
+دارد. فرض کنید داده در \qty{20}{\pico\second} به ورودی
+عنصر نخست و در زمان شفاف بودن آن برسد. تأخیر منطق پس از
+این عنصر \qty{260}{\pico\second} است. بنابراین داده در
+\qty{320}{\pico\second} به عنصر دوم می‌رسد.
+مرز اسمی \qty{250}{\pico\second} است و گیرنده در
+\qty{480}{\pico\second} بسته می‌شود. مهلت \lr{Setup}،
+\qty{450}{\pico\second} است. پس داده
+\qty{70}{\pico\second} زمان می‌گیرد و هنوز
+\qty{130}{\pico\second} تا مهلت خود فاصله دارد.
+
+عنصر دوم نمی‌تواند این داده را در مرز اسمی
+\qty{250}{\pico\second} به خروجی بفرستد، چون داده
+هنوز نرسیده است. از زمان رسیدن آن در
+\qty{320}{\pico\second} تا مرز اسمی بعدی در
+\qty{500}{\pico\second}، \qty{180}{\pico\second}
+باقی می‌ماند. اگر تأخیر منطق دوم \qty{120}{\pico\second}
+باشد، با \lr{Data-to-Q} عنصر دوم، این قطعه
+\qty{160}{\pico\second} زمان می‌خواهد. در نتیجه
+داده در \qty{480}{\pico\second} به عنصر سوم می‌رسد
+و برای عبور تا بازشدن آن در \qty{500}{\pico\second}
+منتظر می‌ماند.
+
+وقتی مسیر \lr{Feedback} دارد، دیرکرد در یک دور می‌تواند
+به دور بعد منتقل شود. اگر برنامه‌ی زمانی حلقه برای یک
+دور \(m\) دوره‌ی ساعت در نظر بگیرد، مجموع تأخیرهای عبور
+در حلقه باید در بودجه‌ی \(mT_{\mathrm{c}}\) جا بگیرد و
+مهلت ثبت هر عنصر نیز رعایت شود. برای نمونه‌ی یک‌دوره‌ایِ
+کتاب، \(m=1\) است. \lr{Time Borrowing} می‌تواند زمان را
+میان مرحله‌های همین حلقه جابه‌جا کند. اگر تأخیر گردش
+از بودجه‌ی حلقه بیشتر باشد، دیرکرد می‌تواند دوربه‌دور
+جمع شود تا یکی از مهلت‌های ثبت از دست برود
+\cite[شکل \secnum{۱۰.۱۲} و مثال \secnum{۱۰.۶}، صفحات چاپی ۳۸۷ و ۳۸۸]{weste}
+\cite[اسلاید ۱۶]{sequentialslides}.

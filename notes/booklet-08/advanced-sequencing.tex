@@ -1,0 +1,218 @@
+% !TeX root = ../complete.tex
+\section{مباحث تکمیلی زمان‌بندی}
+\label{sec:sequential-advanced}
+
+\subsection{\texorpdfstring{\lr{Wave Pipelining}}{Wave Pipelining} و جدایی نوبت‌های داده}
+\label{sec:sequential-wave-pipelining}
+
+در مثال فیبر نوریِ اسلاید ۴، پالس بعدی پیش از خروج
+پالس قبلی وارد فیبر می‌شود. تا وقتی پهن‌شدن پالس‌ها در
+طول مسیر کوچک باشد، گیرنده می‌تواند آن‌ها را جدا از هم
+بخواند. در \lr{Wave Pipelining} نیز بیش از یک نوبت
+داده می‌تواند هم‌زمان در یک بلوک منطق ترکیبی در حرکت باشد.
+دو \lr{Flip-Flop} در ورودی و خروجی بلوک قرار دارند و
+ثبت هر نوبت در لبه‌ای مشخص انجام می‌شود. فاصله‌ی میان
+دیرترین و زودترین اثر یک موج در خروجی، جداسازی موج‌های
+متوالی را محدود می‌کند
+\cite[بخش \secnum{۱۰.۷}، صفحات چاپی ۴۲۰ تا ۴۲۲]{weste}
+\cite[اسلاید ۴]{sequentialslides}.
+
+برای استخراج قیدها، فرض می‌کنیم هر دو \lr{Flip-Flop}
+ساعت مشترک با دوره‌ی \(T_{\mathrm c}\) و \lr{Skew}
+صفر دارند. از زمان لبه‌ی فرستنده، \(d_{\min}\) زودترین
+اثر تغییر داده بر ورودی گیرنده و \(d_{\max}\) دیرترین
+زمان پایدارشدن مقدار همان نوبت است. در مدل
+\NotesTopic{sec:sequential-timing-parameters}{تأخیر مسیر}،
+این دو حد به‌ترتیب \(t_{\mathrm{ccq}}+t_{\mathrm{cd}}\)
+و \(t_{\mathrm{pcq}}+t_{\mathrm{pd}}\) هستند.
+نوبتی که در زمان صفر وارد مسیر می‌شود قرار است روی
+لبه‌ی \(kT_{\mathrm c}\) ثبت شود. \(k\) تعداد دوره‌ها
+تا لبه‌ی ثبت و عدد صحیح مثبت است.
+
+برای \lr{Setup}، مقدار نوبت جاری باید تا
+\(kT_{\mathrm c}-t_{\mathrm{setup}}\) پایدار شده باشد.
+برای \lr{Hold}، نوبت بعدی در \(T_{\mathrm c}\) وارد
+مسیر می‌شود و اولین اثر آن در گیرنده در
+\(T_{\mathrm c}+d_{\min}\) ممکن است. این زمان باید
+پس از پایان \lr{Hold} ثبت جاری باشد. پس دو بررسی
+زیر را هم‌زمان انجام می‌دهیم
+\cite[شکل \secnum{۱۰.۵۲}، صفحه‌ی چاپی ۴۲۱]{weste}.
+\begin{align}
+  d_{\max}+t_{\mathrm{setup}} &\le kT_{\mathrm c},
+  \label{eq:sequential-wave-setup}\\
+  (k-1)T_{\mathrm c}+t_{\mathrm{hold}} &\le d_{\min}.
+  \label{eq:sequential-wave-hold}
+\end{align}
+تفاضل دو مرز نشان می‌دهد دوره حداقل باید به اندازه‌ی
+پراکندگی تأخیر به‌علاوه‌ی پنجره‌ی پایداری گیرنده باشد:
+\begin{equation}
+  T_{\mathrm c}\ge
+  (d_{\max}-d_{\min})+t_{\mathrm{setup}}+t_{\mathrm{hold}}.
+  \label{eq:sequential-wave-dispersion}
+\end{equation}
+رابطه‌ی \eqref{eq:sequential-wave-dispersion} شرط
+ضروری است. محل لبه‌ی ثبتِ انتخابی، یعنی مقدار
+\(kT_{\mathrm c}\)، باید در فاصله‌ای قرار بگیرد که هر
+دو رابطه‌ی \eqref{eq:sequential-wave-setup} و
+\eqref{eq:sequential-wave-hold} را برآورده کند.
+
+در مثال آموزشی شکل \ref{fig:sequential-wave-arrivals}،
+\(d_{\min}=\qty{500}{\pico\second}\)،
+\(d_{\max}=\qty{750}{\pico\second}\)،
+\(t_{\mathrm{setup}}=\qty{30}{\pico\second}\) و
+\(t_{\mathrm{hold}}=\qty{20}{\pico\second}\) است.
+با \(T_{\mathrm c}=\qty{400}{\pico\second}\) و \(k=2\)،
+ثبت نوبت نخست در \qty{800}{\pico\second} انجام می‌شود.
+مهلت \lr{Setup} در \qty{770}{\pico\second} و پایان
+\lr{Hold} در \qty{820}{\pico\second} است. نوبت نخست
+حداکثر تا \qty{750}{\pico\second} پایدار می‌شود و
+نوبت دوم زودتر از \qty{900}{\pico\second} به گیرنده
+اثر نمی‌گذارد. بنابراین حاشیه‌های \lr{Setup} و
+\lr{Hold} به‌ترتیب \qty{20}{\pico\second} و
+\qty{80}{\pico\second} هستند.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=0.82cm,y=0.87cm]
+    % One horizontal unit is 100 ps. Rectangles bound the possible transitions.
+    \fill[blue!13] (7.7,0.96) rectangle (8.2,1.78);
+    \fill[blue!13] (11.7,0.96) rectangle (12.2,1.78);
+    \fill[gray!18] (5,1.05) rectangle (7.5,1.67);
+    \fill[gray!18] (9,1.05) rectangle (11.5,1.67);
+    \draw[gray,densely dashed] (8,2.88) -- (8,-0.27)
+      (12,2.88) -- (12,-0.27);
+    \draw[thick] (-0.55,2.06) -- (0,2.06) -- (0,2.62)
+      -- (2,2.62) -- (2,2.06) -- (4,2.06) -- (4,2.62)
+      -- (6,2.62) -- (6,2.06) -- (8,2.06) -- (8,2.62)
+      -- (10,2.62) -- (10,2.06) -- (12,2.06) -- (12,2.62)
+      -- (13.7,2.62);
+    \draw[thick] (-0.55,1.05) -- (5,1.05)
+      (7.5,1.67) -- (9,1.67)
+      (11.5,1.05) -- (13.7,1.05);
+    \draw[gray!85!black,densely dotted]
+      (5,1.05) rectangle (7.5,1.67)
+      (9,1.05) rectangle (11.5,1.67);
+    \node[left] at (-0.55,2.33) {\(\mathrm{clk}\)};
+    \node[left] at (-0.55,1.34) {\(D_2\)};
+    \node at (6.25,1.36) {\(i\)};
+    \node at (10.25,1.36) {\(i+1\)};
+    \draw[->] (-0.55,0.02) -- (13.7,0.02) node[right] {\(t\,(\mathrm{ps})\)};
+    \foreach \x/\tick in {0/0,4/400,8/800,12/1200} {
+      \draw (\x,0.02) -- (\x,-0.13) node[below] {\(\tick\)};
+    }
+  \end{tikzpicture}
+  \end{latin}
+  \caption{بازه‌ی تغییر دو موج متوالی در ورودی گیرنده
+  \(D_2\). مستطیل‌های خاکستری بازه‌ی رسیدن اثر نوبت‌های
+  \(i\) و \(i+1\) را نشان می‌دهند. مستطیل آبی پیرامون
+  هر لبه‌ی ثبت، پنجره‌ی پایداری \(D_2\) برای
+  \lr{Setup} و \lr{Hold} است. مقادیر از مثال آموزشی
+  متن و شیوه‌ی نمایش از شکل \secnum{۱۰.۵۲} کتاب
+  گرفته شده است \cite{weste}.}
+  \label{fig:sequential-wave-arrivals}
+\end{figure}
+
+با همین مسیر و دوره‌ی \qty{800}{\pico\second}، می‌توان
+هر نوبت را پس از یک دوره ثبت کرد. در هر دو حالت، فاصله‌ی
+ارسال تا لبه‌ی ثبت \qty{800}{\pico\second} است. در مثال
+\lr{Wave Pipelining}، نوبت جدید هر \qty{400}{\pico\second}
+وارد مسیر می‌شود و گذردهی دو برابر است. اگر دوره را
+به \qty{350}{\pico\second} برسانیم و \(k=2\) بماند،
+کران \qty{300}{\pico\second} در رابطه‌ی
+\eqref{eq:sequential-wave-dispersion} رعایت می‌شود،
+اما لبه‌ی \qty{700}{\pico\second} برای ثبت نوبت نخست
+زود است. در مدار واقعی، باید این جدایی را با تغییر
+تأخیر مسیرها، \NotesTopic{sec:robustness-pvt}{\lr{PVT}}
+و انحراف‌های ساعت نیز بررسی کرد
+\cite[صفحات چاپی ۴۲۱ و ۴۲۲]{weste}.
+
+\subsection{شناسه‌ی زمانی سیگنال در روش دوفاز}
+\label{sec:sequential-two-phase-types}
+
+در روش \NotesTopic{sec:sequential-two-phase-delay}{دوفاز}،
+می‌توان همراه هر سیگنال ثبت کرد که در کدام فاز باید
+پایدار یا معتبر باشد. پسوندهای \lr{\texttt{\_s1}}،
+\lr{\texttt{\_v1}} و \lr{\texttt{\_q1}} در
+جدول \ref{tab:sequential-two-phase-types} برای فاز
+\(\phi_1\) هستند. پسوندهای متناظر برای فاز دوم با
+رقم \lr{\texttt{2}} نوشته می‌شوند
+\cite[بخش \secnum{۱۰.۴.۶} و شکل‌های \lr{W10.2} و
+\lr{W10.3}، صفحات ۱۰ و ۱۱]{dominoTiming}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{نوع زمانی سیگنال نسبت به فاز \(\phi_1\).
+  منظور از آغاز و پایان، لبه‌های بالارونده و پایین‌رونده‌ی
+  \(\phi_1\) است \cite[بخش \secnum{۱۰.۴.۶}]{dominoTiming}.}
+  \label{tab:sequential-two-phase-types}
+  \begin{tabularx}{\textwidth}{@{}rX@{}}
+    \toprule
+    پسوند & شرط زمانی \\
+    \midrule
+    \lr{\texttt{\_s1}} & داده پیش از آغاز فاز پایدار است
+      و تا پس از پایان آن ثابت می‌ماند. \\
+    \lr{\texttt{\_v1}} & داده تا پیش از پایان فاز معتبر
+      می‌شود و تا پس از پایان ثابت می‌ماند. \\
+    \lr{\texttt{\_q1}} & سیگنال ساعت هم‌زمان با فاز اول
+      بالا و پایین می‌رود یا در تمام دوره صفر می‌ماند. \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+برای نمونه، در روش مکمل کتاب، یک گیت ترکیبی
+\lr{Static CMOS} که ورودی‌هایی از نوع
+\lr{\texttt{\_s1}} و \lr{\texttt{\_v1}} می‌گیرد،
+خروجی‌اش از نوع \lr{\texttt{\_v1}} طبقه‌بندی
+می‌شود. اگر خروجی پیش از مهلت ثبت به
+\lr{Latch} فاز اول برسد، خروجی آن عنصر برای فاز
+دوم از نوع \lr{\texttt{\_s2}} خواهد بود. این
+نام‌گذاری به تشخیص اتصال ورودی‌های ناهم‌فاز کمک
+می‌کند. مهلت واقعی ثبت و قیود تأخیر مسیر همچنان
+در تحلیل زمانی بررسی می‌شوند
+\cite[شکل \lr{W10.3}، صفحه‌ی ۱۱]{dominoTiming}.
+
+\subsection{مرحله‌بندی \texorpdfstring{\lr{Domino Logic}}{Domino Logic}}
+\label{sec:sequential-domino-timing}
+
+در فصل مدارهای ترکیبی،
+\NotesTopic{sec:combinational-dynamic-phases}{\lr{Precharge} و \lr{Evaluation}}
+را برای یک گیت پویا بررسی کردیم. در زنجیره‌ی
+\NotesTopic{sec:combinational-domino}{\lr{Domino}}،
+باید زمانِ معتبر بودن خروجی یک بلوک را با زمان
+\lr{Evaluation} بلوک بعدی هماهنگ کرد. در روش
+دوفاز سنتی، در هر نیم‌دوره یک گروه ارزیابی و
+گروه دیگر پیش‌شارژ می‌شود. \lr{Latch} مرزی
+نتیجه‌ی گروه نخست را هنگامی نگه می‌دارد که همان
+گروه پیش‌شارژ می‌شود و گروه دوم به نتیجه نیاز
+دارد. به این ترتیب، پیش‌شارژ گروهی می‌تواند با
+ارزیابی گروه دیگر هم‌زمان شود
+\cite[بخش \secnum{۱۰.۵.۱} و شکل \lr{W10.7}،
+صفحات ۱۳ و ۱۴]{dominoTiming}.
+
+در نمونه‌ی \lr{Skew-Tolerant Domino}، فاز ارزیابی
+گروه دوم پیش از آغاز پیش‌شارژ گروه نخست باز
+می‌شود. ورودی گیت آغازین گروه دوم باید تا کامل شدن
+ارزیابی آن معتبر بماند. پس از تثبیت، \lr{Full Keeper}
+در مدار نمونه مقدار گره پویا را در هر دو سطح حفظ
+می‌کند و نقش نگهداری \lr{Latch} مرزی را می‌گیرد.
+هم‌پوشانی باید در بدترین \lr{Skew} هم برای انتقال
+نتیجه کافی باشد. ترتیب گذارهای ورودی در پنجره‌ی
+ارزیابیِ مؤثر، طبق
+\NotesTopic{sec:combinational-dynamic-monotonicity}{قید \lr{Monotonicity}}،
+درستی این مرحله‌بندی را محدود می‌کند
+\cite[بخش \secnum{۱۰.۵.۲} و شکل‌های \lr{W10.8} و
+\lr{W10.9}، صفحات ۱۴ تا ۱۶]{dominoTiming}.
+
+در مطالعه‌ی موردی مکمل کتاب، \lr{Pentium 4} برای
+بخش‌های با نرخ ساعت متفاوت، از مولدهای پالس
+متفاوت استفاده می‌کند. پهنای پالس می‌تواند برای
+\lr{Time Borrowing} بیشتر یا آسان‌تر شدن قید
+\lr{Hold} انتخاب شود. در نمونه‌ی \lr{Itanium 2}،
+\lr{Pulsed Latch} در بخش‌هایی از منطق ایستا و
+\lr{Four-Phase Skew-Tolerant Domino} در مسیرهای
+پویای سریع به کار رفته است. این نمونه‌ها نشان
+می‌دهند که تصمیم زمان‌بندی با نوع منطق و قیدهای
+همان مسیر پیوند دارد
+\cite[بخش‌های \secnum{۱۰.۹.۱} و \secnum{۱۰.۹.۲}،
+صفحات ۳۹ تا ۴۱]{dominoTiming}.

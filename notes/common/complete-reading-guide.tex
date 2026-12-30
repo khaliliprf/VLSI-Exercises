@@ -5,7 +5,8 @@
 
 این جزوه از مبانی ریاضی، مدار و منطق دیجیتال آغاز می‌شود و به تحلیل
 ترانزیستور \lr{MOS}، رفتار مدارهای \lr{CMOS}، تأخیر، مصرف انرژی،
-تغییرپذیری، قابلیت اطمینان، مقیاس‌گذاری و طراحی مدار ترکیبی می‌رسد. آشنایی قبلی با
+تغییرپذیری، قابلیت اطمینان، مقیاس‌گذاری و طراحی مدارهای ترکیبی و ترتیبی
+می‌رسد. آشنایی قبلی با
 \lr{Digital Electronics} پیش‌نیاز مطالعه نیست. برای شروع، محاسبه با اعداد
 و خواندن یک تساوی ساده کافی است. فصل صفر ابزارهای لازم را با مثال آموزش می‌دهد.
 
@@ -39,6 +40,10 @@
 مقاومت مسیر یک جهت را تغییر می‌دهد. در مدارهای پویا، ترتیب
 شارژ و تخلیه را با فاز ساعت تطبیق دهید و بررسی کنید بار گره
 تا پایان ارزیابی چگونه حفظ می‌شود.
+در \hyperref[chap:sequential]{فصل ۷}، ابتدا زمان بازشدن و بسته‌شدن
+عنصرهای ترتیبی را روی شکل موج مشخص کنید. سپس برای یافتن مهلت ثبت
+و بازه‌ی تغییر خروجی، فاصله‌ی زمانی را از لبه‌ی ساعت یا گذار داده
+اندازه بگیرید.
 
 پیش از خواندن پاسخ هر مثال، شکل مدار را رسم کنید، مرجع ولتاژ و جهت
 جریان را مشخص کنید و شرط‌های مدل را بنویسید. پس از حل، واحدها، علامت‌ها
@@ -131,6 +136,8 @@
 
 \begin{center}
 \small
+% Keep the source map within the text block after adding the sequential timing row.
+\renewcommand{\arraystretch}{0.99}
 \begin{tabularx}{\textwidth}{rXr}
 \toprule
 بخش کتاب & موضوع در جزوه & اسلاید مرتبط\\
@@ -174,6 +181,7 @@
 تمرین‌های فصل ۹ & \hyperref[sec:combinational-exercises]{تمرین‌های \secnum{۹.۱۱}، \secnum{۹.۱۳} و \secnum{۹.۱۴}}\newline
 \hyperref[sec:combinational-exercise-domino]{تمرین‌های \secnum{۹.۳۵}، \secnum{۹.۳۸} و \secnum{۹.۴۲}} &
 \cite[اسلاید ۲۰]{combinationslides}\cite[اسلاید ۳۰]{extendedcmos}\\
+گزیده‌ی فصل ۱۰ & \hyperref[sec:sequential-delay-constraints]{قیود}، \hyperref[sec:sequential-storage-circuits]{مدار}، \hyperref[sec:sequential-element-selection]{انتخاب}، \hyperref[sec:sequential-synchronizers]{\lr{Synchronizer}}، \hyperref[sec:sequential-advanced]{تکمیلی} و \hyperref[sec:sequential-exercises]{تمرین‌ها} & \cite[اسلایدهای ۳ تا ۴۶]{sequentialslides}\\
 \bottomrule
 \end{tabularx}
 \end{center}

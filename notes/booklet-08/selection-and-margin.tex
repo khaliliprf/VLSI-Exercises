@@ -1,0 +1,254 @@
+% !TeX root = ../complete.tex
+\section{انتخاب عنصر ترتیبی و حاشیه‌ی طراحی}
+\label{sec:sequential-element-selection}
+
+\subsection{مقایسه‌ی سه معماری}
+\label{sec:sequential-element-tradeoffs}
+
+انتخاب عنصر ترتیبی به بودجه‌ی مسیر کند، قید مسیر سریع
+و امکان توزیع و تحلیل ساعت بستگی دارد. جدول
+\ref{tab:sequential-selection-bounds} حاصل روابط
+\NotesTopic{sec:sequential-delay-constraints}{قیود تأخیر}
+و \NotesTopic{sec:sequential-clock-skew}{\lr{Clock Skew}}
+را کنار هم می‌گذارد. \(O\) سربار مرحله‌بندی است،
+یعنی بخشی از دوره‌ی \(T_{\mathrm{c}}\) که در بودجه‌ی
+تأخیر انتشار منطق قرار نمی‌گیرد. بنابراین کران بالای
+تأخیر انتشار منطق \(T_{\mathrm{c}}-O\) است.
+در معماری دوفاز، این بودجه به مجموع دو قطعه تعلق دارد
+و مهلت ثبت هر گیرنده جداگانه بررسی می‌شود
+\cite[بخش \secnum{۱۰.۴.۱} و جدول \secnum{۱۰.۴}،
+صفحات چاپی ۴۰۳ تا ۴۰۵ و ۴۲۴]{weste}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{سربار مرحله‌بندی و کران پایین
+  \(t_{\mathrm{cd}}\) منطق بر حسب پارامترهای زمانی.
+  \(t_{\mathrm{skew}}\) کران نامنفی اندازه‌ی \lr{Skew}
+  است. کران دوفاز برای هر نیم‌دوره از رابطه‌ی
+  \secnum{۱۰.۱۵} کتاب و تصحیح جدول \secnum{۱۰.۴}
+  پیروی می‌کند \cite{weste,westeseqerrata}.}
+  \label{tab:sequential-selection-bounds}
+  \small
+  \begin{tabular}{@{}rcc@{}}
+    \toprule
+    معماری & سربار \(O\) & کران پایین \(t_{\mathrm{cd}}\) \\
+    \midrule
+    \lr{Flip-Flop}
+      & \(t_{\mathrm{pcq}}+t_{\mathrm{setup}}+t_{\mathrm{skew}}\)
+      & \(t_{\mathrm{hold}}-t_{\mathrm{ccq}}+t_{\mathrm{skew}}\) \\
+    دوفاز
+      & \(2t_{\mathrm{pdq}}\)
+      & \(t_{\mathrm{hold}}-(t_{\mathrm{ccq}}+t_{\mathrm{nonoverlap}})
+            +t_{\mathrm{skew}}\) \\
+    \lr{Pulsed Latch}
+      & \(\max\!\left(t_{\mathrm{pdq}},
+           t_{\mathrm{pcq}}+t_{\mathrm{setup}}-t_{\mathrm{pw}}
+           +t_{\mathrm{skew}}\right)\)
+      & \(t_{\mathrm{hold}}+t_{\mathrm{pw}}-t_{\mathrm{ccq}}
+            +t_{\mathrm{skew}}\) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+در سطر دوفاز، \lr{Nonoverlap} به مسیر سریع فرصت
+می‌دهد تا گیرنده پیش از فعال شدن فرستنده بسته شود.
+از این رو \(t_{\mathrm{ccq}}\) و
+\(t_{\mathrm{nonoverlap}}\) هر دو از زمان لازم کم
+می‌شوند. این علامت با قرارداد زمان در رابطه‌ی
+\eqref{eq:sequential-two-phase-skew-min} سازگار است
+\cite[صفحه‌ی ۲، اصلاح جدول \secnum{۱۰.۴}]{westeseqerrata}.
+
+\lr{Flip-Flop} لبه‌ی ثبت مشخصی دارد و \lr{Time Borrowing}
+آن صفر است. وجود مدل در کتابخانه‌ی سلول، پشتیبانی ابزار
+زمان‌بندی و امکان قرارگرفتن در زنجیره‌ی \lr{Scan}
+از معیارهای انتخاب آن‌اند. در \lr{Scan}، عناصر
+ذخیره‌ساز برای خواندن و نوشتن حالت در هنگام آزمون به
+صورت یک \lr{Shift Register} متصل می‌شوند. در یک
+\lr{Pipeline} کم‌عمق، سربار ثبت می‌تواند سهم بزرگی
+از دوره‌ی ساعت را مصرف کند
+\cite[بخش \secnum{۱۰.۴.۱}، صفحه‌ی چاپی ۴۰۳]{weste}
+\cite[اسلاید ۴۵]{sequentialslides}.
+
+عناصر دوفاز امکان استفاده از بخشی از پنجره‌ی شفاف
+نیم‌دوره‌ی بعد را دارند. در مسیرهای نامتوازن، این ویژگی
+می‌تواند تقسیم منطق میان دو نیم‌دوره را انعطاف‌پذیرتر
+کند. در عوض باید فازها، مهلت هر گیرنده و قید
+\lr{Min-Delay} هر قطعه کنترل شوند. در روش پالسی،
+سربار می‌تواند تا یک \(t_{\mathrm{pdq}}\) کاهش
+یابد. پهن‌تر شدن پالس زمان بیشتری برای عبور می‌دهد
+و کران پایین تأخیر مسیر کوتاه را افزایش می‌دهد. بنابراین
+برای جایگزینی یک سلول، همه‌ی مسیرهای ورودی و خروجی
+آن اهمیت دارند. مسیری که از کاهش سربار سود می‌برد،
+ممکن است با یک مسیر کوتاه در همان سلول شریک باشد
+\cite[صفحات چاپی ۴۰۳ تا ۴۰۵ و ۴۲۴]{weste}
+\cite[اسلاید ۴۵]{sequentialslides}.
+
+\subsection{مشخصه‌یابی \texorpdfstring{\lr{Setup}}{Setup} و
+  \texorpdfstring{\lr{Clock-to-Q}}{Clock-to-Q}}
+\label{sec:sequential-delay-characterization}
+
+در مشخصه‌یابی \lr{Flip-Flop}، لبه‌ی ساعت را ثابت
+می‌گیریم و زمان گذار \(D\) را تغییر می‌دهیم
+\cite[شکل \secnum{۱۰.۳۵}، صفحه‌ی چاپی ۴۰۵]{weste}.
+زمان لبه‌ی ساعت \(t_\phi\) و زمان گذارهای ورودی و
+خروجی \(t_{\mathrm{D}}\) و \(t_{\mathrm{Q}}\) است.
+پس \(t_{\mathrm{DC}}=t_\phi-t_{\mathrm D}\) پیش‌افتادگی
+داده و \(t_{\mathrm{CQ}}=t_{\mathrm Q}-t_\phi\)
+تأخیر از ساعت تا خروجی است. جمع آن‌ها زمان کل عبور را می‌دهد.
+\begin{equation}
+  t_{\mathrm{DQ}}
+    = t_{\mathrm Q}-t_{\mathrm D}
+    = t_{\mathrm{DC}}+t_{\mathrm{CQ}}.
+  \label{eq:sequential-characterization-dq}
+\end{equation}
+اینجا \(t_{\mathrm{DQ}}\) فاصله‌ی اندازه‌گیری‌شده برای
+\lr{Flip-Flop} است و با زمان رسیدنِ ورودی تغییر می‌کند.
+\(t_{\mathrm{pdq}}\) در بخش‌های پیشین، حد تأخیر عبور
+داده در یک \lr{Latch} شفاف بود.
+
+وقتی داده خیلی زود برسد، تا لبه‌ی ساعت منتظر می‌ماند.
+در این ناحیه \(t_{\mathrm{CQ}}\) تقریباً ثابت است و
+با زودتر رسیدن داده، \(t_{\mathrm{DQ}}\) بیشتر
+می‌شود. با نزدیک شدن تغییر داده به لبه‌ی ساعت،
+\(t_{\mathrm{CQ}}\) بالا می‌رود. در ابتدا کم شدن
+زمان انتظار بر افزایش تأخیر غلبه می‌کند. نزدیک‌تر
+به لبه، رشد \(t_{\mathrm{CQ}}\) غالب می‌شود. در نتیجه
+منحنی \(t_{\mathrm{DQ}}\) یک کمینه دارد. شکل
+\ref{fig:sequential-characterization-curves} این
+رفتار را با دو منحنی فرضی نشان می‌دهد.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{latin}
+  \begin{tikzpicture}[x=0.19cm,y=0.064cm]
+    % Draw the idealized delay curves in coordinates measured in picoseconds.
+    \draw[->] (8,45) -- (54,45) node[right] {\(t_{\mathrm{DC}}\,(\mathrm{ps})\)};
+    \draw[->] (8,45) -- (8,106) node[above] {\(t\,(\mathrm{ps})\)};
+    \foreach \tick in {50,60,80,90} {
+      \draw[gray!55,dotted] (8,\tick) -- (47,\tick);
+      \draw (8,\tick) -- (7.5,\tick) node[left] {\(\tick\)};
+    }
+    \foreach \tick in {10,20,40} {
+      \draw (\tick,45) -- (\tick,43.8) node[below] {\(\tick\)};
+    }
+    \draw[gray,densely dashed] (20,45) -- (20,80);
+    \draw[very thick,blue!65!black,domain=10:46,samples=60,variable=\arrival]
+      plot ({\arrival},{40+400/\arrival});
+    \draw[very thick,black,domain=10:46,samples=60,variable=\arrival]
+      plot ({\arrival},{\arrival+40+400/\arrival});
+    \fill[blue!65!black] (20,60) circle (1.8pt);
+    \fill (20,80) circle (1.8pt);
+    \node[anchor=west,blue!65!black] at (46.7,51)
+      {\(t_{\mathrm{CQ}}\)};
+    \node[anchor=west] at (46.7,96) {\(t_{\mathrm{DQ}}\)};
+  \end{tikzpicture}
+  \end{latin}
+  \caption{نمونه‌ی آموزشیِ وابستگی تأخیر به
+  پیش‌افتادگی داده. محور افقی \(t_{\mathrm{DC}}\) و
+  محور عمودی زمان تأخیر است. منحنی‌ها از مدل فرضیِ
+  \(t_{\mathrm{CQ}}=\qty{40}{\pico\second}
+    +\qty{400}{\pico\second\squared}/t_{\mathrm{DC}}\)
+  و رابطه‌ی \eqref{eq:sequential-characterization-dq}
+  ساخته شده‌اند. رفتار کیفی از شکل \secnum{۱۰.۳۵}
+  کتاب پیروی می‌کند \cite{weste}.}
+  \label{fig:sequential-characterization-curves}
+\end{figure}
+
+در مثال شکل، برای \(t_{\mathrm{DC}}\) برابر
+\qty{10}{\pico\second}، \qty{20}{\pico\second} و
+\qty{40}{\pico\second}، تأخیر \(t_{\mathrm{DQ}}\)
+به‌ترتیب \qty{90}{\pico\second}، \qty{80}{\pico\second}
+و \qty{90}{\pico\second} است. در این مدل کمینه در
+\(t_{\mathrm{DC}}=\qty{20}{\pico\second}\) رخ می‌دهد
+و \(t_{\mathrm{CQ}}\) در آن نقطه
+\qty{60}{\pico\second} است. از دید هندسی، در یک
+کمینه‌ی هموار شیب \(t_{\mathrm{DQ}}\) صفر است و
+طبق رابطه‌ی \eqref{eq:sequential-characterization-dq}
+شیب \(t_{\mathrm{CQ}}\) نسبت به \(t_{\mathrm{DC}}\)
+در همان نقطه برابر منفی یک می‌شود.
+
+در روش مشخصه‌یابی کتاب، از نقطه‌ی کمینه‌ی
+\(t_{\mathrm{DQ}}\)، \(t_{\mathrm{DC}}\) را به عنوان
+\(t_{\mathrm{setup}}\) و \(t_{\mathrm{CQ}}\) را به
+عنوان \(t_{\mathrm{pcq}}\) برمی‌داریم. برای شکل
+\secnum{۱۰.۳۵}، این دو مقدار به‌ترتیب
+\(\num{1.03}\) و \(\num{2.31}\) بر حسب تأخیر وارون‌ساز
+\lr{Fanout of Four (FO4)} گزارش شده‌اند. در این
+معیار، یک وارون‌ساز چهار ورودی وارون‌سازِ هم‌اندازه
+را می‌راند. تأخیرِ کمینه‌ی \lr{Clock-to-Q} برای
+ورودی زودرس، مبنای \(t_{\mathrm{ccq}}\) است.
+در مشخصه‌یابی سلول، صحت ثبت و جهت گذار، بار خروجی،
+شیب ورودی و شرایط کار نیز باید مشخص باشند
+\cite[صفحات چاپی ۴۰۵ تا ۴۰۷]{weste}.
+
+\subsection{حاشیه‌ی طراحی در شرایط کاری مختلف}
+\label{sec:sequential-design-margin}
+
+\NotesTopic{sec:robustness-pvt}{تغییرات ساخت، ولتاژ و دما (\lr{PVT})}
+زمان عبور داده و پارامترهای عنصر ترتیبی را تغییر می‌دهند.
+برای هر شرایط کاری، می‌توان حداقل دوره‌ی موردنیاز
+را از دیرترین مسیر در همان شرایط محاسبه کرد.
+فاصله‌ی دوره‌ی انتخاب‌شده تا این نیاز، حاشیه‌ی زمانی
+باقی‌مانده در همان شرایط است. فاصله‌ی میان نیاز اسمی
+و نیاز در کندترین شرایط بررسی‌شده، بخشی از
+\lr{Guardband} طراحی را تعیین می‌کند
+\cite[بخش \secnum{۱۰.۴.۵}، صفحه‌ی چاپی ۴۰۹]{weste}
+\cite[اسلاید ۳۶]{sequentialslides}.
+
+فرض کنید پس از احتساب تأخیر مسیر، سربار سلول و
+\lr{Skew}، دوره‌ی لازم اسمی \qty{460}{\pico\second}
+و در کندترین شرایط بررسی‌شده \qty{505}{\pico\second}
+باشد. با انتخاب دوره‌ی \qty{520}{\pico\second}،
+حاشیه به‌ترتیب \qty{60}{\pico\second} و
+\qty{15}{\pico\second} است. \qty{45}{\pico\second}
+از حاشیه‌ی اسمی صرف پوشش اختلاف این دو شرایط شده است.
+قید \lr{Hold} همچنان با تأخیرهای کمینه و ساعت
+متناظر خود بررسی می‌شود.
+
+یک روش ثابت، تعیین زوج‌های ولتاژ و فرکانس قابل‌قبول
+برای شرایط مشخصه‌یابی‌شده است. در یک روش تطبیقی،
+\lr{Canary Circuit} با یک مسیر نماینده تغییر تأخیر را
+دنبال می‌کند و اطلاعاتی برای تنظیم نقطه‌ی کار می‌دهد.
+اختلاف مسیر نماینده با مسیر بحرانی واقعی، به‌ویژه در
+برابر تغییرات مکانی ولتاژ و دما، در حاشیه‌ی لازم
+اثر دارد \cite[صفحات چاپی ۴۰۹ و ۴۱۰]{weste}.
+
+\subsection{نمونه‌برداری دوباره در \texorpdfstring{\lr{Razor} و \lr{DSTB}}{Razor and DSTB}}
+\label{sec:sequential-adaptive-sampling}
+
+در \lr{Razor}، مسیر اصلی با \lr{Flip-Flop} در
+لبه‌ی بالارونده نمونه می‌گیرد و یک \lr{Latch} ناظر
+نمونه را دیرتر، هنگام بسته‌شدن، ثبت می‌کند. اگر داده
+مهلت ثبت اول را از دست بدهد و به‌موقع در نمونه‌ی
+دوم ثبت شود، دو مقدار می‌توانند متفاوت باشند.
+\lr{XOR} این اختلاف را به سیگنال خطای
+\(\mathrm{ERR}\) تبدیل می‌کند. سامانه‌ای با سازوکار
+\lr{Replay} می‌تواند به حالت معتبر قبلی برگردد و
+عملیات را دوباره اجرا کند. بیشتر کردن فاصله‌ی دو
+نمونه‌برداری، پنجره‌ی تشخیص داده‌ی دیررس را بیشتر
+می‌کند و برای دور نگه‌داشتن داده‌ی دوره‌ی بعد از
+نمونه‌گیر دیرتر، به بررسی \lr{Hold} نیاز دارد
+\cite[شکل \secnum{۱۰.۴۱}، بندهای \lr{(a)} و \lr{(b)}،
+صفحات چاپی ۴۱۰ و ۴۱۱]{weste}
+\cite[اسلایدهای ۳۶ و ۳۷]{sequentialslides}.
+
+تغییر ورودی نزدیک لبه‌ی \lr{Flip-Flop} می‌تواند
+خروجی را وارد \lr{Metastability} کند، یعنی مدتی
+طول بکشد تا خروجی به سطح منطقی معتبر برسد. اگر
+خروجی دیرهنگام سرانجام با مقدار نمونه‌گیر ناظر
+برابر شود، مقایسه‌ی دو مقدارِ نهایی اختلافی ثبت
+نمی‌کند، هرچند تأخیر مسیر اصلی زیاد شده است.
+
+در \lr{Double Sampling with Time Borrowing (DSTB)}،
+\lr{Pulsed Latch} در مسیر اصلی و \lr{Flip-Flop}
+در مسیر بررسی خطا قرار دارد. اگر داده در مهلت
+بسته‌شدن \lr{Latch} برسد، مسیر اصلی می‌تواند همان
+داده‌ی تازه را بگیرد. نمونه‌گیر زودهنگام ممکن است
+مقدار قبلی را ثبت کند یا وارد \lr{Metastability}
+شود. در این حالت، مسیر \(\mathrm{ERR}\) باید
+فرصت کافی برای فروکش‌کردن ناپایداری پیش از ثبت
+سیگنال خطا فراهم کند. حاشیه‌ی بیشتر در این مسیر،
+احتمال باقی ماندن ناپایداری هنگام ثبت خطا را کم می‌کند
+\cite[شکل \secnum{۱۰.۴۱}، بند \lr{(c)}، و
+صفحه‌ی چاپی ۴۱۱]{weste}
+\cite[اسلاید ۳۸]{sequentialslides}.

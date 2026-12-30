@@ -1,0 +1,69 @@
+% !TeX root = ../complete.tex
+\subsection{تمرین \secnum{۱۰.۵}، سقف \texorpdfstring{\lr{Time Borrowing}}{Time Borrowing}}
+\label{sec:sequential-exercise-borrowing}
+
+فرض کنید زمان یک مرحله‌ی منطقی بحرانی است و
+مرحله‌ی بعد زمان آزاد کافی دارد. دوره‌ی ساعت
+\(T_{\mathrm c}=\qty{500}{\pico\second}\) و
+\lr{Clock Skew} صفر است. می‌خواهیم سقف
+\lr{Time Borrowing} را برای \lr{Flip-Flop}،
+\lr{Two-Phase Transparent Latch} با
+\lr{Duty Cycle} برابر ۵۰ درصد، همان معماری با
+\qty{60}{\pico\second} فاصله‌ی \lr{Nonoverlap}،
+و \lr{Pulsed Latch} با پالس
+\qty{80}{\pico\second} به دست آوریم.
+در جدول \secnum{۱۰.۵} کتاب، \lr{Setup Time}
+برای \lr{Flip-Flop} برابر \qty{65}{\pico\second}
+و برای \lr{Latch} برابر \qty{25}{\pico\second}
+است \cite[صفحات چاپی ۴۲۵ و ۴۲۶]{weste}.
+
+مرز اسمی ثبتِ مرحله‌ی بعد را \(N\) و فاصله‌ی
+این مرز تا لبه‌ی ثبت یا بسته‌شدن گیرنده را \(w\)
+می‌نامیم. پس در رابطه‌ی
+\eqref{eq:sequential-borrowing-window} داریم
+\(C=N+w\). مهلت پایدارشدن داده نسبت به \(N\)،
+\(w-t_{\mathrm{setup}}\) است و سقف زمانِ قابل
+استفاده بعد از مرز اسمی از بخش مثبت همین مهلت
+به دست می‌آید.
+
+در \lr{Flip-Flop}، خود لبه‌ی ثبت مرز اسمی است،
+پس \(w=0\) و داده باید پیش از این مرز آماده شود.
+در دو حالت دوفاز، شروع فاز گیرنده مرز اسمی است.
+نیم‌دوره \qty{250}{\pico\second} است. در حالت
+بدون فاصله، فاز گیرنده تا پایان این نیم‌دوره باز
+است. با \lr{Nonoverlap}، فاز گیرنده به‌اندازه‌ی
+\qty{60}{\pico\second} زودتر بسته می‌شود و
+\(w=\qty{190}{\pico\second}\) است. در حالت
+پالسی، بسته‌شدن پس از پهنای پالس رخ می‌دهد، پس
+\(w=\qty{80}{\pico\second}\) است.
+جدول \ref{tab:sequential-exercise-borrowing} کسر
+\lr{Setup Time} را برای هر حالت نشان می‌دهد
+\cite[شکل \secnum{۱۰.۱۳}، صفحه‌ی چاپی ۳۸۷]{weste}
+\cite[اسلاید ۱۷]{sequentialslides}.
+
+\begin{table}[htbp]
+  \centering
+  \caption{مهلت ورود داده نسبت به مرز اسمی و سقف
+  \lr{Time Borrowing}، بر حسب \unit{\pico\second}.
+  مهلت منفی یعنی داده پیش از مرز اسمی باید پایدار شود.}
+  \label{tab:sequential-exercise-borrowing}
+  \begin{tabularx}{\textwidth}{@{}Xcc@{}}
+    \toprule
+    حالت & مهلت \(w-t_{\mathrm{setup}}\) & سقف زمان \\
+    \midrule
+    الف. \lr{Flip-Flop} & \(0-65=-65\) & \num{0} \\
+    ب. دوفاز با \lr{Duty Cycle} برابر ۵۰ درصد
+      & \(250-25=225\) & \num{225} \\
+    پ. دوفاز با فاصله‌ی \qty{60}{\pico\second}
+      & \(190-25=165\) & \num{165} \\
+    ت. پالسی با پهنای \qty{80}{\pico\second}
+      & \(80-25=55\) & \num{55} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+در معماری دوفاز، تفاوت \qty{60}{\pico\second}
+میان دو سقف از زودتر بسته‌شدن گیرنده می‌آید.
+تأخیر را تا ورودی گیرنده می‌سنجیم. زمان لازم برای
+عبور داده از همین \lr{Latch} پس از رسیدن، بخشی از
+بودجه‌ی مسیر بعدی است.
