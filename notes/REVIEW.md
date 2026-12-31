@@ -56,6 +56,11 @@ These are checks to perform at the indicated applications. Existing explanations
 - Put important results on a separate display line after their introduction. Show the intermediate steps needed to follow a derivation and explain what the result means for the example.
 - Propose class material under «مطالعهٔ بیشتر» only when it adds an optional explanation, example, or perspective. Give the exact insertion point, learning benefit, and corresponding class section, source lines, and scan page when available. Integrate essential class insights into the main explanation.
 
+## Token efficiency and review quality
+
+- Recommend the model and reasoning effort best suited to the section's scientific complexity, ambiguity, teaching needs, and verification demands. Consider token usage, cost, and speed only when the alternatives are expected to deliver equivalent quality and reliability.
+- Reduce redundant work with focused searches, concise tool output, and reuse of verified results when the source and assumptions are unchanged. Never reduce review coverage, skip derivations or source comparisons, omit useful visuals, or weaken numerical checks, XeLaTeX verification, or PDF inspection to save tokens.
+
 ## Reporting, approval, and verification
 
 - Report in Persian with English technical terms. Give precise LaTeX file and line references. Identify scientific issues, missing prerequisites, teaching and Persian writing improvements, and worthwhile class additions. Separate confirmed findings from open questions.
