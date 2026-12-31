@@ -45,30 +45,39 @@
 و بازه‌ی تغییر خروجی، فاصله‌ی زمانی را از لبه‌ی ساعت یا گذار داده
 اندازه بگیرید.
 
-پیش از خواندن پاسخ هر مثال، شکل مدار را رسم کنید، مرجع ولتاژ و جهت
-جریان را مشخص کنید و شرط‌های مدل را بنویسید. پس از حل، واحدها، علامت‌ها
-و اعتبار ناحیه‌ی کاری را بررسی کنید. هنگام مرور، از جدول تطبیق منابع
-به مبحث موردنیاز بروید و یکی از تمرین‌های همان مبحث را دوباره حل کنید.
+پیش از حل، داده‌ها و مجهول را مشخص کنید. روی نقشه‌ی مدار، مرجع ولتاژ
+و پیکان جریان را بگذارید. پس از حل، واحدها، علامت‌ها و فرض‌های مدل را
+بسنجید. برای مرور، از جدول تطبیق منابع به مبحث دلخواه بروید و تمرینی را دوباره حل کنید.
 
 \subsection*{دانش موردنیاز و محل یادگیری}
 \begin{itemize}
-  \item \hyperref[sec:foundation-math]{ریاضی فصل صفر} از کسر، نسبت، توان،
-    نماد علمی و تبدیل واحد شروع می‌شود و به حل معادله، انتخاب ریشه‌ی
-    فیزیکی و خواندن نمودار و شیب می‌رسد. این ابزارها در محاسبه‌ی جریان
-    و ظرفیت و حل ولتاژ خروجی به کار می‌روند.
-  \item آموزش \hyperref[sec:foundation-circuits]{مدار} و منطق در فصل صفر، ولتاژ مرجع،
-    جهت جریان، تعادل گره، بار و ظرفیت، و معنای صفر و یک و گیت‌ها را
-    معرفی می‌کند. این مفاهیم برای تحلیل مسیر هدایت و تعادل جریان
-    خروجی لازم‌اند.
-  \item تغییر ولتاژ در زمان و نقش مشتق در
-    \hyperref[eq:foundation-rc-ode]{پاسخ مدار \lr{RC}} معرفی می‌شود.
-    تابع نماییِ پاسخ را می‌توان با خواندن نمودار دنبال کرد.
-    انتگرال به‌صورت جمع پیوسته در
-    \hyperref[sec:book-mos-current]{استخراج جریان \lr{Long-channel}}
-    معرفی می‌شود. \hyperref[sec:subthreshold-leakage]{تحلیل نشتی زیرآستانه}
-    تابع نمایی، لگاریتم و خواندن محور لگاریتمی را مرور می‌کند.
-    \hyperref[sec:noise-derivatives]{استخراج شیب در بحث \lr{Noise Margin}}
-    مشتق‌گیری لازم برای یافتن نقاط شیب منفی یک را توضیح می‌دهد.
+  \setlength{\itemsep}{2pt}
+  \item از \hyperref[sec:foundation-symbols]{نسبت‌ها}،
+    \hyperref[sec:foundation-exponents]{توان‌های ده} و
+    \hyperref[sec:foundation-units]{تبدیل واحد} آغاز کنید. برای
+    \mbox{\hyperref[sec:foundation-roots]{انتخاب ریشه‌ی فیزیکی}}،
+    \hyperref[sec:foundation-equations]{اتحادها} را مرور کنید.
+    جدول‌های \mbox{\hyperref[tab:foundation-greek]{حروف یونانی}} و
+    \hyperref[tab:foundation-prefixes]{پیشوندها} برای مراجعه‌اند.
+  \item پس از \mbox{\hyperref[sec:foundation-graphs]{شیب و مشتق}}،
+    \mbox{\hyperref[sec:foundation-math-check]{خودآزمایی}} را حل کنید. برای علامت توان،
+    \mbox{\hyperref[sec:foundation-voltage]{قطب‌ها}} و \mbox{\hyperref[fig:foundation-passive]{جهت جریان}} را مشخص کنید.
+    با \mbox{\hyperref[sec:foundation-connections]{تشخیص گره‌ها}}،
+    \mbox{\hyperref[sec:foundation-divider]{تقسیم ولتاژ}} را با \mbox{\hyperref[sec:foundation-node-law]{قانون گره}}
+    و \mbox{\hyperref[sec:foundation-loop]{قانون حلقه}} حل کنید.
+  \item از \mbox{\hyperref[sec:foundation-charge]{جریان}} و \mbox{\hyperref[fig:foundation-cap-sign]{جهت مرجع}} به
+    \mbox{\hyperref[eq:foundation-cap-current]{شیب ولتاژ خازن}} برسید. با
+    \mbox{\hyperref[sec:foundation-exponential]{تابع نمایی و لگاریتم}}،
+    \mbox{\hyperref[sec:foundation-rc-response]{مدار \lr{RC}}} را حل و
+    \mbox{\hyperref[fig:foundation-compare]{دو مدل شارژ}} را مقایسه کنید.
+    از \mbox{\hyperref[tab:foundation-levels]{مرزهای ورودی}} به
+    \mbox{\hyperref[tab:foundation-gates]{جدول درستی}} و
+    \mbox{\hyperref[fig:foundation-switch-nand]{مسیرهای هدایت}} برسید.
+    پس از خواندن \mbox{\hyperref[fig:foundation-wave]{شکل موج کلاک}}،
+    \mbox{\hyperref[sec:foundation-check]{تمرین‌های جمع‌بندی}} را حل کنید.
+    انتگرال را در \mbox{\hyperref[sec:book-mos-current]{مدل \lr{Long-channel}}}،
+    محور لگاریتمی را در \mbox{\hyperref[sec:subthreshold-leakage]{بحث نشتی}} و
+    شیب منفی یک را در \mbox{\hyperref[sec:noise-derivatives]{بحث \lr{Noise Margin}}} دنبال کنید.
   \item توان کسری و میانگین هندسی در
     \hyperref[sec:delay-path-equal-effort]{اندازه‌گذاری مسیر چندمرحله‌ای}
     از روی ضرب و میانگین حسابی معرفی می‌شوند. لگاریتم و مشتق را در
